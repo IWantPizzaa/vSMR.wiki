@@ -1,106 +1,99 @@
 # RIMCAS alerts
 
-RIMCAS uses configured runway geometry and aircraft movement/status to produce runway and movement alerts. Configure it under **Control Center → Alerts**.
+RIMCAS uses configured runway geometry, EuroScope runway activity, aircraft movement, and vSMR ground status to produce runway and movement alerts. Beta.4 consolidates its configuration on the single **Control Center → Alerts** page.
 
 > [!WARNING]
-> RIMCAS configuration is operationally significant. Verify runway geometry, monitored directions, alert types, timing, and colors for the active airport before relying on it.
+> RIMCAS is an aid, not a replacement for controller observation or local procedures. Verify the active airport, runway geometry, activity, alert types, and timings before relying on it.
 
-## Enable RIMCAS and alert types
+## What is always active
 
-Open **Alerts → Active alerts**.
+RIMCAS processing, label-only alert presentation where applicable, and red emergency-symbol behavior are always enabled. The old **Enabled**, **Label only**, and **Red emergency symbol** settings were removed.
 
-- **Enabled:** turns vSMR RIMCAS processing on or off.
-- **Label only:** limits the visual alert treatment to the label when appropriate.
-- **Red emergency symbol:** uses the emergency target treatment configured by the profile.
-- **All / None:** quickly enable or disable every alert type before refining the selection.
+Alert colors are not duplicated on the Alerts page. Edit aircraft stages and caution/warning label colors under **Display → Colors → RIMCAS**.
 
-Available alert labels are:
+## Active alert types
+
+Click an alert card to enable or disable that individual type. There are no All/None shortcuts.
 
 | Label | Meaning |
 | --- | --- |
-| `NO PUSH` | Pushback not authorized |
-| `NO TAXI` | Taxi movement not authorized |
-| `NO TKOF` | Takeoff not authorized |
-| `STAT RPA` | Stationary runway protected-area alert |
-| `RWY INC` | Runway incursion |
-| `RWY TYPE` | Runway use or aircraft-type mismatch |
-| `RWY CLSD` | Movement on a closed runway |
-| `HIGH SPD` | High-speed movement |
-| `EMERG` | Emergency squawk or emergency state |
+| `NO PUSH` | Reverse movement without Push, Taxi, or Line Up authorization |
+| `NO TAXI` | Forward movement without Taxi, Line Up, or Departure authorization |
+| `NO TKOF` | High-speed runway movement without Departure authorization |
+| `STAT RPA` | A stationary aircraft still in Departure status after the grace period |
+| `RWY INC` | An aircraft on a runway without Line Up or Departure authorization |
+| `RWY TYPE` | Movement on a runway direction configured for arrivals |
+| `RWY CLSD` | Movement on a closed runway pair |
+| `HIGH SPD` | Excessive off-runway ground speed outside Departure status |
+| `EMERG` | Emergency squawk `7700` |
 
-Disable only alerts that local procedures explicitly do not require.
+Disabled types are stored in the profile's inactive-alert list. Changes autosave and no longer jump back to the previous live selection.
 
-## Configure runway monitoring
+## RIMCAS runways
 
-Open **Alerts → RIMCAS runways**.
+Each row represents a reciprocal pair such as `09L / 27R` and contains:
 
-1. Select **Normal** or **Low visibility (LVP)** visibility configuration.
-2. Add the reciprocal runway pair if it is missing.
-3. Enable **ARR** for directions monitored for arrivals.
-4. Enable **DEP** for directions monitored for departures.
-5. Mark the runway **Closed** when movement must raise the closed-runway alert.
-6. Press the global **Save** button.
+- **ARR:** monitor the relevant direction for arrivals.
+- **DEP:** monitor the relevant direction for departures.
+- **Closed:** treat the pair as closed.
 
-The toolbar can select all arrivals, all departures, or open all configured runway pairs. An intentionally empty list remains empty after reload.
+Use **All ARR**, **All DEP**, or **Open all** for bulk changes. The `+` button adds a reciprocal runway pair; `x` removes a row.
 
-These choices configure vSMR monitoring only. They do not modify EuroScope's separate **Active Airports/Runways** dialog, because the EuroScope plug-in API exposes that state read-only.
+### EuroScope runway inheritance
 
-After that EuroScope dialog is accepted with OK, vSMR reloads ARR/DEP activity for conditional sector maps, weather components, the main view, and insets.
+EuroScope's **Active Airports/Runways** dialog remains authoritative for sector runway activity because the plug-in API exposes it read-only. vSMR does not change that dialog.
 
-## Configure timing
+When a profile has no configured runway rows—or contains the empty runway list left by an older editor—the Alerts page inherits the current EuroScope runway choices instead of showing an empty table. Editing and autosaving the table stores explicit rows for that profile. Removing every row returns the profile to inherited EuroScope runway monitoring after reload.
 
-Open **Alerts → Timing**.
+After the EuroScope dialog is accepted with **OK**, vSMR immediately refreshes ARR/DEP activity for RIMCAS, conditional maps, weather, the main radar, and insets. If exactly one airport is active and the current vSMR airport is no longer active, vSMR can adopt that airport; choose the airport from each Runtime Menu when the selection is ambiguous.
 
-- Set the conflict-countdown stages for normal conditions.
-- Set the separate LVP countdown stages.
-- Set the stage-two speed threshold in knots.
+## Visibility and conflict timing
 
-The profile data supports a five-step sequence, commonly ending at zero. Use local validated values rather than assuming the bundled example is correct for every airport.
+Choose **Normal** or **Low visibility (LVP)**. Each visibility mode has a five-value countdown:
 
-## Configure appearance
+- Stage 1
+- Stage 2
+- Stage 3
+- Stage 4
+- Alert
 
-Open **Alerts → Appearance** and set:
+The bundled fallbacks are `60, 45, 30, 15, 0` for Normal and `120, 90, 60, 30, 0` for LVP. Use locally validated values rather than assuming those defaults suit every airport.
 
-- aircraft stage-one color
-- aircraft stage-two color
-- caution-label text and background colors
-- warning-label text and background colors
-
-Test contrast on the actual map and monitor. RIMCAS colors are part of the active profile.
+The old Stage-two speed field was removed. The current movement thresholds are part of RIMCAS behavior, not an editable profile option.
 
 ## Ground-status effects
 
-The selected vSMR ground status affects authorization alerts:
+Ground status controls movement authorization:
 
 - `LNUP` authorizes runway entry and taxi movement, suppressing `RWY INC` and `NO TAXI` for that situation.
-- `LNUP` does **not** authorize takeoff, so `NO TKOF` remains possible.
+- `LNUP` does not authorize takeoff, so `NO TKOF` can still activate.
 - Change the aircraft to `DEPA` when takeoff is authorized.
 
-When an aircraft newly enters `DEPA`, `STAT RPA` has a 25-second grace period before a stationary aircraft can trigger it. Other RIMCAS alerts remain active during that interval. Leaving and later re-entering `DEPA` starts a new grace period.
+When an aircraft newly enters `DEPA`, `STAT RPA` waits 25 seconds before a stationary aircraft can trigger it. This allows time for the pilot's readback and initial movement. Other RIMCAS alerts remain active during that grace period. Leaving and later re-entering `DEPA` starts a fresh grace period.
 
-## Runtime commands
+## Runtime checks
 
 ```text
 .smr draw
 ```
 
-Toggles RIMCAS runway-area drawing. Use this to verify that the configured protected areas match the airport map.
+Toggles the protected runway-area overlay. Use it to verify that the RIMCAS geometry matches the airport map.
 
 ```text
 .smr status
 ```
 
-Prints the current RIMCAS runway states.
+Prints the current runway states (`ARR`, `DEP`, `BOTH`, or `CLSD`).
 
 ## Validation checklist
 
-- The correct active airport is selected.
-- All reciprocal runway identifiers are correct.
-- ARR, DEP, and Closed flags match the intended configuration.
-- Normal and LVP visibility are both reviewed.
-- Runway-area drawing aligns with the surface map.
-- Alert types and countdowns match local procedures.
-- Stage-one/stage-two colors are legible.
-- Line Up and Departure status behavior has been tested.
+- The intended active airport is selected.
+- Protected runway geometry aligns with the AVISO.
+- Reciprocal runway identifiers are correct.
+- ARR, DEP, and Closed flags match local operations.
+- Normal and LVP visibility and countdowns are reviewed.
+- Every required alert type is active.
+- RIMCAS colors are legible against both AVISO palettes.
+- Line Up and Departure behavior has been tested.
 
-If alerts are unexpected, use `.smr draw`, `.smr status`, and `.smr diagnostics`, then check [[Troubleshooting]].
+If behavior is unexpected, use `.smr draw`, `.smr status`, and `.smr diagnostics`, then see [[Troubleshooting]].

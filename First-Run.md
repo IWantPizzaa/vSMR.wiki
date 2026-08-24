@@ -1,34 +1,43 @@
 # First run
 
-Use this checklist after a new installation, update, or airport configuration change.
+Use this checklist after a fresh installation, an update, or an airport-configuration change. Beta.3 users must first complete the manual beta.4 migration described in [[Installation and updates|Installation-and-Updates]].
 
-## 1. Create a vSMR radar screen
+## 1. Confirm that the complete package is loaded
 
-In EuroScope, create or open the radar display named **SMR radar display**. vSMR is a plug-in screen, not a standalone application.
+In EuroScope, open **Other Settings → Plug-ins** and confirm `vSMR.dll` is loaded. Then create or open the radar display named **SMR radar display**. vSMR is a plug-in screen, not a standalone application.
 
-If the display is unavailable, check **Other Settings → Plug-ins** and confirm `vSMR.dll` is loaded.
+The beta.4 installation must contain both the top-level loader and its runtime/data tree:
+
+```text
+vSMR.dll                         loader 1.1.0
+vSMR_Data\Runtime\vSMR.Runtime.dll
+vSMR_Data\vSMR_webUI\
+```
+
+If the screen is unavailable or the Control Center is blank, stop here and use [[Troubleshooting|Troubleshooting]].
 
 ## 2. Select the active airport
 
 Open the vSMR Runtime Menu and set the active airport using its four-letter ICAO code, for example `LFPG`.
 
-The active airport controls:
+The active airport determines:
 
-- the default AVISO map
+- the default `vSMR_Data\AVISO\<ICAO>.geojson` map
 - weather shown in the METAR inset
 - inset state and presets
-- RIMCAS context
-- CPDLC/PDC eligibility
-- airport-specific dynamic features
+- RIMCAS runway context
+- CPDLC/PDC context
 
-When EuroScope has exactly one active airport and the current vSMR airport is no longer active, vSMR can adopt that unambiguous airport. With multiple active airports, select the airport separately on each vSMR surface screen.
+When EuroScope has exactly one active airport and the current vSMR airport is no longer active, vSMR can adopt the unambiguous airport. With multiple active airports, select the airport separately on each vSMR surface screen.
 
-## 3. Choose a profile and mode
+LFPG now uses the standard `LFPG.geojson`. The obsolete `LFPG_Dyna_fixed.geojson` and all related dynamic-ownership selection logic were removed in beta.4.
+
+## 3. Choose a profile and display mode
 
 Use the Runtime Menu to choose:
 
-- a **profile** for the target, tag, color, filter, and alert configuration
-- a **display mode** for the current operational visibility requirements
+- a **profile** for targets, trails, tags, colors, rules, display modes, and alerts
+- a **display mode** for current operational visibility and requirements
 
 The package contains five example profiles: `Default`, `Custom 1`, `Custom 2`, `Custom LFPG`, and `Custom LFMN`. Treat them as starting points and verify them against local procedures.
 
@@ -36,58 +45,66 @@ See [[Profiles and display modes|Profiles-and-Display-Modes]] before making perm
 
 ## 4. Open the Control Center
 
-Open it from the Runtime Menu, or enter:
+Open it from the Runtime Menu's settings button, or enter:
 
 ```text
 .smr
 ```
 
-The navigation rail contains:
+The beta.4 navigation rail contains:
 
 | Page | What it configures |
 | --- | --- |
-| Display | Colors, target symbols, tags, typography, and rules |
-| AVISO | Map geometry, labels, style, visibility, and source |
-| Alerts | RIMCAS alert types, runway monitoring, timing, and appearance |
-| Groups | Named AVISO visibility groups and their contents |
+| Display | Profile colors, target symbols/trails, tags, typography, and structured rules |
+| AVISO | Geometry styles, text styles, zoom visibility, and Night/Day palette |
+| Alerts | RIMCAS alert types, timings, runway pairs, and Normal/LVP monitoring |
+| Groups | AVISO group creation, order, membership, and default visibility |
 | Modes | Status visibility and operational requirements |
-| Profiles | Create, duplicate, rename, delete, activate, and filter profiles |
-| Settings | Data files, display resolution, CPDLC/PDC, and updates |
+| Profiles | Profile creation, duplication, naming, deletion, and activation |
+| Settings | Display preferences, automatic-update state, and data-file paths |
 
-The Control Center is modeless: you can leave it open while working in EuroScope.
+CPDLC connection and PDC reminders are not Control Center pages in beta.4; they are in the Runtime Menu's **CPDLC / PDC** popup.
 
-## 5. Verify the data sources
+There is no Save button. Valid edits are saved automatically in the background after a short delay. Use **Undo**, **Redo**, or **Revert** on the rail when necessary.
+
+## 5. Verify data sources
 
 Open **Settings → Data files** and confirm:
 
 - **Profiles** points to the intended `vSMR_Profiles.json`.
-- **AVISO GeoJSON** points to the airport map you intend to use.
-- **EuroScope alias** resolves to the `.cdm` template required for PDC.
+- **AVISO GeoJSON** points to the intended airport map.
+- **EuroScope alias** shows the `.cdm` alias source detected from EuroScope for PDC use.
 
-The normal airport map is `vSMR_Data\AVISO\<ICAO>.geojson`. LFPG prefers `LFPG_Dyna_fixed.geojson` when present.
+Use **Computer…** to select a supported local Profiles or AVISO file. Use **GitHub…** to import a supported GitHub file URL; vSMR validates the resource, downloads it to a collision-safe file, and activates that copy.
 
-If a source is wrong, use **Computer…** to select a local file or **GitHub…** to import a supported GitHub file URL. Imported GitHub resources are downloaded to a collision-safe file and activated from there.
+The EuroScope alias field is read-only. If it is empty, verify EuroScope's active alias configuration rather than trying to type a path into vSMR.
 
-## 6. Verify AVISO and groups
+## 6. Verify AVISO, palette, and groups
 
-Confirm that the airport surfaces, lines, and labels appear in the main display. Use the Runtime Menu's Groups control to enable only the layers needed for the current position.
+Confirm that airport surfaces, lines, and labels appear on the main radar. On the **AVISO** page:
 
-If the map is missing, first re-check the active airport and the AVISO path. Then use `.smr aviso reload` or the Control Center reload action.
+1. Switch between **Night** and **Day** and confirm both palettes are appropriate.
+2. Check that geometry and text categories appear at suitable zoom levels.
+3. Use the Runtime Menu's Groups control to show only the operational layers you need.
+
+Beta.4 stores both palettes in the same GeoJSON file; it does not use separate Day and Night maps. LFMN intentionally uses the same colors in both modes.
+
+If the map is missing, re-check the active airport and AVISO path, then run `.smr aviso reload`. Beta.4's installer should have replaced all official maps and removed the obsolete LFMM and LFPG Dyna files; review `vSMR_Data\AVISO-UPDATE-REPORT.json` if that migration looks incomplete.
 
 ## 7. Verify RIMCAS
 
-Open **Alerts → RIMCAS runways** and check every runway pair:
+Open **Alerts** and verify:
 
-- arrival monitoring
-- departure monitoring
-- closed-runway state
-- Normal and LVP visibility
+- active alert types
+- Normal and LVP conflict timings
+- each runway pair's arrival, departure, and closed-runway state
+- the currently selected Normal or Low visibility configuration
 
-Then review alert types, conflict countdowns, stage-two speed threshold, and colors. These settings are independent of EuroScope's **Active Airports/Runways** selections.
+If a profile has no saved runway pairs, vSMR inherits EuroScope's selected runways. Once pairs are explicitly configured, review them whenever airport/runway operations change.
 
-Do not use RIMCAS operationally until the map geometry, runway directions, and timing have been checked for the airport. See [[RIMCAS alerts|RIMCAS-Alerts]].
+RIMCAS alert rendering is always enabled; obsolete enable, label-only, emergency-symbol, appearance-color, and stage-two-speed controls are no longer present. Do not use RIMCAS operationally until map geometry, runway directions, alert types, and timing have been checked for the airport. See [[RIMCAS alerts|RIMCAS-Alerts]].
 
-## 8. Arrange the insets
+## 8. Arrange insets
 
 Use the Runtime Menu's Insets control to open the views you need:
 
@@ -96,17 +113,20 @@ Use the Runtime Menu's Insets control to open the views you need:
 - METAR
 - Timer
 
-Drag, resize, or snap them into place. Save an airport-specific preset when the layout is ready. See [[Insets and presets|Insets-and-Presets]].
+Drag, resize, or snap them into place. Save an airport-specific preset when the layout is ready. Insets and presets are scoped by airport rather than profile. See [[Insets and presets|Insets-and-Presets]].
+
+AVISO and SRW inherit EuroScope's **Sector → Inactive Sector Background** and retain a thin black border. Screen rotation comes from EuroScope's native **Rotate screen** setting; vSMR no longer has its own rotation field.
 
 ## 9. Check optional services
 
-- For native RDF, start TrackAudio and use `.smr rdf status`.
-- For VACDM, confirm the configured service URL and that current values appear.
-- For CPDLC/PDC, configure the Hoppie callsign/code and confirm a `.cdm` alias is resolved before connecting.
+- **Holding point:** add `vSMR / Holding Point` as both the Tag Item Type and left/right action for any EuroScope list column where it is needed. A tag's `HP` placeholder appears only in a detailed tag while empty. Clicking it opens runway-aware choices plus `[...]` for manual entry.
+- **Native RDF:** start TrackAudio and enter `.smr rdf status`.
+- **VACDM:** confirm the configured service and that current values appear.
+- **CPDLC/PDC:** open the Runtime Menu's **CPDLC / PDC** popup, set the login callsign, configure the protected Hoppie password, confirm the alias path, and connect. Configure reminder Delay/Cooldown there and press **Run** only when ready.
 
-These features are described on their own pages.
+See [[Targets, tags, and rules|Targets-Tags-and-Rules]], [[Native RDF|RDF]], [[VACDM|VACDM]], and [[CPDLC and PDC|CPDLC-and-PDC]] for details.
 
-## 10. Run diagnostics
+## 10. Run support diagnostics
 
 Enter:
 
@@ -114,16 +134,25 @@ Enter:
 .smr diagnostics
 ```
 
-Open the report from `vSMR_Data\Diagnostics\` and check the version, active sources, runtime, and expected configuration. Review it before sharing because operational callsigns and local paths may be included.
+EuroScope displays the exact file path. The preferred location is:
+
+```text
+<EuroScope plug-in directory>\vSMR_Data\Diagnostics\
+```
+
+If that directory is not writable, vSMR falls back to `%TEMP%\vSMR_Diagnostics\`. Confirm that the report identifies `2.0.0-beta.4`, the expected data/profile paths, and an appropriate crash-reporter status and directory.
+
+Review reports before sharing: known credentials and endpoint query strings are omitted, but operational callsigns and local paths may still appear.
 
 ## Before controlling
 
-- The correct airport is active.
-- The intended profile and display mode are selected.
-- The map and group visibility are correct.
+- The complete beta.4 loader/runtime/data package is installed.
+- The correct airport, profile, and display mode are active.
+- The AVISO map, palette, labels, and groups are correct.
 - RIMCAS monitors the intended runways and alert types.
-- Insets do not obscure important information.
-- External integrations show current, plausible data.
-- Any pending Control Center edits have been saved.
+- EuroScope rotation and all inset layouts behave correctly.
+- Optional integrations show current, plausible data.
+- Control Center edits have finished their automatic background save.
+- A known-good backup and rollback path are available.
 
-Operational data included with vSMR is a starting point, not a substitute for local validation.
+Bundled operational data is a starting point, not a substitute for local validation.

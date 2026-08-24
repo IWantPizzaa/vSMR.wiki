@@ -1,123 +1,170 @@
 # AVISO maps and groups
 
-AVISO is vSMR's airport-map system. It reads GeoJSON `FeatureCollection` documents containing airport geometry, reusable styles, labels, layers, and visibility groups.
+AVISO is vSMR's airport-map system. It renders validated GeoJSON `FeatureCollection` documents on the main surface display and in the AVISO inset.
 
-The active map is used by the main surface display and the AVISO inset.
+Version 2.0.0-beta.4 introduces the combined Night/Day map schema, grouped Geometry and Text editors, automatic background saving, consistent zoom visibility, and safer airport-file validation. It also removes the former LFPG Dyna map and all of its dynamic ownership logic.
 
-## Select the airport map
+## Select the airport and source
 
-The normal default path is:
+The packaged map for an airport uses the canonical path:
 
 ```text
 vSMR_Data\AVISO\<ICAO>.geojson
 ```
 
-For example, LFPG normally loads `vSMR_Data\AVISO\LFPG.geojson`. When present, LFPG prefers `LFPG_Dyna_fixed.geojson` because it also contains reviewed dynamic frequency-ownership data.
+For example, LFPG loads `vSMR_Data\AVISO\LFPG.geojson`. A canonical filename always wins over the legacy `AVISO_<ICAO>.geojson` compatibility fallback.
 
-To select another source:
+To activate another map:
 
-1. Open **Control Center → Settings → Data files**.
-2. Under **AVISO GeoJSON**, choose **Computer…** for a local file or **GitHub…** for a supported GitHub URL.
-3. Confirm the displayed active path.
-4. Save configuration changes when requested.
+1. Select the intended airport from the Runtime Menu.
+2. Open **Control Center > Settings > Data files**.
+3. Under **AVISO GeoJSON**, select **Computer...** or **GitHub...**.
+4. Confirm that the displayed active path is the file you selected.
 
-A local computer file remains in its original location. A GitHub file is validated, downloaded to a collision-safe path under `vSMR_Data\AVISO\`, and activated there.
+A computer file remains in its original location. A supported GitHub file is downloaded to a collision-safe path under `vSMR_Data\AVISO\`. The explicit selection is stored for that airport and remains authoritative until it is changed or becomes unavailable.
 
-To refresh the active file, use the Control Center reload action or:
+The selected document must identify the active airport. Prefer `metadata.icao`; the canonical forms `<ICAO>.geojson`, `<ICAO>_AVISO.geojson`, and `AVISO_<ICAO>.geojson` can also identify it. A custom name such as `LFPG_Custom.geojson` should therefore include `metadata.icao: "LFPG"`. vSMR refuses to activate a map for a different airport.
+
+Use either command to open or reload AVISO:
 
 ```text
+.smr aviso editor
 .smr aviso reload
 ```
 
-If you have unsaved AVISO edits, Reload asks before discarding them.
+## Filename and schema validation
 
-## Edit geometry
+Before activation or saving, vSMR checks that:
 
-Open **Control Center → AVISO → Geometry**.
+- the root is a GeoJSON `FeatureCollection`
+- `features` is an array
+- `metadata`, when present, is an object
+- `metadata.schema_version`, when present, is an integer from 1 to 2
+- persisted feature IDs are not duplicated
+- every feature has a properties object and supported, valid geometry
+- the detected airport matches the currently selected airport
 
-1. Search for a surface, line, or style.
-2. Select one item, Ctrl-click to toggle additional items, or Shift-click to select a range.
-3. Enable or disable visibility.
-4. Edit the fill and/or line color, opacity, and line/outline width offered for that geometry.
-5. Optionally add the selection to a group.
-6. Press the global **Save** button.
+A future schema version is rejected instead of being partially interpreted. Invalid primary data is not silently overwritten.
 
-Supported line/outline width is 0.25–8. Invalid hexadecimal colors are rejected.
+Schema-2 files do not have to contain Day colors. A custom file without palette metadata remains usable as a Night-only map.
 
-A style from the document's shared style catalog supplies the default appearance for every feature that references it. A value stored directly on one feature is an object-specific override and takes precedence.
+## Night and Day palettes
 
-## Edit labels
+The **Night** and **Day** buttons are in the AVISO editor toolbar. The selection is saved with the radar screen's ASR state and switches the main view and every AVISO inset together.
 
-Open **Control Center → AVISO → Text**.
+Both palettes live in one GeoJSON document:
 
-1. Choose a text style and search for the label.
-2. Select one or multiple labels.
-3. Edit the text, visibility, font, size, color, halo, or zoom visibility.
-4. Choose the editing scope:
-   - **Selected label** creates/changes an object-specific override.
-   - **Current text group** changes the shared style used by the group.
-   - **All AVISO text** changes the applicable shared styles across the document.
-5. Press **Save**.
+- Existing `paint` values are the complete Night palette.
+- `paint.palette-overrides.day` contains only changed Day colors for a reusable style.
+- `properties.palette-overrides.day` contains a feature-specific Day override.
+- A missing Day color inherits the corresponding Night color.
 
-Supported ranges are:
+Geometry and Text editor swatches follow the selected palette. Editing a Night color changes base paint; editing a Day color changes the compact Day override. Visibility, opacity, line width, font, size, halo width, and zoom visibility are shared between palettes.
 
-- text size: 6–32
-- halo width: 0–6
-- zoom level: 0–14, with a readable distance description shown in the editor
+LFMN intentionally uses the same colors in both palettes. Other bundled airports can also inherit a Night color wherever no Day-specific override is necessary.
 
-Use the narrowest editing scope that matches your intention. Editing a shared style can affect many labels at once.
+## Edit geometry styles
+
+Open **Control Center > AVISO > Geometry**.
+
+The left list contains reusable geometry styles grouped by their map layer. It does not expose thousands of individual polygons and lines.
+
+- Click a style to select it.
+- Ctrl-click toggles an additional style.
+- Shift-click selects a contiguous range.
+- Click the eye beside a style to show or hide that style.
+- The swatch previews the selected Night or Day color.
+
+The editor changes the primary color and opacity of every selected style. For an area, the primary color is its fill; for a line, it is its stroke. Polygon outlines are not rendered in beta.4, so changing an area cannot leave an unrelated outline color around it. Line features continue to use their stroke color.
+
+Hex, Hue, Red, Green, Blue, and Opacity values can be edited as text as well as with the visual controls, which makes copy and paste possible. Invalid hexadecimal colors are rejected.
+
+## Edit text styles
+
+Open **Control Center > AVISO > Text**.
+
+Like Geometry, Text shows reusable styles grouped by layer. Individual label strings come from the GeoJSON source and are intentionally not editable in the Control Center.
+
+Select one or several styles with click, Ctrl-click, or Shift-click. The eye beside each style controls its visibility. The editor can then change only the properties you touch across the whole selection:
+
+- text or halo color
+- font
+- text size, from 6 to 32
+- halo width, from 0 to 6
+- zoom visibility, from level 0 to 14
+
+Mixed values remain mixed until that field is changed, so selecting several styles does not accidentally flatten their other settings.
+
+## Zoom visibility
+
+`zoomLevel` is the minimum close-range level at which a feature or label becomes visible. Beta.4 calculates it from the geographic distance between opposite viewport corners and applies the same rule to labels, lines, and polygons in both the main view and the AVISO inset.
+
+| Level | Visible at |
+| ---: | --- |
+| 0 | All ranges |
+| 1 | 34 km or closer |
+| 2 | 28 km or closer |
+| 3 | 22 km or closer |
+| 4 | 18 km or closer |
+| 5 | 14 km or closer |
+| 6 | 12 km or closer |
+| 7 | 9.5 km or closer |
+| 8 | 8 km or closer |
+| 9 | 6 km or closer |
+| 10 | 5 km or closer |
+| 11 | 4 km or closer |
+| 12 | 3 km or closer |
+| 13 | 2.5 km or closer |
+| 14 | 2 km or closer |
+
+Because each viewport has its own dimensions and geographic span, the main view and an inset can cross a threshold at different times even though they use the same calculation.
+
+The bundled beta.4 maps use zoom level 9 for gate/stand labels and level 7 for taxiway labels outside LFPG and LFMN. LFPG and LFMN retain their airport-specific thresholds.
+
+## Automatic saving, Undo, and Revert
+
+There is no Save button. Every valid AVISO, group, profile, and display change is saved in the background after a short 300 ms debounce. The Control Center remains usable while the write is in progress, and a newer edit is queued rather than discarded.
+
+- **Undo** and **Redo** apply and persist editor history snapshots.
+- **Revert** cancels queued writes and reloads the last validated files.
+- If the source changes outside vSMR while an edit is pending, vSMR refuses to overwrite it and asks for a reload.
+- Validated writes are transactional and retain recovery data where applicable.
 
 ## Create and manage groups
 
-Groups allow controllers to toggle related map content from the Runtime Menu.
+Groups combine map content into operational visibility switches.
 
-### Create a group
-
-1. Open **Control Center → Groups**.
-2. Click **+**.
-3. Enter a clear name.
-4. Click **Add/remove…**.
+1. Open **Control Center > Groups**.
+2. Use the larger buttons at the bottom of the group list to create, duplicate, or delete a group.
+3. Give the group a clear name.
+4. Select **Add/remove...** under Contents.
 5. Switch between **Text**, **Lines**, and **Areas**.
-6. Search, select individual content, use **Select shown**, or clear filtered content.
-7. Close the chooser.
-8. Press **Save**.
+6. Select individual entries, or use **Select shown** and **Clear shown** with the current filter.
+7. Close the selector when finished.
 
-Use the duplicate button to create a variation or **−** to delete a group. **Clear** removes all members without deleting the group.
+Use **Clear** to remove every member without deleting the group. Groups can be dragged to reorder them. New, duplicated, deleted, and reordered groups appear immediately; no manual list refresh or Save action is required.
 
-Groups can also be populated from the Geometry editor using **Add selection to group**.
+To use a group operationally, open the Runtime Menu's **Groups** popup and toggle its eye. The main AVISO and AVISO inset update together.
 
-### Toggle a group during a session
+## Beta.4 bundled-map migration
 
-Open the Runtime Menu's Groups control and toggle the group. This is immediate and updates the main display and AVISO inset together.
+Beta.4 is an intentional all-airport AVISO migration because every bundled map needs the Night/Day-capable data format. Its installer policy replaces every bundled map after creating a complete rollback backup, even when normal local-edit protection is enabled.
 
-Bundled group concepts include runway details, ground-layout arrows, holding positions, stands and gates, and VFR points. Actual groups depend on the selected AVISO document.
+The beta.4 dataset also:
 
-## LFPG dynamic frequency ownership
+- replaces the bundled LFPG and LFMN maps
+- removes AMSR, TMA, and VFR labels from every bundled airport
+- removes obsolete `LFMM.geojson`
+- removes `LFPG_Dyna_fixed.geojson` and all LFPG dynamic frequency-ownership behavior
+- keeps `LFPG.geojson` as the only automatic LFPG default
+- retains supported packaged variants such as `LFPG_Custom.geojson` without selecting them automatically
 
-In beta.3, `LFPG_Dyna_fixed.geojson` can dynamically show ground-frequency territory from EuroScope's connected-controller state.
+Later releases can explicitly update no AVISOs, selected canonical airport files, or every bundled file. See [[Installation and updates|Installation-and-Updates]] for local-edit protection, staged replacements, reports, and rollback behavior.
 
-- Territory inherited by your connected position appears blue and does not show its own frequency label.
-- Territory owned by another connected position keeps its service color and shows a frequency label.
-- Territory with no connected owner in its takeover chain is hidden.
-- DEL frequency points are ignored until dedicated polygons are available.
-- RMP works as one service: any reviewed RMP position activates all six RMP polygons.
-- When you are the RMP controller, you own all six and see no RMP labels.
-- When another RMP controller is connected, six area-specific configured labels are shown.
+## Troubleshooting
 
-Controller connection, position, and primary-frequency changes update the main display and AVISO inset. This dynamic behavior is enabled only for LFPG in 2.0.0-beta.3.
+If a map does not load, check the active airport, actual source path, filename/`metadata.icao`, schema version, and GeoJSON validity. If text exists in the source but is not visible, check the style eye, group visibility, selected Night/Day palette, and `zoomLevel` threshold.
 
-## Main view and AVISO inset
+If a reload is required after an external edit, use `.smr aviso reload`. Use Revert only when you intend to discard Control Center changes and restore the last validated files.
 
-Both viewports use the same active document and group visibility. The AVISO inset has independent pan and cursor-anchored wheel zoom. Its position and view can be stored in an airport preset.
-
-See [[Insets and presets|Insets-and-Presets]].
-
-## Recover from a bad edit
-
-- Use Control Center Undo before saving.
-- Use Reload to discard the current draft after accepting its warning.
-- Use **Settings → Restore .bak** for a validated profile backup where applicable.
-- Use **Settings → Bundled defaults** to restore packaged recovery defaults.
-- Restore a complete installer backup for a full installation rollback.
-
-vSMR performs validated, transactional saves and refuses to overwrite a source that changed externally while edits were pending.
+See [[Insets and presets|Insets-and-Presets]] for AVISO inset movement, rotation, backgrounds, and saved layouts.

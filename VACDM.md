@@ -1,30 +1,33 @@
 # VACDM
 
-vSMR can retrieve VACDM data and use it in tags, display-mode filters, structured color rules, and PDC workflows.
+vSMR 2.0.0-beta.4 retrieves vACDM pilot data for tags, display-mode requirements, structured color rules, PDC time prefill, and automatic PDC reminders.
 
-## Available values
+## Available data
 
-- TOBT — Target Off-Block Time
-- TSAT — Target Start-up Approval Time
-- TTOT — Target Take-Off Time
-- ASAT — Actual Start-up Approval Time
-- AOBT — Actual Off-Block Time
-- ATOT — Actual Take-Off Time
-- ASRT — Actual Start-up Request Time
-- AORT — Actual Off-Block Request Time
-- CTOT — Calculated Take-Off Time
-- event-booking state
+| Token | Meaning |
+| --- | --- |
+| `tobt` | Target Off-Block Time |
+| `tsat` | Target Start-up Approval Time |
+| `ttot` | Target Take-Off Time |
+| `asat` | Actual Start-up Approval Time |
+| `aobt` | Actual Off-Block Time |
+| `atot` | Actual Take-Off Time |
+| `asrt` | Actual Start-up Request Time |
+| `aort` | Actual Off-Block Request Time |
+| `ctot` | Calculated Take-Off Time |
+| `event_booking` | Event-booking flag, displayed as `B` when present |
 
-When the backend has no TOBT, vSMR can fall back to the flight plan's EOBT.
+Times are displayed as four-digit UTC `HHMM` values. When the backend has no TOBT, the `tobt` tag can fall back to the flight plan's EOBT. That display fallback does not count as a current successful vACDM snapshot for reminders.
 
-## Configure the server
+## Configure the backend
 
-In 2.0.0-beta.3, the VACDM backend URL is stored in the metadata object at the end of `vSMR_Data\vSMR_Profiles.json`.
+Beta.4 does not expose the server URL as a Control Center field. It remains in the `_vsmr` metadata entry at the end of the active `vSMR_Profiles.json` array.
 
-1. Close EuroScope or make sure there are no pending Control Center edits.
-2. Back up `vSMR_Profiles.json`.
-3. Open the file in a JSON-aware text editor.
-4. Find the final `_vsmr` metadata object and set:
+1. Check the active Profiles path under **Control Center > Settings > Data files**.
+2. Close EuroScope, or make certain no Control Center edit is pending.
+3. Back up that Profiles file.
+4. Open it in a JSON-aware editor.
+5. In the final `_vsmr` object, set the base URL:
 
    ```json
    {
@@ -37,65 +40,83 @@ In 2.0.0-beta.3, the VACDM backend URL is stored in the metadata object at the e
    }
    ```
 
-5. Keep the complete existing metadata object; change only the `server_url` value.
-6. Save valid JSON.
-7. Start/reload vSMR with `.smr reload`.
+6. Preserve the rest of the existing `_vsmr` metadata and the surrounding JSON array.
+7. Save valid JSON and restart EuroScope, or use `.smr reload`.
 
-vSMR removes a trailing slash and requests:
+Enter the HTTPS service base only. vSMR trims a trailing slash and requests:
 
 ```text
 <server_url>/api/v1/pilots
 ```
 
-Leave the URL empty to disable polling.
+URLs containing credentials, a query string, a numeric/local host, or no public domain are rejected. If `server_url` is missing, empty, or invalid, vACDM polling is disabled for that Profiles source.
 
-The bundled profile database uses `https://cdm.vatsim.fr` as its example/default service URL.
+The bundled beta.4 Profiles file uses `https://cdm.vatsim.fr`. vSMR polls in the background; a snapshot that has not been refreshed successfully for about one minute is treated as stale for PDC reminders.
 
-## Add VACDM data to tags
+## Add vACDM values to tags
 
-Open **Control Center → Display → Tags**, select the appropriate departure/status definition, and add the required VACDM token to a normal or detailed line. Save the profile and test it against an aircraft whose callsign exists in the backend snapshot.
+1. Open **Control Center > Display > Tags**.
+2. Select the required departure, arrival, airborne, or status definition.
+3. Add the vACDM token to a normal or detailed line.
+4. Wait for automatic background saving.
+5. Test with an aircraft whose callsign exists in the service response.
 
-Typical values include `tobt`, `tsat`, `ttot`, `asat`, `aobt`, `atot`, `asrt`, `aort`, and `ctot`.
+The tag preview uses sample values. An empty live value normally means that the callsign or field is absent from the current backend snapshot.
 
-## Use VACDM in a display mode
+## Filter a display mode
 
-Open **Control Center → Modes** and enable:
+Open **Control Center > Modes**. The vACDM-related requirements are:
 
-- **Valid TSAT** to require a current valid TSAT.
-- **Active TOBT** to require an active TOBT.
+- **Valid TSAT**: show only targets whose TSAT is currently valid, including a valid TSAT linked to a CTOT.
+- **Active TOBT**: show only targets with an active confirmed or unconfirmed TOBT state, with or without a startup delay.
 
-These are visibility requirements. If VACDM is unavailable or stale, a restrictive mode can hide aircraft. Keep a fallback mode that does not depend on VACDM.
+These are visibility requirements. If vACDM is unavailable, stale, or missing the aircraft, a restrictive mode can hide that target. Keep an operational fallback mode without vACDM requirements.
 
-## Use VACDM color rules
+## Use structured color rules
 
-Open **Control Center → Display → Rules** and create a rule with source `vacdm`.
+Open **Control Center > Display > Rules**, create a rule, and choose **VACDM** as its source. Beta.4 presents the source, token, and supported condition as lists rather than requiring free-form matching text.
 
-Useful combinations found in bundled examples include:
+Available rule tokens are `tobt`, `tsat`, `ttot`, `asat`, `aobt`, `atot`, `asrt`, `aort`, and `ctot`.
 
-| Token | Condition | Example use |
-| --- | --- | --- |
-| `tobt` | `unconfirmed` | Highlight an unconfirmed TOBT |
-| `tobt` | `confirmed` | Show a confirmed TOBT state |
-| `tobt` | `confirmed_delay` | Highlight a confirmed delay |
-| `tsat` | `valid` | Show a usable TSAT |
-| `tsat` | `future` | Show a future TSAT |
-| `tsat` | `expired` | Warn that TSAT expired |
+### TOBT conditions
 
-Limit the rule to the relevant departure/status and choose whether it changes target, tag, or text color. Rules are evaluated in profile order.
+| Condition | Meaning |
+| --- | --- |
+| `any` | Always match this criterion |
+| `set` / `missing` | Value is present or absent |
+| `inactive` | No active TSAT exists, or ASAT has been set |
+| `unconfirmed` / `confirmed` | TOBT state without a startup delay |
+| `unconfirmed_delay` / `confirmed_delay` | TSAT is at least five minutes after TOBT |
+| `expired` | The TOBT/TSAT timing is no longer operationally current |
+
+### TSAT conditions
+
+| Condition | Meaning |
+| --- | --- |
+| `any`, `set`, `missing`, `inactive` | General availability/activity tests |
+| `future`, `valid`, `expired` | TSAT relative to the current UTC time |
+| `future_ctot`, `valid_ctot`, `expired_ctot` | The same timing states when CTOT is also present |
+
+The valid band is approximately five minutes before to five minutes after TSAT. Other time tokens provide `any`, `set`, `missing`, `future`, and `past` conditions.
+
+A rule can contain several criteria and can be limited by tag type, status, and normal/detailed context. It can override target, tag-background, or tag-text color. Rules are evaluated in profile order.
 
 ## PDC integration
 
-When the current VACDM snapshot contains TSAT or CTOT, the PDC composer pre-fills them. It places TSAT before the optional CTOT in the window and outgoing clearance.
+When a current snapshot contains TSAT or CTOT, the PDC composer pre-fills them and puts TSAT before CTOT in the window and outgoing clearance.
 
-Automatic PDC reminders also require a current successful VACDM snapshot. See [[CPDLC and PDC|CPDLC-and-PDC]].
+Automatic reminders require a configured server and a current successful snapshot. The complete eligibility, Delay, Cooldown, and session-reset behavior is documented in [[CPDLC and PDC|CPDLC-and-PDC]].
 
 ## Troubleshooting
 
-If values are empty:
+If values are empty or stale:
 
-1. Confirm `_vsmr.vacdm.server_url` is correct and valid JSON.
-2. Confirm the URL is reachable and implements `/api/v1/pilots`.
-3. Confirm the aircraft callsign matches the backend record.
-4. Confirm the backend actually provides the expected fields.
-5. Check whether the display mode hides aircraft without valid VACDM data.
-6. Run `.smr diagnostics` and use temporary verbose logging if needed.
+1. Verify the active Profiles path and `_vsmr.vacdm.server_url`.
+2. Confirm that the file remains valid JSON and the URL is an HTTPS base URL.
+3. Confirm that `<server_url>/api/v1/pilots` is reachable.
+4. Confirm that the aircraft callsign and expected fields exist in the response.
+5. Check whether the active display mode requires a valid TSAT or TOBT.
+6. Use `.smr diagnostics` for a redacted runtime report.
+7. Enable verbose logging only while reproducing a problem, then disable it.
+
+If the Control Center reports that the Profiles file changed externally, reload it rather than allowing one editor to overwrite the other.

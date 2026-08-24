@@ -1,143 +1,159 @@
 # Targets, tags, and color rules
 
-Open **Control Center → Display** to configure the active profile's target symbols, colors, tag layouts, typography, and conditional color rules.
+Open **Control Center → Display** to edit the active profile. The four tabs are **Colors**, **Icons**, **Tags**, and **Rules**. Valid changes autosave in the background.
 
 ## Target symbols
 
 Open **Display → Icons** and choose:
 
-- **NOVA:** a clean filled primary-return silhouette.
-- **Icon:** an aircraft-type silhouette using the bundled aircraft database and PNG icon set.
-- **Triangle:** a simple directional target symbol.
+- **NOVA:** the original vSMR-style irregular primary return with a white diamond/cross secondary return.
+- **Icon:** an aircraft-type silhouette from the bundled aircraft database and icon set.
+- **Triangle:** a directional symbol whose map size follows the current zoom.
 
-The preview shows each style at a comparable visual size.
+The **Symbol size** control ranges from `0.50×` to `1.50×`. `1.00×` is the normal size; for **Icon**, this represents the aircraft's real-world length and wingspan at the current map scale. The other values proportionally enlarge or shrink the chosen symbol without disabling normal zoom scaling.
 
-### Symbol options
+The old **Show primary target**, fixed-pixel sizing, and small-icon boost controls were removed. NOVA's primary return is intrinsic to NOVA and is always drawn.
 
-- **Show primary target:** show or hide the filled primary return. This also affects the NOVA preview.
-- **Fixed pixel size:** keep the icon size more consistent on screen instead of scaling only from aircraft dimensions and map scale.
-- **Scale:** adjust the fixed-size symbol from 0.25× to 2.00×.
-- **Small icon boost:** increase the readability of small targets at wider zoom levels.
-- **Factor:** control the strength of the small-icon boost.
+If aircraft silhouettes are missing, verify `ICAO_Aircraft.json` and `aircraft_icons\`; unknown types use a wake-category fallback where possible.
 
-Set the matching display resolution under **Settings → Display** (`1080p`, `2k`, or `4k`) before judging small-icon sizing.
+## Position trails
 
-If Icon silhouettes are missing, confirm `ICAO_Aircraft.json`, `aircraft_icons\`, and the active Icon style. Unknown types may use a fallback symbol.
+Enable **Show moving-aircraft trail**, then choose the number of **Ground points** and **Airborne points** from 0 to 16. vSMR uses the airborne count above 50 kt and the ground count otherwise. Trails are drawn only for moving aircraft above 5 kt.
 
-## Colors
+The appearance follows the selected target style:
 
-Open **Display → Colors**. The color tree groups configurable colors for tags, targets, RIMCAS, and SRW 1.
+- **NOVA:** three cyan primary-return afterglows plus compact white history dots.
+- **Icon:** small filled bubbles that become greyer, smaller, and more transparent with age.
+- **Triangle:** hollow circles that become smaller and fainter with age.
 
-1. Search or select a color entry.
-2. Use the saturation/brightness area and Hue, Red, Green, Blue, and Opacity sliders.
-3. Use the HEX field under **Advanced** when an exact value is required.
-4. Press the reset button to restore the selected entry's default draft value.
-5. Press the global **Save** button when finished.
+## Target colors
 
-The adjacent swatch is a preview, not a separate system color picker. Opacity is significant for items that support transparency.
+Open **Display → Colors**. The list is ordered by Tags, Targets, RIMCAS, and SRW 1 families.
+
+For the **NOVA** style, the Targets family shows only **Target**, the general primary-return color. With **Icon** or **Triangle**, that general target entry is hidden and the departure/arrival status colors are shown instead.
+
+Select an entry and edit it with the saturation/brightness field, Hue, Red, Green, Blue, Opacity, or Hex controls. All six numeric/text values can be typed directly for precise copy and paste. The swatch is a preview; it does not open a second system color picker.
 
 ## Tag definitions
 
-Open **Display → Tags**. Definitions are organized by target class and status, including departure, arrival, airborne, and uncorrelated targets.
+Open **Display → Tags**. Definitions are grouped as Departure, Arrival, Uncorrelated, and Airborne, with status-specific definitions beneath them.
 
-Each definition can contain up to the visible lines for:
+Every definition can contain a **Normal** and **Detailed** layout. Each non-empty editor row becomes one rendered tag row. Enable **Detailed tag inherits normal** to keep both layouts identical.
 
-- a **Normal** tag
-- a **Detailed** tag
+Select a line, choose a token from the list, and click **Insert token**. You can also type space-separated tokens directly. Prefix a token with `b:` for bold text, for example `b:callsign`.
 
-Select a definition, place the cursor in a line, choose a token, and click **Insert token**. Tokens can also be typed and separated with spaces.
+### Edit several definitions at once
 
-Enable **Detailed tag inherits normal** when the detailed layout should exactly follow the normal definition.
+The tag list supports multiple selection:
 
-### Core tag tokens
+- Click to select one definition.
+- `Ctrl`+click toggles individual definitions.
+- `Shift`+click selects a continuous range.
+- `Ctrl`+`Shift`+click adds a continuous range.
+- `Ctrl`+`A` selects every definition.
+- `Esc` returns to only the current definition.
+
+The editor initially shows the current definition. Changing its Normal/Detailed content applies that complete layout to every selected definition. Use multi-selection only when those definitions are meant to share the same content, and use Undo immediately if the selection was broader than intended.
+
+### Available tag tokens
 
 | Token | Meaning |
 | --- | --- |
-| `callsign` | Aircraft callsign |
-| `actype` | Aircraft type |
-| `sctype` | Short aircraft type |
-| `wake` | Wake turbulence category |
+| `callsign` | Aircraft callsign, including communication and controller-state markers |
+| `actype` | Aircraft type, shortened to four characters |
+| `sctype` | Aircraft type, replaced by the assigned squawk when there is a squawk mismatch |
+| `sqerror` | Assigned squawk prefixed with `A` when the observed squawk does not match |
 | `deprwy` | Departure runway |
-| `gs` | Groundspeed |
+| `seprwy` | Departure runway at low speed; groundspeed above 25 kt |
+| `arvrwy` | Arrival runway |
+| `srvrwy` | Groundspeed until below 25 kt; arrival runway at low speed |
+| `gate` | Gate/stand read from the EuroScope scratchpad |
+| `sate` | Gate/stand at low speed; groundspeed above 25 kt |
 | `flightlevel` | Altitude/flight level |
+| `gs` | Groundspeed |
+| `tobt` | VACDM target off-block time (`HHMM`) |
+| `tsat` | VACDM target startup approval time (`HHMM`) |
+| `ttot` | VACDM target takeoff time (`HHMM`) |
+| `asat` | VACDM actual startup approval time (`HHMM`) |
+| `aobt` | VACDM actual off-block time (`HHMM`) |
+| `atot` | VACDM actual takeoff time (`HHMM`) |
+| `asrt` | VACDM actual startup request time (`HHMM`) |
+| `aort` | VACDM actual off-block request time (`HHMM`) |
+| `ctot` | Calculated takeoff time (`HHMM`) |
+| `event_booking` | `B` when a VACDM event booking is present; blank otherwise |
 | `tendency` | Climb/descent tendency |
-| `scratchpad` | EuroScope scratchpad |
-| `remark` | Flight-strip annotation/remark |
+| `wake` | Wake turbulence category |
+| `ssr` | Observed SSR/squawk code |
 | `asid` | Assigned SID |
+| `ssid` | Short form of the assigned SID |
+| `origin` | Origin aerodrome |
+| `dest` | Destination aerodrome |
+| `groundstatus` | Effective vSMR ground status, including the lineup override |
+| `clearance` | Clickable startup/departure clearance flag: `[ ]` or `[x]` |
+| `systemid` | Generated system identifier for uncorrelated traffic |
 | `uk_stand` | Stand field |
-| `sqerror` | Squawk error state |
-| `groundstatus` | Effective ground status |
-| `systemid` | System identifier for uncorrelated traffic |
+| `remark` | Flight-strip annotation/remark |
+| `scratchpad` | EuroScope scratchpad, excluding the internal holding-point field |
+| `holdingpoint` | Synchronized runway holding point |
 
-VACDM time/state values and datalink clearance state are also available to the rendering/rule system when their integrations are configured. See [[VACDM]] and [[CPDLC and PDC|CPDLC-and-PDC]].
+These are the complete beta.4 tag-definition tokens. Structured color rules deliberately expose a smaller, source-specific subset described below.
 
-### Formatting a token
+### Holding-point token
 
-Bundled profiles use the `b:` prefix for bold output, for example `b:callsign`. Keep a copy of a working profile before experimenting with manually typed token modifiers.
+An empty `holdingpoint` is omitted from a normal tag, including its row if the row contains nothing else. In a detailed tag it becomes a clickable `HP` placeholder. Left- or right-click the placeholder or assigned value to choose a holding point for the aircraft's assigned runway; `[...]` opens manual entry.
+
+The assignment is stored as an `HP:<value>` field in EuroScope's synchronized controller scratchpad, so other controllers receive it without another server. Other scratchpad content is preserved. Values are uppercased and limited to eight letters, numbers, hyphens, or slashes.
+
+For EuroScope aircraft lists, configure **vSMR / Holding Point** as the column's Tag Item Type and its left/right button function. Empty list cells remain clickable without displaying `HP`.
 
 ## Tag options
 
-- **Rounded corners:** use rounded tag backgrounds.
-- **Auto deconfliction:** allow vSMR to reposition tags to reduce overlap.
-- **Speed-based gate:** use speed in gate/on-ground classification where applicable.
-- **Departure / arrival colors:** use the separate departure and arrival color sets.
-- **Leader line:** set the line length connecting a displaced tag to its target.
-- **Label size:** select the active profile's label-size level.
-- **Typeface:** choose from the fonts listed by the profile.
-- **Weight:** Regular, Bold, or Italic.
+Beta.4 exposes only:
 
-Tag background padding is applied consistently in the main display, AVISO inset, and SRW 1.
+- **Rounded corners**
+- **Auto deconfliction**
+- **Typeface**
+- **Weight** (`Regular`, `Bold`, or `Italic`)
+- **Label font size** (`1` to `5`)
 
-## Status-specific configuration
-
-Configure separate definitions and colors where needed for:
-
-- No FPL
-- Push
-- Startup
-- Taxi
-- Line Up
-- Departure
-- airborne departure/arrival
-- departure/arrival on runway
-
-Line Up is independent inside vSMR even though it is published to EuroScope as `TAXI`. See [[Runtime menu and daily use|Runtime-Menu-and-Daily-Use]].
+Speed-based gate classification, departure/arrival color toggles, leader-line length, and the old label-size slider are obsolete and are removed from normalized profile data.
 
 ## Structured rules
 
-Rules conditionally override target, tag-background, or text colors. They are evaluated in the order shown in the profile.
+Rules are evaluated in list order and can override target, tag-background, and/or text colors.
 
 ### Create a rule
 
 1. Open **Display → Rules**.
-2. Click **+** or duplicate a similar rule.
-3. Give it a descriptive name.
-4. Add one or more match conditions.
-5. Select the target class, statuses, and Normal/Detailed scope.
-6. Enable the color outputs to override.
-7. Save and test the result with representative traffic.
+2. Use the buttons below the list to create or duplicate a rule.
+3. Give it an optional descriptive name.
+4. Add one or more Match conditions.
+5. Choose its tag class, statuses, and Normal/Detailed scope.
+6. Enable the color outputs it should override.
+7. Let the change autosave and test it with representative traffic.
 
-### Match fields
+The trash-can button deletes the selected rule.
 
-Each condition contains a **source**, **token**, and **condition**. Available source families are:
+### Match lists
 
-- `vacdm`
-- `runway`
-- `aircraft`
-- `flightplan`
-- `tag`
-- `aviso`
+Source, token, and condition are selected from lists; beta.4 no longer relies on free-form token or condition entry.
 
-The exact token and condition must be meaningful for that source. Bundled VACDM examples use combinations such as `tobt` with `confirmed`/`confirmed_delay`, and `tsat` with `valid`, `future`, or `expired`.
+| Source | Tokens | Conditions |
+| --- | --- | --- |
+| **VACDM** | `tobt`, `tsat`, `ttot`, `asat`, `aobt`, `atot`, `asrt`, `aort`, `ctot` | Token-specific time/state choices |
+| **Runway** | `deprwy`, `seprwy`, `arvrwy`, `srvrwy` | `any`, `set`, `missing` |
+| **SID / custom** | `asid`, `ssid` | `any`, `set`, `missing`, plus supported `in:` / `not_in:` values |
 
-Multiple conditions on one rule must describe the combined case you want to highlight.
+TOBT choices include `inactive`, `unconfirmed`, `confirmed`, delayed variants, and `expired`. TSAT choices include `future`, `valid`, `expired`, and their CTOT variants. Other VACDM times use `future` and `past` in addition to `any`, `set`, and `missing`. Supported values already present in an imported profile remain available in the relevant list.
+
+All Match rows on a rule must match. Use **+ condition** to add another row and `x` to remove one.
 
 ### Applies-to scope
 
 A rule can be limited to:
 
 - any, departure, arrival, airborne, or uncorrelated tag class
-- one or more statuses
+- one or more ground/aircraft statuses
 - any, normal, or detailed tags
 
 It can override any combination of:
@@ -146,8 +162,10 @@ It can override any combination of:
 - tag background color
 - text color
 
-Place more specific rules deliberately and test the profile order when several rules match the same aircraft.
+Use the status dropdown to choose several statuses or all statuses. Keep the order intentional when multiple rules can match the same aircraft.
 
-## Save and test
+## Autosave, Undo, and Revert
 
-All these fields modify the shared Control Center draft. Use Undo/Redo if needed, then press the global **Save** button. Check the main surface view and both radar insets because all use the same effective target/tag state but render within their own viewport.
+There is no Save button. A valid edit is staged and saved after the short autosave debounce. Undo and Redo persist their restored snapshots. Revert cancels pending writes and reloads the last validated profile/AVISO files; if the unwanted edit already autosaved, use Undo instead.
+
+Check the main AVISO, AVISO inset, and SRW 1 after editing because all consume the same target and tag state within their own viewport.
