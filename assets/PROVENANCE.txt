@@ -32,6 +32,10 @@ Targets and tags captures
 
 target1.png through target6.png are native EuroScope/vSMR target screenshots supplied for the Targets and Tags guide. They are published as provided; this documentation work did not generate, redraw, retouch, or synthetically reconstruct them.
 
+Inset captures
+
+Inset-AVISO.png, Inset-Metar.png, Inset-SRW.png, and Inset-Timer.png are native Beta 5 inset screenshots supplied for the Insets guide. They are used as provided; this documentation work did not generate, redraw, retouch, or synthetically reconstruct them.
+
 Schemes
 
 Concept, ownership, and workflow schemes are editable Mermaid source embedded in the Markdown pages. They are factual diagrams derived from the Beta 5 interface and code paths; they are not generated raster artwork.

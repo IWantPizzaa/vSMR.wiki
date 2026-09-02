@@ -1,82 +1,92 @@
 # Insets
 
-Beta 5 provides four native inset windows: **AVISO**, **SRW 1**, **Weather**, and **Timer**. Open, arrange, and save them from **Runtime Menu -> Insets**.
+Beta 5 provides four native inset windows: **AVISO**, **SRW 1**, **Weather**, and **Timer**. Insets provide secondary information and controls without leaving the EuroScope radar display.
 
-> [!NOTE]
-> The Runtime Menu is native EuroScope UI. The diagram below represents that workflow; the bundled browser preview is not an operational substitute.
+Open, hide, reset, and manage their layouts from [Runtime Menu → Insets](Runtime-Menu#insets-and-presets).
 
-~~~mermaid
-flowchart LR
-    R[Runtime Menu] --> I[Insets]
-    I --> A[AVISO]
-    I --> S[SRW 1]
-    I --> W[Weather]
-    I --> T[Timer]
-    I --> P[Preset actions]
-~~~
-
-## Open and arrange a window
-
-Use the visibility action beside an inset to show or hide it. **Reset** restores that inset's view or placement; it does not delete a preset.
-
-- Drag a title bar to move a floating inset.
-- Resize AVISO, SRW 1, or Weather from its border.
-- Right-drag inside AVISO or SRW 1 to pan.
-- Use the mouse wheel inside AVISO or SRW 1 to zoom.
-- Select the title-bar **X** to close a window.
-
-AVISO, SRW 1, and Weather can float or snap into split and corner layouts. Timer has a fixed compact size and only anchors to an edge or corner. Arrange the screen at the EuroScope resolution you actually use before saving a preset.
-
-EuroScope's **Rotate screen** setting is the rotation authority. vSMR applies that transformed view to maps, targets, trails, tags, RIMCAS and RDF overlays, and their clickable areas.
 
 ## AVISO
 
-AVISO is a second viewport of the active airport map. It shares the main screen's current Night/Day palette and Runtime group visibility.
+<img src="assets/screenshots/Inset-AVISO.png"
+     alt="AVISO inset showing the airport map and aircraft"
+     width="360"
+     align="left">
 
-When a preset contains **Linked movement**, AVISO follows the main geographic center and scale. Otherwise it keeps an independent view.
+**AVISO** is a second viewport of the active airport map. It shares the main display's Night/Day palette and the [Runtime Menu's group visibility](Runtime-Menu#groups).
 
-The native Beta 5 Runtime popup has no **Linked movement** switch. To change this state, load a preset that already contains the required value or select **No preset** to clear linked movement.
+When a preset contains **Linked movement**, AVISO follows the main geographic center and scale. Otherwise, it keeps an independent view.
+
+The Beta 5 Runtime popup has no Linked movement switch. Load a preset that already contains the required state or select **No preset** to clear it.
+
+Map geometry, text, colors, and zoom visibility are configured on [Control Center - AVISO](Control-Center-AVISO). Group names and membership are configured on [Control Center - Groups](Control-Center-Groups).
+
+<br clear="left">
 
 ## SRW 1
 
-SRW 1 uses the same captured target scene, profile colors, tag definitions, RIMCAS state, and AVISO palette as the main view.
+<img src="assets/screenshots/Inset-SRW.png"
+     alt="SRW 1 inset showing runway geometry"
+     width="320"
+     align="left">
 
-When it is floating, select **F** in its title bar to choose the altitude filter. Available values run from `500` to `9500`, plus `UNL` and the current EuroScope transition altitude. If traffic is missing, check this filter and the active mode's altitude and speed limits.
+**SRW 1** is a focused surface-radar view. It uses the same captured target scene, profile colors, tag definitions, RIMCAS state, and AVISO palette as the main display.
+
+When the window is floating, select **F** in its title bar to choose the altitude filter. Values run from `500` to `9500`, plus `UNL` and the current EuroScope transition altitude.
+
+If traffic is missing, check this filter and the active [mode's altitude and speed limits](Control-Center-Modes#limits-and-visible-statuses).
 
 Right-clicking an SRW tag background opens EuroScope's Assume/Handoff interaction.
 
+Configure target presentation on [Control Center - Display](Control-Center-Display) and runway alerts on [Control Center - Alerts](Control-Center-Alerts).
+
+<br clear="left">
+
 ## Weather
 
-The Runtime Menu calls this inset **Weather**; its window title is **Metar**. It shows the current METAR with QNH, variation, headwind, crosswind, and highlighted raw groups.
+<img src="assets/screenshots/Inset-Metar.png"
+     alt="Metar weather inset"
+     width="300"
+     align="left">
 
-Headwind and crosswind depend on the active airport/runway context. Treat missing or stale weather as unavailable.
+The Runtime Menu calls this inset **Weather**; its window title is **Metar**.
+
+It displays the current report with wind direction and speed, QNH, variation, runway headwind/crosswind, and highlighted raw METAR groups.
+
+Headwind and crosswind depend on the active airport and runway context. Treat missing or stale weather as unavailable.
+
+Change the active airport from the [Runtime Menu](Runtime-Menu#airport).
+
+<br clear="left">
 
 ## Timer
 
-Timer contains **1M**, **2M**, **3M**, and **4M** cells.
+<img src="assets/screenshots/Inset-Timer.png"
+     alt="Timer inset with one to four minute controls"
+     width="150"
+     align="left">
 
-- Left-click starts a countdown.
-- Right-click resets that cell.
-- At expiry, the cell shows `0:00` and plays the configured alarm.
+**Timer** provides four independent countdowns: **1M**, **2M**, **3M**, and **4M**.
 
-Runtime Menu **Reset**, hiding Timer, and selecting **No preset** do not cancel a running countdown. A hidden timer continues and may still sound. Right-click the cell when a countdown must be cleared.
+Unlike the other insets, Timer has a fixed compact size. It can be positioned against an edge or corner but does not use the resizable map-style layout.
 
-## Save and manage presets
-
-After arranging the insets, choose **Save current**. Beta 5 creates and activates a unique preset name; rename it and load it once to verify the layout.
-
-| Action | Result |
+| Interaction | Result |
 | --- | --- |
-| **No preset** | Leaves preset mode, clears linked movement, hides all four insets, and restores the main AVISO-only layout |
-| **Save current** | Stores the current arrangement under a new name |
-| **Update** | Replaces the active preset with the current arrangement |
-| **Rename** / **Duplicate** | Renames or copies the active preset |
-| **Set default** / **Clear default** | Sets or removes the default for this scope |
-| **Reload** | Restores the saved arrangement |
-| **Delete** | Removes the active preset |
+| Left-click a cell | Start its countdown |
+| Right-click a cell | Reset that countdown |
+| Countdown expires | Show `0:00` and play the configured alarm |
 
-**No preset** does not delete saved definitions and is not the same as resetting one inset.
+<br clear="left">
 
-Presets belong to the selected Profiles file and active airport, not to an individual profile. They store positions, visibility, map views, SRW filtering, snap layout, and linked movement. Running countdowns are session state and are never stored in a preset. The currently active preset and live layout are persisted separately in the radar screen's ASR.
+> [!IMPORTANT]
+> Runtime Menu **Reset**, hiding Timer, and selecting **No preset** do not cancel a running countdown. A hidden timer continues and may still sound.
+>
+> Right-click its cell when the countdown must be cleared.
 
-For the exact popup order and airport/profile selection, see [[Runtime Menu|Runtime-Menu]].
+## Presets
+
+Inset presets save complete window arrangements so a working layout can be restored without repositioning each inset manually.
+
+After arranging the insets, select **Save current** from [Runtime Menu → Insets](Runtime-Menu#insets-and-presets). Beta 5 creates and activates a unique preset name. Rename it, then load it once to verify the layout.
+
+> [!NOTE]
+> **No preset** does not delete any saved preset. It is also different from using **Reset** on an individual inset.
