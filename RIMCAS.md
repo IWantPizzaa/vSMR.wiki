@@ -1,5 +1,3 @@
-# RIMCAS
-
 RIMCAS provides advisory runway-conflict prediction and movement-state alerts using the active airport, AVISO runway geometry, target state, and EuroScope runway context.
 
 > [!WARNING]
