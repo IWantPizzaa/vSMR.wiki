@@ -2,9 +2,6 @@
 
 The **AVISO** page edits the active airport's validated GeoJSON source. Its tabs are **Geometry** and **Text**. Confirm the airport in the [Runtime Menu](Runtime-Menu#airport) and the source on [Settings](Control-Center-Settings) before editing.
 
-> [!WARNING]
-> AVISO runway geometry feeds RIMCAS. A plausible-looking map is not proof that its runway areas or alert configuration are safe.
-
 ## Geometry
 
 ![AVISO Geometry editor](assets/screenshots/control-center-aviso-geometry.png)
