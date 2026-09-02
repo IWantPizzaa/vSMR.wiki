@@ -133,8 +133,6 @@ At LFPG, north/south runway affinity is also used when choosing between otherwis
 If no suitable origin controller is found, vSMR tries the coordinated next controller and finally your own primary frequency.
 
 ---
-
-````markdown
 ## PDC reminders
 
 vSMR can automatically remind eligible aircraft to request their PDC. Controls are available under **Runtime Menu → CPDLC / PDC**.
@@ -190,6 +188,4 @@ PDC reminders are separate from Hoppie CPDLC. They are sent through EuroScope us
 
 You must still be connected as a controller and have a valid `.cdm` alias configured.
 
-```
-```
 
