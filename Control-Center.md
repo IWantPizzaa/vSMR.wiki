@@ -10,8 +10,7 @@ The **Control Center** page rail provides quick access to all configuration sect
 
 | Icon | Rail button | Configuration |
 | :---: | --- | --- |
-| <img width="37" height="37" alt="Screenshot 2026-09-02 231413" src="https://github.com/user-attachments/assets/ae3c42e3-db73-45de-9020-0fa710b6047a" /> 
-| **Display** | [Colors, icons, trails, tags, and rules](Control-Center-Display) |
+| <img width="37" height="37" alt="Screenshot 2026-09-02 231413" src="https://github.com/user-attachments/assets/ae3c42e3-db73-45de-9020-0fa710b6047a" /> | **Display** | [Colors, icons, trails, tags, and rules](Control-Center-Display) |
 | <img width="37" height="38" alt="Screenshot 2026-09-02 231419" src="https://github.com/user-attachments/assets/c70037fe-e7e1-4791-a216-93e4e1f92e66" /> | **AVISO** | [Airport geometry and text styles](Control-Center-AVISO) |
 | <img width="35" height="36" alt="Screenshot 2026-09-02 231424" src="https://github.com/user-attachments/assets/87ac73bf-85b4-4faa-af8e-c8220b8c2a4b" /> | **Alerts** | [RIMCAS types, countdown bins, visibility, and runway pairs](Control-Center-Alerts) |
 | <img width="35" height="35" alt="Screenshot 2026-09-02 231428" src="https://github.com/user-attachments/assets/9e19cb4b-d9ad-4c2f-a0e7-24ff6a9ff975" /> | **Groups** | [Named AVISO content layers](Control-Center-Groups) |
