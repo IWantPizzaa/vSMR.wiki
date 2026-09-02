@@ -1,43 +1,236 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><p>I’d make it more task-oriented: <strong>connect → handle a request → send a PDC → optionally enable reminders</strong>. Some of the implementation detail can be condensed without losing anything a controller actually needs.</p><pre><code class="language-markdown"># Datalink
-
 vSMR's Datalink tools let you receive **Hoppie CPDLC requests**, reply to pilots, prepare and send **PDC clearances**, and optionally remind aircraft that have not yet requested their clearance.
 
-Most controls are available from **Runtime Menu → CPDLC / PDC** and from the **Datalink menu** attached to an aircraft.
+Most day-to-day controls are available from the **Runtime Menu → CPDLC / PDC** popup and from the **Datalink menu** attached to an aircraft.
 
-&gt; [!NOTE]
-&gt; vSMR 2.0 uses the Datalink interface described here. Older command-based CPDLC/PDC workflows are no longer supported.
+> [!NOTE]
+> vSMR 2.0 uses the new Datalink interface described on this page. Older command-based CPDLC/PDC workflows are no longer supported.
 
 ---
 
 ## Before you start
 
-For Hoppie CPDLC, you need:
+To use Datalink, you will need:
 
 - a valid **Hoppie logon code**;
 - your controller login callsign;
 - the correct four-letter airport selected in vSMR;
 - current EuroScope flight-plan and controller data.
 
-PDC features can also use **VACDM** data. Automatic PDC reminders require a `.cdm` entry in your EuroScope alias file.
+Some features also use **VACDM** data. Automatic PDC reminders additionally require a `.cdm` entry in your EuroScope alias file.
 
-Check the alias file used by vSMR under **Control Center → Settings → EuroScope alias**.
+You can check the alias file currently used by vSMR under:
 
-A typical reminder alias is:
+**Control Center → Settings → EuroScope alias**
+
+A typical reminder alias looks like:
 
 ```text
-.cdm .msg $aircraft YOUR REMINDER TEXT</code></pre><p>vSMR supplies the aircraft callsign automatically.</p><blockquote><p>[!WARNING]<br>Your Hoppie logon code is a private credential. Never include it in screenshots, logs, diagnostics, or bug reports.</p></blockquote><hr><h2>Connect to Hoppie</h2><p></p><p>Open <strong>Runtime Menu → CPDLC / PDC</strong>.</p><p>Enter your <strong>Login</strong> callsign and <strong>Password</strong> (your Hoppie logon code), then select <strong>Connect</strong>.</p><p>Once connected, vSMR automatically receives requests from pilots. <strong>Poll</strong> performs a single manual request and is normally not needed.</p><p>The connection button changes with its state:</p><ul><li><p><strong>Connect</strong> — start the connection;</p></li><li><p><strong>Cancel</strong> — cancel an attempt in progress;</p></li><li><p><strong>Disconnect</strong> — close the current connection.</p></li></ul><p>The indicator in the popup shows the current connection state.</p><p>Your credentials are saved, but vSMR always starts <strong>disconnected</strong> after the plug-in is loaded.</p><blockquote><p>[!TIP]<br>If <strong>Connect</strong> is unavailable, check that both Login and Password have been entered.</p></blockquote><hr><h2>Handle a Datalink request</h2><p>When an aircraft sends a Hoppie request, vSMR associates it with the corresponding EuroScope flight plan.</p><p>Open that aircraft's <strong>Datalink menu</strong> to respond.</p><p></p>
-Action | What it does
--- | --
-Confirm | Open the PDC composer with available flight data filled in
-Message | Open a general message composer
-Standby | Send a STANDBY response
-Voice | Ask the pilot to contact you by voice
-Reset | Reset this aircraft's Datalink state
-Close | Close the menu
+.cdm .msg $aircraft YOUR REMINDER TEXT
+````
 
-<p>Both values can be set from <strong>0 to 1440 minutes</strong> and are saved between sessions. Automatic checking itself is not saved and always starts <strong>stopped</strong>.</p><blockquote><p>[!WARNING]</p><h3>Check now can send messages</h3><p><strong>Check now is not a preview.</strong> It immediately checks eligible aircraft and may queue reminder messages.</p><p>It bypasses <strong>Delay</strong>, but still applies Cooldown and the other safety checks.</p></blockquote><h3>Who can receive a reminder?</h3><p>vSMR only sends a reminder when it can confidently determine that the aircraft is eligible.</p><p>Among other checks, the aircraft must:</p><ul><li><p>belong to the selected airport;</p></li><li><p>have a current correlated target near that airport;</p></li><li><p>still be on the ground and not have started its flight;</p></li><li><p>have sufficiently low ground and vertical speed;</p></li><li><p>have current VACDM data and no submitted TOBT;</p></li><li><p>satisfy the configured Delay;</p></li><li><p>have no clearance or previous reminder recorded.</p></li></ul><p>You must also be connected as a controller, and a valid <code inline="">.cdm</code> alias must be available.</p><p><strong>If vSMR cannot verify the required conditions, it does not send the reminder.</strong></p><blockquote><p>[!NOTE]<br>Automatic reminders are limited to one submission per callsign during the current plug-in session. Using <strong>Check now</strong> for an aircraft also prevents the automatic system from later sending another reminder for that callsign.</p></blockquote><h3>Hoppie is not required for reminders</h3><p>Hoppie CPDLC and PDC reminders are separate systems.</p><p>PDC reminders are sent through EuroScope using your <code inline="">.cdm</code> alias, so <strong>automatic reminders do not require a Hoppie connection</strong>.</p><hr><h2>VACDM data</h2><p>VACDM provides departure timestamps used by Datalink and elsewhere in vSMR, including:</p><p><code inline="">TOBT</code> · <code inline="">TSAT</code> · <code inline="">TTOT</code> · <code inline="">ASAT</code> · <code inline="">AOBT</code> · <code inline="">ATOT</code> · <code inline="">ASRT</code> · <code inline="">AORT</code> · <code inline="">CTOT</code></p><p>These values can appear in tags, affect rules and modes, prefill PDC information, and determine whether an aircraft is eligible for a reminder.</p><p>VACDM is configured in the selected Profiles document. Beta 5 normally checks for new data every <strong>15 seconds</strong>; for reminder safety, data older than <strong>60 seconds</strong> is considered unavailable.</p><blockquote><p>[!IMPORTANT]<br>If VACDM data is missing or outdated, vSMR does not guess. VACDM-dependent values may be empty, rules or modes may behave differently, and automatic PDC reminders remain unavailable.</p></blockquote><pre><code>
-I especially like making **“Hoppie is not required for reminders”** its own small section. That's the kind of distinction users are very likely to misunderstand if it's buried in a paragraph.</code></pre></body></html><!--EndFragment-->
-</body>
-</html>
+vSMR automatically supplies the aircraft callsign when the reminder is sent.
+
+> [!WARNING]
+> Your Hoppie code is a private credential. Do not include it in screenshots, logs, diagnostics, or bug reports.
+
+---
+
+## Connecting to Hoppie
+
+Open **Runtime Menu → CPDLC / PDC**.
+
+<img src="assets/screenshots/runtime-menu-datalink.png"
+  alt="CPDLC and PDC popup"
+  width="260"
+  align="left">
+
+Enter your **Login** callsign and **Password** (your Hoppie logon code), then select **Connect**.
+
+Once connected, vSMR can poll Hoppie and receive requests from pilots.
+
+**Poll** performs a single manual request. You normally do not need to use it while connected.
+
+Depending on the current state, the connection button changes to **Cancel** while connecting or **Disconnect** once connected.
+
+<br clear="left">
+
+The small status indicator in the popup shows the current Hoppie connection state.
+
+Your login details are saved, but vSMR always starts **disconnected** when the plug-in is loaded.
+
+> [!TIP]
+> If **Connect** is unavailable, make sure both Login and Password have been entered.
+
+---
+
+## Receiving a Datalink request
+
+When an aircraft sends a request through Hoppie, vSMR associates it with the corresponding EuroScope flight plan.
+
+Open the aircraft's **Datalink menu** to handle the request.
+
+<!-- Replace with the actual screenshot filename -->
+
+<img src="assets/screenshots/datalink-aircraft-menu.png"
+  alt="Aircraft Datalink menu"
+  width="300"
+  align="left">
+
+| Action      | What it does                                                        |
+| ----------- | ------------------------------------------------------------------- |
+| **Confirm** | Opens the PDC composer with available flight data already filled in |
+| **Message** | Opens a general message composer                                    |
+| **Standby** | Sends a STANDBY response                                            |
+| **Voice**   | Tells the pilot to contact you by voice                             |
+| **Reset**   | Resets the Datalink state for this aircraft                         |
+| **Close**   | Closes the menu                                                     |
+
+<br clear="left">
+
+If the Datalink options are missing from EuroScope, add vSMR's **Datalink clearance** list item and **Datalink menu** function to the appropriate EuroScope list.
+
+> [!NOTE]
+> **Reset** clears the aircraft's current request and Datalink display state. It does not cancel an already queued PDC reminder or a PDC composer that is currently open.
+
+---
+
+## Sending a PDC
+
+Select **Confirm** from the aircraft Datalink menu to open the PDC composer.
+
+<!-- Replace with the actual screenshot filename -->
+
+<img src="assets/screenshots/pdc-composer.png"
+  alt="PDC composer"
+  width="420"
+  align="left">
+
+vSMR fills as much of the clearance as possible using the aircraft's flight plan, controller information, and VACDM data.
+
+Before selecting **Send PDC**, check:
+
+* callsign and aircraft type;
+* origin and destination;
+* runway and SID;
+* initial climb;
+* squawk;
+* next frequency;
+* TSAT and CTOT, when available;
+* the pilot's request;
+* any additional message you entered.
+
+<br clear="left">
+
+> [!IMPORTANT]
+> Automatically filled does **not** mean automatically correct.
+>
+> Always review the clearance before sending it.
+
+### Where does the information come from?
+
+**Runway and SID** come from the EuroScope flight plan.
+
+**TSAT and CTOT** come from current matching VACDM data when available.
+
+For the **next frequency**, vSMR looks for a suitable staffed controller for the flight's origin, in this order:
+
+**Delivery → Ramp → Ground → Tower → Approach/Departure → Center**
+
+At LFPG, north/south runway affinity is also used when choosing between otherwise suitable local positions.
+
+If no suitable origin controller is found, vSMR tries the coordinated next controller and finally your own primary frequency.
+
+---
+
+## PDC reminders
+
+vSMR can remind eligible aircraft to request their PDC.
+
+The reminder controls are available in **Runtime Menu → CPDLC / PDC**.
+
+<!-- A tight crop showing only Delay / Cooldown / Check now / Run is ideal here -->
+
+<img src="assets/screenshots/pdc-reminders.png"
+  alt="PDC reminder controls"
+  width="300"
+  align="left">
+
+**Delay** controls how long an aircraft must remain eligible before an automatic reminder is sent.
+
+**Cooldown** prevents repeated manual checks from sending reminders too frequently.
+
+**Run** starts automatic reminder checks.
+
+**Stop** stops automatic checks and clears reminders that were queued by automatic mode.
+
+**Check now** immediately performs a manual check.
+
+<br clear="left">
+
+The defaults are:
+
+| Setting      |    Default |
+| ------------ | ---------: |
+| **Delay**    |  5 minutes |
+| **Cooldown** | 60 minutes |
+
+Both can be set between **0 and 1440 minutes** and are saved between sessions.
+
+Automatic reminder checking itself is **not** saved. It always starts stopped when vSMR is loaded.
+
+> [!WARNING]
+>
+> ### Check now can send messages
+>
+> **Check now is not a preview or dry run.**
+>
+> It immediately checks all eligible aircraft and may queue reminder messages. It ignores the normal Delay, but still applies the other safety checks and Cooldown.
+
+### When is a reminder sent?
+
+vSMR deliberately requires several conditions before an automatic reminder can be sent.
+
+Among other checks, the aircraft must:
+
+* belong to the currently selected airport;
+* have a current, correlated target near that airport;
+* still be on the ground and not have started its flight;
+* have sufficiently low ground and vertical speed;
+* have current VACDM data;
+* have no submitted TOBT;
+* remain eligible for the configured Delay;
+* not already have a clearance or reminder recorded.
+
+You must also be connected as a controller and have a valid `.cdm` alias available.
+
+If vSMR cannot confidently verify these conditions, **it does not send the reminder**.
+
+> [!NOTE]
+> Automatic reminders are limited to one submission per callsign during the current plug-in session.
+>
+> Using **Check now** for an aircraft also prevents the automatic system from later submitting another reminder for that callsign.
+
+### Hoppie is not required for reminders
+
+PDC reminders and Hoppie CPDLC are separate systems.
+
+Reminders are sent through EuroScope using your `.cdm` alias and therefore **do not require a Hoppie connection**.
+
+---
+
+## VACDM data
+
+VACDM provides several departure timestamps used throughout vSMR:
+
+**TOBT, TSAT, TTOT, ASAT, AOBT, ATOT, ASRT, AORT, and CTOT.**
+
+These values can appear in tags, affect structured color rules and modes, prefill parts of a PDC, and determine whether an aircraft is eligible for an automatic reminder.
+
+The VACDM service is configured in the selected Profiles document.
+
+Beta 5 normally checks for new VACDM data every **15 seconds**. For reminder safety, data older than **60 seconds** is treated as unavailable.
+
+> [!IMPORTANT]
+> If VACDM data is missing or outdated, vSMR does not guess.
+>
+> VACDM-dependent tag values may be empty, rules may not match, modes may filter the aircraft, and automatic PDC reminders remain unavailable.
