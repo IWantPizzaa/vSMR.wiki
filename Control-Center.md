@@ -6,7 +6,14 @@ The Control Center edits vSMR's reusable presentation, airport map, alert config
 
 Drag the striped title bar to move the window. The title-bar **×** closes it. The vertical rail changes page; its blue button is the current page.
 
-![Control Center page rail](assets/screenshots/details/common-page-rail.png)
+<table>
+<tr>
+<td width="100" valign="top">
+
+<img src="assets/screenshots/details/common-page-rail.png" alt="Control Center page rail">
+
+</td>
+<td valign="top">
 
 | Rail button | Configuration |
 | --- | --- |
@@ -18,6 +25,10 @@ Drag the striped title bar to move the window. The title-bar **×** closes it. T
 | **Profiles** | [Profile creation, selection, and activation](Control-Center-Profiles) |
 | **Settings** | [Display options, sources, updates, and recovery](Control-Center-Settings) |
 | **Revert to saved configuration** | Reloads the last validated Profiles and AVISO files from disk |
+
+</td>
+</tr>
+</table>
 
 Display has **Colors**, **Icons**, **Tags**, and **Rules** tabs. AVISO has **Geometry** and **Text** tabs. Left/Right or Home/End moves through a focused tab bar.
 
