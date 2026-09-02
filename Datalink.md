@@ -86,6 +86,7 @@ Open the aircraft's **Datalink menu** to handle the request.
 | **Close**   | Closes the menu                                                     |
 
 <br clear="left">
+<img width="55" height="94" alt="datalink-aircraft-menu" src="https://github.com/user-attachments/assets/c2dfdcf6-7acf-48ae-af9b-4bbc57721c21" />
 
 If the Datalink options are missing from EuroScope, add vSMR's **Datalink clearance** list item and **Datalink menu** function to the appropriate EuroScope list.
 
