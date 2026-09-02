@@ -1,5 +1,3 @@
-# Datalink
-
 vSMR's Datalink tools let you receive **Hoppie CPDLC requests**, reply to pilots, prepare and send **PDC clearances**, and optionally remind aircraft that have not yet requested their clearance.
 
 Most day-to-day controls are available from the **Runtime Menu → CPDLC / PDC** popup and from the **Datalink menu** attached to an aircraft.
