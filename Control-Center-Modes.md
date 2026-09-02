@@ -1,5 +1,3 @@
-# Control Center — Modes
-
 **Control Center:** [Overview](Control-Center) · [Display](Control-Center-Display) · [AVISO](Control-Center-AVISO) · [Alerts](Control-Center-Alerts) · [Groups](Control-Center-Groups) · **Modes** · [Profiles](Control-Center-Profiles) · [Settings](Control-Center-Settings)
 
 A mode is a presentation and filter definition inside the active profile. The dot marks the active mode. The [Runtime Menu Mode popup](Runtime-Menu#mode) activates the same definitions without opening the editor.
