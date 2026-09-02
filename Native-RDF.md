@@ -1,6 +1,4 @@
-# Native RDF
-
-vSMR 2.0 can draw radio-direction-finding cues directly on the vSMR display using TrackAudio's local WebSocket feed like the RDF plugin.
+vSMR 2.0 can draw radio-direction-finding cues directly on the vSMR display using TrackAudio's feed like the RDF plugin.
 
 ## Requirements
 
