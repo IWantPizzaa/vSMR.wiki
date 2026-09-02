@@ -36,7 +36,84 @@ Definitions are grouped under **DEPARTURE**, **ARRIVAL**, and **UNCORRELATED**. 
 
 **Detailed tag inherits normal** uses Normal as the shared definition. Otherwise Normal and Detailed are independent. The editor begins with three lines and adds rows when needed. Tokens may be separated by spaces or commas.
 
-Choose a token, place the caret in an enabled line, and select **Insert token**. Tokens cover identity, movement, operational values, and diagnostics. Existing modifiers such as `b:callsign` remain ordinary definition text.
+Choose a token, place the caret in an enabled line, and select **Insert token**. The dropdown contains the most common tokens; every renderer token in the reference below can also be typed directly into a Normal or Detailed line. Use the lowercase spelling shown.
+
+The Beta 5 dropdown exposes `callsign`, `actype`, `sctype`, `wake`, `deprwy`, `gs`, `flightlevel`, `tendency`, `scratchpad`, `holdingpoint`, `remark`, `asid`, `uk_stand`, `sqerror`, `groundstatus`, and `systemid`. Type any other supported token from the tables below directly into the line.
+
+### Aircraft and surveillance tokens
+
+| Token | Meaning |
+| --- | --- |
+| `callsign` | Aircraft callsign, including communication suffix and EuroScope assume/transfer decoration when applicable |
+| `actype` | Flight-plan aircraft type, shortened to four characters; `NoFPL` when unavailable |
+| `sctype` | Aircraft type normally; changes to the squawk-error value when the assigned and reported squawks disagree |
+| `sqerror` | `A` followed by the assigned squawk when a mismatch exists; otherwise empty |
+| `flightlevel` | Flight level, or pressure-altitude presentation below the transition altitude |
+| `gs` | Reported ground speed in knots |
+| `tendency` | Vertical tendency: `^` climbing, `|` descending, or `-` level/insufficient change |
+| `wake` | Flight-plan wake-turbulence category; `?` when unavailable |
+| `ssr` | Currently reported transponder code |
+| `systemid` | System identifier used for an uncorrelated target |
+
+### Runway, route, and state tokens
+
+| Token | Meaning |
+| --- | --- |
+| `deprwy` | Assigned departure runway; `RWY` when unavailable |
+| `seprwy` | Departure runway, changing to ground speed above 25 kt |
+| `arvrwy` | Assigned arrival runway; `RWY` when unavailable |
+| `srvrwy` | Ground speed, changing to the arrival runway below 25 kt |
+| `asid` | Assigned SID; `SID` when unavailable |
+| `ssid` | Short SID form: for longer names, the first three and final two characters |
+| `origin` | Flight-plan origin aerodrome; `????` when unavailable |
+| `dest` | Flight-plan destination aerodrome; `????` when unavailable |
+| `groundstatus` | Current vSMR/EuroScope ground state, including the session-only `LNUP` override |
+| `clearance` | Clickable clearance flag: `[ ]` when not received and `[x]` when received |
+
+### Stand and controller-entered tokens
+
+| Token | Meaning |
+| --- | --- |
+| `gate` | Stand/gate derived from the scratchpad, with `STAND=` removed and the result shortened to four characters; `NoGate` when unavailable |
+| `sate` | Gate/stand value, changing to ground speed above 25 kt |
+| `uk_stand` | Assigned stand from EuroScope flight-strip annotation 3, used by compatible stand integrations |
+| `remark` | Controller/ramp remark from flight-strip annotation 4 |
+| `scratchpad` | EuroScope scratchpad text; `...` when empty |
+| `holdingpoint` | vSMR holding-point assignment synchronized through flight-plan remarks; empty when none is assigned |
+
+### VACDM tokens
+
+VACDM times use four-digit UTC `HHMM` values and remain empty when unavailable. `tobt` falls back to the flight plan's estimated departure time when VACDM has no aircraft entry.
+
+| Token | Meaning |
+| --- | --- |
+| `tobt` | Target Off-Block Time |
+| `tsat` | Target Start-up Approval Time |
+| `ttot` | Target Take-Off Time |
+| `asat` | Actual Start-up Approval Time |
+| `aobt` | Actual Off-Block Time |
+| `atot` | Actual Take-Off Time |
+| `asrt` | Actual Start-up Request Time |
+| `aort` | Actual Off-Block Request Time |
+| `ctot` | Calculated Take-Off Time |
+| `event_booking` | `B` when the aircraft has a VACDM event booking; otherwise empty |
+
+### Token formatting
+
+Tokens on a line may be separated by spaces or commas. These renderer modifiers can be entered manually:
+
+| Syntax | Result |
+| --- | --- |
+| `b:callsign` | Render the token in bold; `bold:callsign` and `*callsign` are equivalent legacy forms |
+| `callsign(255,128,0)` | Override that token's text color with an RGB value from 0–255 |
+| `b:callsign(255,128,0)` | Combine bold and an RGB override |
+| `clearance` | Use the default `[ ]` and `[x]` clearance values |
+| `clearance(N,C)` | Show `N` when not cleared and `C` when cleared |
+| `clearance(N)` | Show `N` when not cleared and hide the token when cleared |
+| `clearance(,C)` | Hide the token when not cleared and show `C` when cleared |
+| `clearance()` | Hide both states; `cleared` is accepted as an alias for `clearance` |
+
+The **Bold** option beside **Insert token** inserts the selected dropdown token with the `b:` prefix. An RGB suffix must be typed manually. Empty data can leave a token or an entire line invisible; in a Detailed holding-point layout, vSMR can show the clickable `HP` placeholder when no holding point is assigned.
 
 ![Tag behavior and typography](assets/screenshots/details/tags-options.png)
 
