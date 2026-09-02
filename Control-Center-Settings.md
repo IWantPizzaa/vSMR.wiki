@@ -15,15 +15,3 @@ Contextual buttons can queue **Retry next startup**, **Reload AVISOs**, clear a 
 The **Profiles** and **AVISO GeoJSON** fields are read-only. **Computer…** opens a native picker. **GitHub…** accepts a credential-free HTTPS file URL from `github.com` or `raw.githubusercontent.com`, then validates the downloaded Profiles array or GeoJSON FeatureCollection before replacement.
 
 Both paths are stored per radar/ASR. Replacement warns before discarding unsaved edits. The Profiles source feeds [Profiles](Control-Center-Profiles), [Modes](Control-Center-Modes), [Display](Control-Center-Display), and [Alerts](Control-Center-Alerts). The AVISO source feeds [AVISO](Control-Center-AVISO) and [Groups](Control-Center-Groups) for the airport selected in the Runtime Menu.
-
-## Recovery
-
-**EuroScope alias** shows the discovered alias path. **Restore legacy .bak** is enabled only for a validated older Profiles backup and restores Profiles only. **Bundled defaults** confirms before loading bundled Profiles and, when available, the active airport AVISO. It does not reset updater preferences, ASR settings, CPDLC credentials, or other airports.
-
-Use the Control Center's **Revert to saved configuration** action to reload the current validated files. Revert is not history and cannot recover a value already written to disk. See [Commands and Troubleshooting](Commands-and-Troubleshooting) for diagnostics and recovery order.
-
-## Related runtime controls
-
-- [Airport](Runtime-Menu#airport) determines which AVISO document is active.
-- [Mode](Runtime-Menu#mode) and [Profile](Runtime-Menu#profile) activate definitions from the selected Profiles source.
-- [Open Control Center](Runtime-Menu#open-control-center) raises this radar screen's editor.
