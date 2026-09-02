@@ -1,5 +1,3 @@
-# Runtime Menu
-
 The Runtime Menu is the compact control rail drawn by vSMR inside the EuroScope radar display. Use it for immediate operational choices; use the [Control Center](Control-Center) to define profiles, modes, map content, presentation, and alerts.
 
 <table>
