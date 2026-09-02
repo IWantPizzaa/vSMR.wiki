@@ -1,28 +1,55 @@
-## vSMR 2.0
+## vSMR 2.0 Beta 5
 
-**Getting started**
+**Start here**
 
 - [[Home]]
-- [[Installation and updates|Installation-and-Updates]]
-- [[First run|First-Run]]
-- [[Beta.4 release notes|Beta-4-Release-Notes]]
-- [[Control Center|Control-Center]]
-- [[Runtime menu and daily use|Runtime-Menu-and-Daily-Use]]
+- [[Introducing vSMR 2.0|Introducing-vSMR-2.0]]
+- [[Getting Started|Getting-Started]]
+- [[Runtime Menu ↔ Control Center|Runtime-Menu-and-Control-Center]]
 
-**Configure and use**
+**Runtime Menu**
 
-- [[Profiles and display modes|Profiles-and-Display-Modes]]
-- [[Targets, tags, and rules|Targets-Tags-and-Rules]]
-- [[AVISO maps and groups|AVISO-Maps-and-Groups]]
-- [[Insets and presets|Insets-and-Presets]]
-- [[RIMCAS alerts|RIMCAS-Alerts]]
-- [[Native RDF|RDF]]
-- [[VACDM|VACDM]]
-- [[CPDLC and PDC|CPDLC-and-PDC]]
+- [[Overview|Runtime-Menu-Overview]]
+- [[Airport, Profile, and Mode|Runtime-Airport-Profile-and-Mode]]
+- [[AVISO Groups|Runtime-AVISO-Groups]]
+- [[Insets and Presets|Runtime-Insets-and-Presets]]
+- [[CPDLC and PDC|Runtime-CPDLC-and-PDC]]
+- [[Daily Checklist|Runtime-Menu-and-Daily-Use]]
 
-**Help and reference**
+**Control Center**
 
-- [[Commands]]
-- [[Diagnostics and crash reports|Diagnostics-and-Crash-Reports]]
-- [[Data, backups, and recovery|Data-Backups-and-Recovery]]
-- [[Troubleshooting]]
+- [[Overview|Control-Center]]
+- **Display**
+  - [[Colors|Control-Center-Display-Colors]]
+  - [[Icons|Control-Center-Display-Icons]]
+  - [[Tags|Control-Center-Display-Tags]]
+  - [[Rules|Control-Center-Display-Rules]]
+- **AVISO**
+  - [[Geometry|Control-Center-AVISO-Geometry]]
+  - [[Text|Control-Center-AVISO-Text]]
+- [[Alerts|Control-Center-Alerts]]
+- [[Groups|Control-Center-Groups]]
+- [[Modes|Control-Center-Modes]]
+- [[Profiles|Control-Center-Profiles]]
+- [[Settings|Control-Center-Settings]]
+
+**In EuroScope**
+
+- [[Profiles and Display|Profiles-and-Display]]
+- [[Targets, Tags, and Rules|Targets-Tags-and-Rules]]
+- [[AVISO Maps and Groups|AVISO]]
+- [[Insets]]
+- [[RIMCAS]]
+- [[Datalink]]
+- [[Native RDF|Native-RDF]]
+
+**Install and support**
+
+- [[Installation and Upgrades|Installation-and-Upgrades]]
+- [[Automatic Updates|Automatic-Updates]]
+- [[Backup and Rollback|Backup-and-Rollback]]
+- [[Troubleshooting and Diagnostics|Troubleshooting-and-Diagnostics]]
+
+**Reference and releases**
+
+- [[Command Reference|Command-Reference]]

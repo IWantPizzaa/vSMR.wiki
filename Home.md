@@ -1,92 +1,52 @@
-# vSMR 2.0 user guide
+# vSMR 2.0 user manual
 
-vSMR is a 32-bit EuroScope plug-in that provides a configurable surface movement radar for ground and low-level airport traffic. It combines aircraft targets and tags, AVISO airport maps, RIMCAS alerts, inset views, weather, timers, VACDM data, and Hoppie CPDLC/PDC tools in one surface display.
+vSMR 2.0 is a configurable airport surface-movement display that runs inside 32-bit EuroScope. It turns EuroScope target and flight-plan information into a working surface picture with airport maps, aircraft symbols and tags, runway alerts, inset windows, and optional controller integrations.
+
+This manual is organized around the two interfaces used during a session: the **Runtime Menu** inside the radar screen and the **Control Center** used to define and maintain the display. It documents the current vSMR 2.0 Beta 5 interface without treating the manual as a release changelog.
+
+![vSMR 2.0 Control Center showing the profile color editor](assets/screenshots/control-center-colors.png)
+
+*An authentic render of the bundled vSMR 2.0 Beta 5 Control Center. The visible values are sanitized sample state.*
+
+## Choose a starting point
+
+| I want to... | Start with |
+| --- | --- |
+| Understand what vSMR 2.0 is | [[Introducing vSMR 2.0|Introducing-vSMR-2.0]] |
+| Install it and prepare a first screen | [[Getting Started|Getting-Started]] |
+| Operate the controls inside EuroScope | [[Runtime Menu and daily use|Runtime-Menu-and-Daily-Use]] |
+| Understand which interface owns a setting | [[Runtime Menu and Control Center|Runtime-Menu-and-Control-Center]] |
+| Change the reusable presentation | [[Control Center|Control-Center]] |
+| Diagnose or recover the installation | [[Troubleshooting and Diagnostics|Troubleshooting-and-Diagnostics]] |
+
+## Two interfaces, one display
+
+```mermaid
+flowchart LR
+    R[Runtime Menu<br/>select and operate] <--> S[(Live vSMR state)]
+    C[Control Center<br/>define and configure] <--> S
+    S --> E[EuroScope surface display]
+```
+
+The distinction is about purpose, not simply temporary versus saved. The Runtime Menu is the quickest place to choose the airport, profile, mode, groups, insets, and datalink actions. The Control Center defines profiles, modes, colors, icons, tags, rules, AVISO styling, alerts, groups, and data sources. Some Runtime Menu selections, notably the active profile and mode, are saved and shared with other screens using the same Profiles file.
+
+## What you can do
+
+- Build Night and Day AVISO presentations from airport GeoJSON data.
+- Configure `NOVA`, aircraft-silhouette `Icon`, or `Triangle` targets and their trails.
+- Design normal and detailed tags with conditional color rules.
+- Create operational modes with requirements, status visibility, and airborne limits.
+- Configure RIMCAS runway monitoring and warning presentation.
+- Arrange AVISO, SRW 1, Weather, and Timer insets in airport-scoped presets.
+- Use VACDM data, Hoppie CPDLC/PDC workflows, and native TrackAudio RDF when configured.
 
 > [!WARNING]
-> This guide covers **vSMR 2.0.0-beta.4**. It is a beta release for controlled operational testing. Keep a known-good backup and verify the active airport, AVISO map, runway monitoring, alert timing, profile, and display mode before controlling.
+> Validate profiles, airport data, runway geometry, alerts, and integrations away from live traffic before relying on them operationally. vSMR is an advisory EuroScope plug-in; it does not replace controller observation or local procedures.
 
-> [!IMPORTANT]
-> **Beta.4 is a manual-install release.** Beta.3 cannot install it automatically because beta.4 replaces loader `1.0.0` with loader `1.1.0`. The released beta.4 package is also unsigned and marked non-publishable, so its updater cannot authenticate beta.4 or future remote packages. Close EuroScope and install the complete beta.4 ZIP with the packaged installer. See [[Installation and updates|Installation-and-Updates]].
+## Reference
 
-## Start here
-
-New users should follow these pages in order:
-
-1. [[Installation and updates|Installation-and-Updates]]
-2. [[Beta.4 release notes|Beta-4-Release-Notes]]
-3. [[First run|First-Run]]
-4. [[Runtime menu and daily use|Runtime-Menu-and-Daily-Use]]
-
-Feature guides:
-
-- [[Profiles and display modes|Profiles-and-Display-Modes]]
-- [[Control Center|Control-Center]]
-- [[Targets, tags, and rules|Targets-Tags-and-Rules]]
-- [[AVISO maps and groups|AVISO-Maps-and-Groups]]
-- [[Insets and presets|Insets-and-Presets]]
-- [[RIMCAS alerts|RIMCAS-Alerts]]
-- [[Native RDF|RDF]]
-- [[VACDM|VACDM]]
-- [[CPDLC and PDC|CPDLC-and-PDC]]
-
-Reference and support:
-
-- [[EuroScope commands|Commands]]
-- [[Diagnostics and crash reports|Diagnostics-and-Crash-Reports]]
-- [[Data, backups, and recovery|Data-Backups-and-Recovery]]
-- [[Troubleshooting|Troubleshooting]]
-
-## What vSMR includes
-
-- `NOVA`, aircraft-silhouette `Icon`, and `Triangle` target styles
-- Normal and detailed tags with status-specific layouts and synchronized holding points
-- Configurable position trails for moving aircraft
-- Structured rules for target, tag, and text colors
-- Profiles and lightweight operational display modes
-- Surface ground statuses, including vSMR's session-local `Line Up` state
-- A France-wide bundled collection of airport-specific AVISO GeoJSON maps
-- Editable AVISO geometry/text styles with Night and Day palettes in one map file
-- AVISO, SRW 1, METAR, and Timer inset windows
-- Native TrackAudio RDF rings on the main display and radar insets
-- Configurable RIMCAS runway and movement alerts
-- VACDM times and states for tags, filtering, and rules
-- Hoppie CPDLC, PDC composition, and automatic PDC reminders
-- Transactional configuration saves, installer backups, support diagnostics, and local crash reports
-
-## New in beta.4
-
-The beta.4 release adds EuroScope-native screen-rotation support, target position trails, Night/Day AVISO palettes, synchronized holding-point fields, and runway-aware holding-point selection. It also reorganizes the Control Center, moves CPDLC/PDC controls into the Runtime Menu, improves AVISO rendering and caching, and introduces release-controlled AVISO data migration.
-
-Beta.4 intentionally replaces every bundled AVISO map to introduce the combined Night/Day format. It also removes the obsolete `LFMM.geojson` and `LFPG_Dyna_fixed.geojson`. The installer creates a complete rollback backup before applying this migration.
-
-See the project's [beta.4 release notes](https://github.com/IWantPizzaa/vSMR/releases/tag/2.0.0-beta.4) for the complete change list.
-
-## Important concepts
-
-**Active airport** determines the AVISO map, airport-scoped inset layout and presets, weather, RIMCAS context, and CPDLC/PDC context for the current vSMR screen.
-
-**Profile** controls visual and behavioral configuration: target symbols, trails, colors, tags, rules, display modes, and RIMCAS settings.
-
-**Display mode** is an operational filter within a profile. It selects visible statuses and requirements such as assigned squawk, clearance, or valid TSAT.
-
-**Control Center** is the configuration window. Open it from the Runtime Menu or enter `.smr`.
-
-**Runtime Menu** contains immediate session actions: select airport, profile, or mode; toggle groups and insets; manage presets; and open the CPDLC/PDC popup.
-
-## Saving behavior
-
-There is no Save button in beta.4. Valid Control Center changes are saved automatically in the background after a short debounce, normally about 300 ms. A newer edit made while a write is in progress is queued instead of discarded, and the window remains usable while saving.
-
-Use the rail's **Undo**, **Redo**, and **Revert** actions when needed. Revert cancels queued writes and restores the last validated files. If a Profiles or AVISO file changes outside vSMR while an edit is pending, vSMR refuses to overwrite the external change and asks you to reload.
-
-Runtime actions such as changing airport/profile/mode, toggling a group or inset, loading a preset, connecting CPDLC, or starting PDC reminders take effect immediately.
-
-## Requirements at a glance
-
-- Windows
-- 32-bit EuroScope
-- x86 Microsoft Visual C++ 2015–2022 Redistributable
-- x86 Microsoft Edge WebView2 Evergreen Runtime
-- The complete matching release containing both `vSMR.dll` and `vSMR_Data\`
-
-The Control Center runs locally and does not require a web server. Internet access is needed only for external services such as GitHub, Hoppie CPDLC, VACDM, and fallback METAR retrieval.
+- [[Installation and Upgrades|Installation-and-Upgrades]]
+- [[Command Reference|Command-Reference]]
+- [[Data Files and Schemas|Data-Files-and-Schemas]]
+- [[Backup and Rollback|Backup-and-Rollback]]
+- [[Automatic Updates|Automatic-Updates]]

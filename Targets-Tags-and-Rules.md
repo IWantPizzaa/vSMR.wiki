@@ -1,171 +1,118 @@
-# Targets, tags, and color rules
+# Targets, tags, and rules
 
-Open **Control Center → Display** to edit the active profile. The four tabs are **Colors**, **Icons**, **Tags**, and **Rules**. Valid changes autosave in the background.
+This page covers the information attached to aircraft targets: target presentation, normal and detailed tag layouts, structured color rules, ground status, and synchronized holding points.
 
-## Target symbols
+## Edit a tag definition
 
-Open **Display → Icons** and choose:
+![Beta 5 Tags tab showing normal and detailed rows, token insertion, and Copy and Paste](assets/screenshots/control-center-tags.png)
 
-- **NOVA:** the original vSMR-style irregular primary return with a white diamond/cross secondary return.
-- **Icon:** an aircraft-type silhouette from the bundled aircraft database and icon set.
-- **Triangle:** a directional symbol whose map size follows the current zoom.
+*A genuine Beta 5 Control Center bundle render in its 728 x 500 host area. The definitions shown are compact offline-preview/sample state, not packaged operational defaults.*
 
-The **Symbol size** control ranges from `0.50×` to `1.50×`. `1.00×` is the normal size; for **Icon**, this represents the aircraft's real-world length and wingspan at the current map scale. The other values proportionally enlarge or shrink the chosen symbol without disabling normal zoom scaling.
+Use [[Control Center: Display — Tags|Control-Center-Display-Tags]] for the complete editor tour. Select a **DEPARTURE**, **ARRIVAL**, or **UNCORRELATED** definition, decide whether the detailed layout inherits the normal layout, and edit the visible rows. The editor shows a minimum of three **Normal** and **Detailed** rows and expands when the selected definition contains more. Insert tokens and set the presentation options, then check both normal and detailed states in the live radar screen.
 
-The old **Show primary target**, fixed-pixel sizing, and small-icon boost controls were removed. NOVA's primary return is intrinsic to NOVA and is always drawn.
+When **Detailed tag inherits normal** is enabled, maintain the normal definition as the shared source rather than expecting independent detailed rows.
 
-If aircraft silhouettes are missing, verify `ICAO_Aircraft.json` and `aircraft_icons\`; unknown types use a wake-category fallback where possible.
+## Token reference
 
-## Position trails
+The Control Center's token picker exposes:
 
-Enable **Show moving-aircraft trail**, then choose the number of **Ground points** and **Airborne points** from 0 to 16. vSMR uses the airborne count above 50 kt and the ground count otherwise. Trails are drawn only for moving aircraft above 5 kt.
-
-The appearance follows the selected target style:
-
-- **NOVA:** three cyan primary-return afterglows plus compact white history dots.
-- **Icon:** small filled bubbles that become greyer, smaller, and more transparent with age.
-- **Triangle:** hollow circles that become smaller and fainter with age.
-
-## Target colors
-
-Open **Display → Colors**. The list is ordered by Tags, Targets, RIMCAS, and SRW 1 families.
-
-For the **NOVA** style, the Targets family shows only **Target**, the general primary-return color. With **Icon** or **Triangle**, that general target entry is hidden and the departure/arrival status colors are shown instead.
-
-Select an entry and edit it with the saturation/brightness field, Hue, Red, Green, Blue, Opacity, or Hex controls. All six numeric/text values can be typed directly for precise copy and paste. The swatch is a preview; it does not open a second system color picker.
-
-## Tag definitions
-
-Open **Display → Tags**. Definitions are grouped as Departure, Arrival, Uncorrelated, and Airborne, with status-specific definitions beneath them.
-
-Every definition can contain a **Normal** and **Detailed** layout. Each non-empty editor row becomes one rendered tag row. Enable **Detailed tag inherits normal** to keep both layouts identical.
-
-Select a line, choose a token from the list, and click **Insert token**. You can also type space-separated tokens directly. Prefix a token with `b:` for bold text, for example `b:callsign`.
-
-### Edit several definitions at once
-
-The tag list supports multiple selection:
-
-- Click to select one definition.
-- `Ctrl`+click toggles individual definitions.
-- `Shift`+click selects a continuous range.
-- `Ctrl`+`Shift`+click adds a continuous range.
-- `Ctrl`+`A` selects every definition.
-- `Esc` returns to only the current definition.
-
-The editor initially shows the current definition. Changing its Normal/Detailed content applies that complete layout to every selected definition. Use multi-selection only when those definitions are meant to share the same content, and use Undo immediately if the selection was broader than intended.
-
-### Available tag tokens
-
-| Token | Meaning |
+| Token | Rendered value |
 | --- | --- |
-| `callsign` | Aircraft callsign, including communication and controller-state markers |
-| `actype` | Aircraft type, shortened to four characters |
-| `sctype` | Aircraft type, replaced by the assigned squawk when there is a squawk mismatch |
-| `sqerror` | Assigned squawk prefixed with `A` when the observed squawk does not match |
-| `deprwy` | Departure runway |
-| `seprwy` | Departure runway at low speed; groundspeed above 25 kt |
-| `arvrwy` | Arrival runway |
-| `srvrwy` | Groundspeed until below 25 kt; arrival runway at low speed |
-| `gate` | Gate/stand read from the EuroScope scratchpad |
-| `sate` | Gate/stand at low speed; groundspeed above 25 kt |
-| `flightlevel` | Altitude/flight level |
-| `gs` | Groundspeed |
-| `tobt` | VACDM target off-block time (`HHMM`) |
-| `tsat` | VACDM target startup approval time (`HHMM`) |
-| `ttot` | VACDM target takeoff time (`HHMM`) |
-| `asat` | VACDM actual startup approval time (`HHMM`) |
-| `aobt` | VACDM actual off-block time (`HHMM`) |
-| `atot` | VACDM actual takeoff time (`HHMM`) |
-| `asrt` | VACDM actual startup request time (`HHMM`) |
-| `aort` | VACDM actual off-block request time (`HHMM`) |
-| `ctot` | Calculated takeoff time (`HHMM`) |
-| `event_booking` | `B` when a VACDM event booking is present; blank otherwise |
-| `tendency` | Climb/descent tendency |
-| `wake` | Wake turbulence category |
-| `ssr` | Observed SSR/squawk code |
-| `asid` | Assigned SID |
-| `ssid` | Short form of the assigned SID |
-| `origin` | Origin aerodrome |
-| `dest` | Destination aerodrome |
-| `groundstatus` | Effective vSMR ground status, including the lineup override |
-| `clearance` | Clickable startup/departure clearance flag: `[ ]` or `[x]` |
-| `systemid` | Generated system identifier for uncorrelated traffic |
-| `uk_stand` | Stand field |
-| `remark` | Flight-strip annotation/remark |
-| `scratchpad` | EuroScope scratchpad, excluding the internal holding-point field |
-| `holdingpoint` | Synchronized runway holding point |
+| <code>callsign</code> | Callsign with communication-type and handoff/assumed-state markers |
+| <code>actype</code> | Aircraft type |
+| <code>sctype</code> | Aircraft type, replaced by the squawk-error text when applicable |
+| <code>wake</code> | Wake turbulence category |
+| <code>deprwy</code> | Departure runway |
+| <code>gs</code> | Reported ground speed |
+| <code>flightlevel</code> | Flight level or pressure altitude |
+| <code>tendency</code> | Climb, descent, level, or unavailable tendency symbol |
+| <code>scratchpad</code> | EuroScope scratchpad |
+| <code>holdingpoint</code> | Synchronized holding-point value |
+| <code>remark</code> | Ramp Agent Remark from EuroScope flight-strip annotation 4 |
+| <code>asid</code> | Assigned SID |
+| <code>uk_stand</code> | Stand stored in EuroScope flight-strip annotation 3 |
+| <code>sqerror</code> | Squawk-error text, or empty |
+| <code>groundstatus</code> | Current ground status |
+| <code>systemid</code> | vSMR-formatted target system identifier |
 
-These are the complete beta.4 tag-definition tokens. Structured color rules deliberately expose a smaller, source-specific subset described below.
+Keep literal separators and labels short. A value can be empty, so test the layout with missing flight plan, runway, stand, holding point, and VACDM data.
 
-### Holding-point token
+## Copy and paste definitions
 
-An empty `holdingpoint` is omitted from a normal tag, including its row if the row contains nothing else. In a detailed tag it becomes a clickable `HP` placeholder. Left- or right-click the placeholder or assigned value to choose a holding point for the aircraft's assigned runway; `[...]` opens manual entry.
+Beta 5 adds **Copy** and **Paste** to the tag editor.
 
-The assignment is stored as an `HP:<value>` field in EuroScope's synchronized controller scratchpad, so other controllers receive it without another server. Other scratchpad content is preserved. Values are uppercased and limited to eight letters, numbers, hyphens, or slashes.
+- **Copy** copies the complete selected tag definition, including normal and detailed layouts.
+- **Paste** can target multiple selected definitions.
+- Paste preserves the normal/detailed structure instead of flattening it.
 
-For EuroScope aircraft lists, configure **vSMR / Holding Point** as the column's Tag Item Type and its left/right button function. Empty list cells remain clickable without displaying `HP`.
+After a multi-selection paste, review each tag scope. A definition suitable for departures can still be syntactically valid but operationally poor for arrivals or uncorrelated targets.
 
-## Tag options
+## Build a structured color rule
 
-Beta.4 exposes only:
+![Beta 5 Rules tab showing a VACDM TSAT condition, scope selectors, and text-color override](assets/screenshots/control-center-rules.png)
 
-- **Rounded corners**
-- **Auto deconfliction**
-- **Typeface**
-- **Weight** (`Regular`, `Bold`, or `Italic`)
-- **Label font size** (`1` to `5`)
+*A genuine Beta 5 Control Center bundle render in its 728 x 500 host area. The visible TSAT rule is offline-preview/sample state, not a packaged default or operational recommendation.*
 
-Speed-based gate classification, departure/arrival color toggles, leader-line length, and the old label-size slider are obsolete and are removed from normalized profile data.
+Use [[Control Center: Display — Rules|Control-Center-Display-Rules]] for the complete editor tour. Create or duplicate a rule, build its **Match** criteria, select its Tag, Status, and Detail scope, and enable only the desired **Target**, **Tag**, and **Text** overrides. Every criterion in one rule must match; exercise both matching and non-matching targets in the live display.
 
-## Structured rules
+The three sources are:
 
-Rules are evaluated in list order and can override target, tag-background, and/or text colors.
+| Source | Tokens |
+| --- | --- |
+| **VACDM** | <code>tobt</code>, <code>tsat</code>, <code>ttot</code>, <code>asat</code>, <code>aobt</code>, <code>atot</code>, <code>asrt</code>, <code>aort</code>, <code>ctot</code> |
+| **Runway** | <code>deprwy</code>, <code>seprwy</code>, <code>arvrwy</code>, <code>srvrwy</code> |
+| **SID / custom** | <code>asid</code>, <code>ssid</code> |
 
-### Create a rule
+Runway and SID/custom conditions provide **any**, **set**, **missing**, **in**, and **not in**. For **in** and **not in**, enter a comma-separated list such as <code>09L, 27R</code>.
 
-1. Open **Display → Rules**.
-2. Use the buttons below the list to create or duplicate a rule.
-3. Give it an optional descriptive name.
-4. Add one or more Match conditions.
-5. Choose its tag class, statuses, and Normal/Detailed scope.
-6. Enable the color outputs it should override.
-7. Let the change autosave and test it with representative traffic.
+VACDM operators depend on the selected token. For example, TSAT includes timing states such as valid/future/expired and CTOT-aware variants, while TOBT includes confirmed, unconfirmed, delayed, and expired states. Use the choices displayed for that token instead of copying an operator from another row.
 
-The trash-can button deletes the selected rule.
+Rule scope can target **Any**, **Departure**, **Arrival**, **Airborne**, or **Uncorrelated** tags; status can cover all or selected statuses; detail can be **Any**, **Normal**, or **Detailed**. If several rules match, later matching rules override earlier ones only for the color channels they set; unset channels retain the earlier override or base color.
 
-### Match lists
+## Change ground status from a tag
 
-Source, token, and condition are selected from lists; beta.4 no longer relies on free-form token or condition entry.
+Left-click the callsign or ground-status element to open **vSMR ground status**.
 
-| Source | Tokens | Conditions |
-| --- | --- | --- |
-| **VACDM** | `tobt`, `tsat`, `ttot`, `asat`, `aobt`, `atot`, `asrt`, `aort`, `ctot` | Token-specific time/state choices |
-| **Runway** | `deprwy`, `seprwy`, `arvrwy`, `srvrwy` | `any`, `set`, `missing` |
-| **SID / custom** | `asid`, `ssid` | `any`, `set`, `missing`, plus supported `in:` / `not_in:` values |
+| Context | Choices |
+| --- | --- |
+| Common | **No Status** |
+| Departure | **Startup**, **Push**, **Taxi**, **Line Up**, **Departure** |
+| Arrival | **Taxi In**, **Parked**, **Arrival** |
+| Menu | **Close** |
 
-TOBT choices include `inactive`, `unconfirmed`, `confirmed`, delayed variants, and `expired`. TSAT choices include `future`, `valid`, `expired`, and their CTOT variants. Other VACDM times use `future` and `past` in addition to `any`, `set`, and `missing`. Supported values already present in an imported profile remain available in the relevant list.
+**Line Up** is a vSMR session-local distinction layered over EuroScope's `TAXI` ground status. It is cleared on plug-in unload and when EuroScope reports a different state; do not expect it to survive a restart.
 
-All Match rows on a rule must match. Use **+ condition** to add another row and `x` to remove one.
+Other tag interactions include:
 
-### Applies-to scope
+- right-click callsign: EuroScope handoff;
+- middle-click callsign: communication popup;
+- right-click flight-plan box: flight-plan dialog;
+- right-click a runway or SID element: open the corresponding selector;
+- right-click a scratchpad or gate element: edit that value;
+- left- or right-click a clearance element: toggle clearance;
+- either mouse button on holding point: open the holding-point selector;
+- left/right-click the target symbol: rotate the tag anchor by 22.5 degrees.
 
-A rule can be limited to:
+## Configure holding points
 
-- any, departure, arrival, airborne, or uncorrelated tag class
-- one or more ground/aircraft statuses
-- any, normal, or detailed tags
+vSMR registers the EuroScope list item **Holding Point** and a matching function. The selector offers:
 
-It can override any combination of:
+- **[...]** for a manual value;
+- **None** to clear;
+- packaged runway-specific choices from <code>airports_hp.json</code>.
 
-- target color
-- tag background color
-- text color
+Assignments are synchronized through a stable <code>VSMRHP/&lt;value&gt;</code> marker in flight-plan remarks. Beta 5 rewrites and deduplicates current and legacy markers when a holding point is set or cleared. For an assignment vSMR has observed in the current session, it automatically removes the marker when the flight plan is tracked by you and the correlated target's reported ground speed exceeds 50 kt.
 
-Use the status dropdown to choose several statuses or all statuses. Keep the order intentional when multiple rules can match the same aircraft.
+An empty holding point is omitted from a normal tag. A detailed tag can show the clickable <code>HP</code> placeholder so a value can still be assigned.
 
-## Autosave, Undo, and Revert
+## Arrival presentation in Beta 5
 
-There is no Save button. A valid edit is staged and saved after the short autosave debounce. Undo and Redo persist their restored snapshots. Revert cancels pending writes and reloads the last validated profile/AVISO files; if the unwanted edit already autosaved, use Undo instead.
+An arrival at 40 kt or below uses the arrived presentation, including while it remains on a runway. Test arrival color and tag rules at both sides of that threshold when migrating an older profile.
 
-Check the main AVISO, AVISO inset, and SRW 1 after editing because all consume the same target and tag state within their own viewport.
+## Related pages
+
+- [[Profiles and Display|Profiles-and-Display]]
+- [[Control Center: Display — Tags|Control-Center-Display-Tags]]
+- [[Control Center: Display — Rules|Control-Center-Display-Rules]]
+- [[Datalink]]
+- [[Data Files and Schemas|Data-Files-and-Schemas]]

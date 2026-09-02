@@ -1,80 +1,90 @@
 # Control Center
 
-The vSMR Control Center is a modeless local WebView2 window for persistent configuration. Open it from the Runtime Menu sliders button or with `.smr`. It remains owned by EuroScope, stays synchronized with the active vSMR radar screen, and remembers its native window position.
+The Control Center is vSMR 2.0's persistent configuration workspace. Use it to define how targets and tags look, which operational modes exist, how an airport map is styled, how RIMCAS is configured, and where vSMR loads its data. Open it from **Open Control Center** in the native Runtime Menu, or enter `.smr` in EuroScope.
 
-The interface is local; no web server is used. The x86 Microsoft Edge WebView2 Evergreen Runtime is required.
+![Beta 5 Control Center Settings page](assets/screenshots/control-center-settings.png)
 
-## Pages
+*Orientation view. This is the genuine Beta 5 interface in its 728 × 500 host area; the paths and values are sanitized preview data.*
 
-| Page | Configuration |
+> [!NOTE]
+> Every close-up in this manual is a deterministic crop of an authentic Beta 5 Control Center screenshot. It does not depict an AI-generated or reconstructed interface.
+
+## Window and navigation
+
+| Interface | What it does |
 | --- | --- |
-| **Display** | Profile colors, target symbols and trails, tag definitions/options, and structured rules |
-| **AVISO** | Geometry styles, grouped text styles, zoom visibility, and Night/Day palette selection |
-| **Alerts** | Active RIMCAS types, Normal/LVP timing, monitored runway pairs, and visibility mode |
-| **Groups** | AVISO group names, membership, order, and default visibility |
-| **Modes** | Display-mode requirements and visible ground statuses |
-| **Profiles** | Profile creation, duplication, deletion, naming, and activation |
-| **Settings** | Resolution/FPS, automatic-update controls, Profiles/AVISO sources, EuroScope alias path, and recovery actions |
+| ![vSMR title bar and Close button](assets/screenshots/details/common-title-close.png) | Drag the striped title bar to move the window. **×** closes it. Wait for the saved confirmation and resolve any error banner before closing. |
+| ![Control Center page rail](assets/screenshots/details/common-page-rail.png) | From top to bottom: **Display**, **AVISO**, **Alerts**, **Groups**, **Modes**, **Profiles**, **Settings**, then **Revert to saved configuration**. The blue button is the current page. |
 
-CPDLC connection and PDC reminder controls are not a Control Center page in beta.4. Open the envelope button in the native Runtime Menu. See [[CPDLC and PDC|CPDLC-and-PDC]].
+The seven page areas are:
 
-## Automatic saving
+| Page | Purpose |
+| --- | --- |
+| **Display** | [[Colors|Control-Center-Display-Colors]], [[Icons and trails|Control-Center-Display-Icons]], [[Tags|Control-Center-Display-Tags]], and [[structured color rules|Control-Center-Display-Rules]] |
+| **AVISO** | [[Geometry and palette colors|Control-Center-AVISO-Geometry]] or [[text, halos, and zoom visibility|Control-Center-AVISO-Text]] |
+| **Alerts** | [[RIMCAS alert types, countdown timing, visibility, and runway pairs|Control-Center-Alerts]] |
+| **Groups** | [[Named AVISO layers and their text, line, and area contents|Control-Center-Groups]] |
+| **Modes** | [[Requirements, presentation limits, and visible target states|Control-Center-Modes]] |
+| **Profiles** | [[Create, duplicate, rename, delete, select, and activate profiles|Control-Center-Profiles]] |
+| **Settings** | [[Resolution preset, FPS, updater preferences, data sources, and recovery|Control-Center-Settings]] |
 
-There is no Save button. Valid configuration changes are saved automatically after a short debounce, normally about 300 ms after the latest edit.
+## Saving and Revert
 
-- The editor remains usable while the background write completes.
-- A newer change made during a write is queued and saved afterwards.
-- Profile and AVISO changes use validated transactional writes and rotate recovery data.
-- The full-window “Saving data” overlay was removed; only operations that genuinely require exclusive work can block the window.
-- If an active file changed externally while an edit was pending, vSMR refuses to overwrite it and asks for a reload.
+There is no Save button. On profile-backed and AVISO editor pages, each complete, valid edit updates the live editor model, then a short debounce starts a serialized save. An edit made while an earlier snapshot is being written is queued and saved afterward.
 
-The left rail provides:
+```mermaid
+flowchart LR
+    E[Valid control edit] --> M[Live editor model]
+    M --> D[Short debounce]
+    D --> Q[Serialized save]
+    Q --> F[Profiles and/or AVISO file]
+    F --> R[Matching runtime state refreshes]
+    I[Invalid or unfinished value] --> V[Validation feedback]
+    V --> N[No invalid write]
+```
 
-- **Undo** — restore and persist the previous editor snapshot;
-- **Redo** — reapply and persist the next snapshot;
-- **Revert** — cancel queued writes and restore the last validated configuration from disk.
+Not every Control Center action ends in those two data files. Owner-screen choices such as **Show FPS** and the selected Night/Day palette also stage ASR state, while updater preferences use per-user updater storage. The palette is persisted per owner screen, but a Control Center save also applies it live to other open radars using the same Profiles source. [[Settings|Control-Center-Settings]] maps the individual persistence scopes.
 
-Changing the active profile/mode, toggling a runtime group or inset, loading a preset, connecting CPDLC, running a reminder scan, or scheduling an updater action is an immediate operational action rather than an ordinary editor field.
+The circular-arrow rail button is **Revert to saved configuration**. It reloads the last validated files from disk. If the current value is invalid or changes are still unsaved, vSMR asks before discarding them. Revert is not an Undo history and cannot reverse an edit that is already present in the saved file.
 
-## List controls
+Beta 5 deliberately has no Undo, Redo, or routine per-save `.bak` creation. [[Settings|Control-Center-Settings]] always shows **Restore legacy .bak**, but enables it only when a separately validated legacy Profiles backup exists.
 
-Beta.4 uses a shared compact list style across profile colors, tag definitions, rules, AVISO styles, groups, modes, and profiles.
+A persistent status banner can include its own **× / Dismiss status** action. That hides the message only; it does not repair a failed save, invalid source, or updater error. Depending on the condition, the banner can also offer **Restore legacy .bak**, **Defaults**, **Settings**, or **Assign to _ICAO_**. Restore and Defaults replace configuration data, Settings only navigates, and Assign moves airport-less legacy inset-preset metadata into the named active airport.
 
-- A subtle top/bottom fade and arrow indicate additional off-screen content.
-- New, Duplicate, and Delete controls sit below manager lists.
-- Delete uses a trash-can icon.
-- Selection changes update the detail panel immediately.
-- Tag-definition and AVISO style lists support multiple selection where the editor can apply one value to several definitions.
+## Which configuration are you editing?
 
-## Precise color editing
+```mermaid
+flowchart TD
+    P[Active profile] --> D[Display pages]
+    P --> M[Modes]
+    P --> A[Alerts]
+    ICAO[Active airport / AVISO source] --> G[AVISO Geometry and Text]
+    ICAO --> GR[Groups]
+    S[Owner radar screen / ASR] --> FPS[Show FPS and persisted active palette]
+    FPS -. Control Center save live-syncs palette .-> O[Open radars sharing the Profiles source]
+```
 
-Profile, AVISO geometry, and AVISO text colors use the same editor:
+Selecting a row on the **Profiles** page does not activate it. Until **Set active** succeeds, Display, Modes, and Alerts continue to edit the active profile. AVISO and Groups operate on the active airport's validated AVISO source.
 
-- saturation/brightness palette;
-- hue slider;
-- hexadecimal value;
-- Red, Green, and Blue channels;
-- opacity where supported.
+For the complete Runtime Menu relationship—including which choices are shared and which remain per radar screen—see [[Runtime Menu and Control Center|Runtime-Menu-and-Control-Center]].
 
-Hex, Hue, Red, Green, Blue, and Opacity values can be typed directly for reliable copy/paste. The swatch is a preview, not a second system-color-dialog button.
+## Lists and selection
 
-When NOVA is selected, the profile color list exposes the single applicable **Target** entry. That generic NOVA target entry is hidden for Icon and Triangle, whose applicable target colors remain available. Switching the target style refreshes the list.
+Manager pages place a list on the left and the selected item's editor on the right. Their bottom icons mean **New**, **Duplicate**, and **Delete**. Colors and Tags add collapsible section headings. Tags and AVISO styles also support Ctrl-click for additive selection and Shift-click for a range; their detailed pages explain batch-edit behavior.
 
-## Settings page
+With keyboard focus in a list, use Up/Down or Home/End to move through rows. Left/Right and Home/End move through a tab bar.
 
-Settings is intentionally one compact page:
+## Safe first exercise
 
-- **left:** Display and Automatic updates;
-- **right:** Data files and recovery actions.
+1. Duplicate a profile rather than experimenting in the operational one.
+2. Wait for the saved confirmation before activating that copy.
+3. Change one visible property and verify it in a non-operational EuroScope session.
+4. Restore the old active profile when the exercise is complete.
+5. If an error banner appears, stop and resolve it before changing another source or profile.
 
-The Profiles and AVISO source boxes show the active paths. **Computer…** activates a supported local file in place. **GitHub…** downloads a validated supported file to a collision-safe local location and activates it. The EuroScope alias field is read-only and follows the alias source detected from EuroScope.
+## Related pages
 
-**Restore .bak** restores the validated profile backup. **Bundled defaults** restores the packaged defaults after confirmation.
-
-Beta.4 itself is an unsigned manual-install release, so its updater controls cannot install beta.4 from beta.3 or establish trust for a later release. See [[Installation and updates|Installation-and-Updates]].
-
-## Preloading and startup
-
-After the ASR and active screen state are initialized, vSMR preloads the hidden WebView2 Control Center. The first visible open may still wait for WebView2 or slow disk/security scanning, but it should no longer perform the entire cold initialization after the button is clicked.
-
-If the Control Center is blank, slow, or opens outside the visible desktop, see [[Troubleshooting]].
+- [[Runtime Menu and Control Center|Runtime-Menu-and-Control-Center]]
+- [[Getting Started|Getting-Started]]
+- [[Backup and Rollback|Backup-and-Rollback]]
+- [[Troubleshooting and Diagnostics|Troubleshooting-and-Diagnostics]]
