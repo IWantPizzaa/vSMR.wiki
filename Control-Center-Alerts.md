@@ -4,8 +4,6 @@ The **Alerts** page configures RIMCAS for the active profile: enabled alert type
 
 ![Alerts editor showing alert types, timing, visibility, and runway pairs](assets/screenshots/control-center-alerts.png)
 
-> [!WARNING]
-> RIMCAS does not replace controller observation, local procedures, or a validated operational safety system. Test every airport configuration away from live traffic.
 
 ## Configure an airport
 
