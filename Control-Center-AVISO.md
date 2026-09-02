@@ -33,12 +33,3 @@ The Text list uses the same eye and multi-selection behavior. **Text** edits gly
 
 **Font** suggests installed faces. **Size** accepts 6–32 and **Halo width** accepts 0–6 in 0.5 steps. **Level** sets zoom visibility: 0 means all ranges; levels 1–14 progressively restrict text to closer ranges. In multi-selection, untouched values remain independent.
 
-## Check the result
-
-Inspect the main view, [AVISO and SRW insets](Insets), and both Night and Day palettes. Check zoom thresholds on both sides of their cutoff. Keep **Protect locally edited AVISOs** enabled on [Settings](Control-Center-Settings) when local maps must survive an optional bundled-data refresh.
-
-## Related pages
-
-- [Control Center — Groups](Control-Center-Groups) assigns AVISO content to Runtime Menu layers.
-- [Control Center — Alerts](Control-Center-Alerts) uses runway geometry for RIMCAS.
-- [Runtime Menu — Airport](Runtime-Menu#airport) selects the airport whose AVISO is being edited.
