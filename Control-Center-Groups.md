@@ -1,5 +1,3 @@
-# Control Center — Groups
-
 **Control Center:** [Overview](Control-Center) · [Display](Control-Center-Display) · [AVISO](Control-Center-AVISO) · [Alerts](Control-Center-Alerts) · **Groups** · [Modes](Control-Center-Modes) · [Profiles](Control-Center-Profiles) · [Settings](Control-Center-Settings)
 
 The **Groups** page combines AVISO text, line, and area content into named layers. Definitions and order belong to the active airport GeoJSON; the shown/hidden state selected in the [Runtime Menu](Runtime-Menu#groups) belongs only to the current radar session.
