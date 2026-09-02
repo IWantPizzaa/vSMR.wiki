@@ -22,8 +22,3 @@ Below the name, **Find text, line or area…** filters current members. **Clear*
 
 There is no Apply or Cancel transaction. Candidate and bulk-selection actions update membership immediately and enter the normal save queue. Close the selector and confirm the current-member list before testing live visibility.
 
-## Related pages
-
-- [Runtime Menu — Groups](Runtime-Menu#groups) shows or hides these groups for the current session.
-- [Control Center — AVISO](Control-Center-AVISO) edits the geometry and text placed in groups.
-- [Control Center — Settings](Control-Center-Settings) selects the AVISO GeoJSON source.
