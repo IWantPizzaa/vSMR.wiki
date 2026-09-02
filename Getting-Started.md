@@ -1,89 +1,69 @@
 # Getting started
 
-Use this first-session route after installing vSMR 2.0 Beta 5, changing its data, or moving to a different airport. Complete it away from live traffic so that the display, map, and alert configuration can be checked deliberately.
+Use this checklist after installing vSMR 2.0 Beta 5, changing its data, or preparing a different airport. Complete the first run away from live traffic; the aim is to prove that the installation, sources, presentation, and safety configuration agree before controlling.
 
 ## Before opening EuroScope
 
-Keep the loader and its data directory from the same release. At minimum, the plug-in folder should contain:
+- Install the complete matching release: `vSMR.dll` and its `vSMR_Data` directory. Never mix the loader or runtime from one build with another build's data. See [Installing and Updating](Installing-and-Updating).
+- Use 32-bit EuroScope and confirm the required Visual C++ and WebView2 x86 runtimes are installed.
+- Keep a known-good backup and rollback route as described in [Installing and Updating](Installing-and-Updating).
+- Plan to use an offline, simulation, or otherwise non-operational session for validation.
 
-```text
-EuroScope\Plugins\
-  vSMR.dll
-  vSMR_Data\
-    Runtime\vSMR.Runtime.dll
-    vSMR_Profiles.json
-    AVISO\
-    vSMR_webUI\
-```
+## First-session checklist
 
-Do not combine `vSMR.dll` from one build with `vSMR_Data` from another. If the package is incomplete, stop here and follow [[Installation and Upgrades|Installation-and-Upgrades]].
+### 1. Load vSMR
 
-## 1. Load the display
+Load `vSMR.dll` from EuroScope's **Other Settings → Plug-ins** menu, then create or open **SMR radar display**. The native Runtime Menu should appear on the radar canvas.
 
-1. Start 32-bit EuroScope.
-2. Open **Other Settings → Plug-ins** and load `vSMR.dll`.
-3. Create or open the radar display type **SMR radar display**.
-4. Confirm that the native Runtime Menu appears on the radar screen.
+If the display type or menu is missing, stop and use [Commands and Troubleshooting](Commands-and-Troubleshooting) before changing configuration files.
 
-If the display type is missing, use [[Troubleshooting and Diagnostics|Troubleshooting-and-Diagnostics]] before configuring anything else.
+### 2. Establish the screen context
 
-## 2. Establish the operational context
+Follow [Runtime Menu](Runtime-Menu) to confirm the four-letter airport, active profile, and active mode. Remember that the airport belongs to this radar screen, while profile and mode activation are shared by open screens using the same Profiles source.
 
-In the Runtime Menu, select the screen's four-letter **Airport**, then choose the intended **Profile** and **Mode**. The airport selects airport-dependent map, weather, RIMCAS, reminder, and inset context. It is local to that radar screen. Profile and mode activation are stored in the selected Profiles document and reload every open vSMR screen using that source.
+Do not infer the active airport from visible map geometry. Check the airport control on every open vSMR screen, especially before using PDC reminders.
 
-Start with [[Runtime Menu overview|Runtime-Menu-Overview]], then use [[Airport, Profile, and Mode|Runtime-Airport-Profile-and-Mode]] for the exact controls and ownership rules. Do not infer the active airport from the map alone.
+### 3. Verify the sources
 
-## 3. Verify the configuration sources
+Open the [Control Center](Control-Center) from the Runtime Menu or with `.smr`, then review the source controls described in [Profiles, Modes and Settings](Profiles-Modes-and-Settings).
 
-Open the Control Center from the Runtime Menu, or enter:
+![Beta 5 Settings data-source controls](assets/screenshots/details/settings-files.png)
 
-```text
-.smr
-```
+Confirm the intended Profiles document and the active airport's AVISO GeoJSON. If PDC reminders are required, confirm that EuroScope has discovered the correct read-only alias path. Resolve any validation, recovery, or write error before continuing. Control Center edits save automatically; there is no routine Save button.
 
-![Authentic crop of the Beta 5 Settings page showing Profiles, AVISO GeoJSON, and EuroScope alias sources](assets/screenshots/details/settings-files.png)
+### 4. Validate the display
 
-*Authentic Control Center crop. The bundled preview paths shown here are sanitized examples; verify the paths on your own installation.*
+Use representative ground, airborne, correlated, and uncorrelated targets. Check the result in EuroScope, not only in a Control Center preview.
 
-On **Settings**, confirm the selected **Profiles** document and the active airport's **AVISO GeoJSON**. If PDC reminders are used, also confirm the read-only **EuroScope alias** path. Choose local or GitHub data only when its provenance is trusted.
-
-Control Center edits are applied to the live configuration and written automatically; there is no Save button. Learn the common editing and recovery behavior in [[Control Center|Control-Center]], and use [[Control Center: Settings|Control-Center-Settings]] for the source and update controls.
-
-## 4. Check presentation and safety
-
-Use representative ground, airborne, correlated, and uncorrelated targets. Verify the result in the EuroScope radar view—not only in a Control Center sample or preview.
-
-| Check | Where to continue |
+| Area to verify | Guide |
 | --- | --- |
-| Profile, mode requirements, status filters, and airborne limits | [Profiles and Display](Profiles-and-Display) |
-| Symbols, trails, tag rows, and structured color rules | [Targets, Tags, and Rules](Targets-Tags-and-Rules) |
-| AVISO geometry, labels, Night/Day palettes, and runtime groups | [[AVISO]] and [AVISO Groups](Runtime-AVISO-Groups) |
-| Runway pairs, Normal/LVP timing, alert types, and alert colors | [[RIMCAS]] and [Control Center: Alerts](Control-Center-Alerts) |
+| Profile choice, mode requirements, visible statuses, and airborne limits | [Profiles, Modes and Settings](Profiles-Modes-and-Settings) |
+| Symbols, trails, normal/detailed tags, and conditional rules | [Targets and Tags](Targets-and-Tags) |
+| Airport geometry, text, Night/Day styling, and map groups | [AVISO and Groups](AVISO-and-Groups) |
+| Runway pairs, Normal/LVP timing, alert types, and presentation | [RIMCAS](RIMCAS) |
 
-Treat RIMCAS as advisory. Do not rely on it until the airport geometry, runway directions, current runway state, and locally appropriate timings have been validated in a safe session.
+Treat RIMCAS as advisory. Validate airport geometry, runway directions/state, and locally appropriate timing before relying on its indications.
 
-## 5. Arrange daily-use tools
+### 5. Add daily-use tools
 
-Open only the insets needed for the position, arrange them at the real EuroScope resolution, and save an airport-scoped preset if useful. The practical flow is in [[Insets and presets|Runtime-Insets-and-Presets]]; detailed inset behavior and preset scope are in [[Insets]].
+Arrange only the windows needed for the position and, if useful, save an airport preset. See [Insets](Insets) and the preset controls in [Runtime Menu](Runtime-Menu).
 
-Configure optional services only after the base display is stable:
+Configure optional integrations only after the base display is stable:
 
-- use [[CPDLC and PDC|Runtime-CPDLC-and-PDC]] and [[Datalink]] for Hoppie, PDC composition, and reminders;
-- use [[Targets, Tags, and Rules|Targets-Tags-and-Rules]] for synchronized holding points;
-- use [[Native RDF|Native-RDF]] for TrackAudio direction finding.
+- [Datalink](Datalink) for VACDM, Hoppie CPDLC, PDC composition, and reminders;
+- [Native RDF](Native-RDF) for TrackAudio direction finding.
 
 Never expose a Hoppie logon code in a screenshot, log excerpt, or issue report.
 
-## 6. Record a known-good baseline
+### 6. Record a baseline
 
-Enter `.smr diagnostics` and confirm that the report identifies `2.0.0-beta.5`, the intended source files, and the expected crash-reporter state. Review the report before sharing it: credentials and endpoint query strings are redacted, but local paths and operational callsigns can remain.
+Run `.smr diagnostics` and confirm Beta 5, the selected sources, and the expected crash-reporter state. Review a report before sharing it: credentials and endpoint query strings are redacted, but local paths and operational callsigns can remain.
 
 Before controlling, confirm:
 
-- [ ] the intended airport, profile, and mode are active;
-- [ ] Night and Day presentation are legible;
-- [ ] runtime groups and insets behave as expected;
-- [ ] RIMCAS monitors the intended runway configuration;
-- [ ] optional integrations show current, plausible state;
-- [ ] no Control Center write or validation error is present;
-- [ ] a known-good backup and rollback path are available.
+- [ ] airport, profile, and mode are correct on every screen;
+- [ ] Night and Day presentations are legible;
+- [ ] groups, insets, and RIMCAS match the intended operation;
+- [ ] optional integrations are deliberately ready or deliberately off;
+- [ ] no Control Center error remains;
+- [ ] a known-good backup can be restored.

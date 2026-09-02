@@ -1,52 +1,38 @@
-# vSMR 2.0 user manual
+# vSMR 2.0
 
-vSMR 2.0 is a configurable airport surface-movement display that runs inside 32-bit EuroScope. It turns EuroScope target and flight-plan information into a working surface picture with airport maps, aircraft symbols and tags, runway alerts, inset windows, and optional controller integrations.
+Welcome to the vSMR 2.0 user manual. vSMR is an airport surface-movement display for 32-bit EuroScope, combining airport mapping, configurable targets and tags, runway monitoring, inset tools, and optional controller integrations in one working view.
 
-This manual is organized around the two interfaces used during a session: the **Runtime Menu** inside the radar screen and the **Control Center** used to define and maintain the display. It documents the current vSMR 2.0 Beta 5 interface without treating the manual as a release changelog.
+![Operational vSMR surface display at LFPG with map and inset windows](assets/screenshots/overview.png)
 
-![vSMR 2.0 Control Center showing the profile color editor](assets/screenshots/control-center.png)
+vSMR 2.0 Beta 5 adds a dedicated **Control Center** for reusable configuration while keeping immediate session choices in the native **Runtime Menu** inside EuroScope. Current features include:
 
-*An authentic render of the bundled vSMR 2.0 Beta 5 Control Center. The visible values are sanitized sample state.*
+- Night and Day AVISO presentation with selectable map groups.
+- Configurable aircraft symbols, trails, tag layouts, tokens, and conditional rules.
+- Reusable profiles and operating modes with visibility requirements and limits.
+- RIMCAS runway monitoring, airport-scoped inset presets, weather, and timers.
+- Optional VACDM, Hoppie CPDLC/PDC, and TrackAudio RDF integrations.
 
-## Choose a starting point
-
-| I want to... | Start with |
+| Tag layout editor | RIMCAS runway configuration |
 | --- | --- |
-| Understand what vSMR 2.0 is | [Introducing vSMR 2.0](Introducing-vSMR-2.0) |
-| Install it and prepare a first screen | [Getting Started](Getting-Started) |
-| Operate the controls inside EuroScope | [Runtime Menu and daily use](Runtime-Menu-and-Daily-Use) |
-| Understand which interface owns a setting | [Runtime Menu and Control Center](Runtime-Menu-and-Control-Center) |
-| Change the reusable presentation | [Control Center](Control-Center) |
-| Diagnose or recover the installation | [Troubleshooting and Diagnostics](Troubleshooting-and-Diagnostics) |
+| ![Normal and detailed tag rows in the Beta 5 Control Center](assets/screenshots/details/tags-layout.png) | ![Runway pairs and operating states in the Beta 5 Control Center](assets/screenshots/details/alerts-runways.png) |
 
-## Two interfaces, one display
+*The large surface view is an existing operational vSMR screenshot. The interface close-ups are unmodified crops of genuine Beta 5 Control Center captures; no image on this page was AI-generated.*
 
-```mermaid
-flowchart LR
-    R[Runtime Menu<br/>select and operate] <--> S[(Live vSMR state)]
-    C[Control Center<br/>define and configure] <--> S
-    S --> E[EuroScope surface display]
-```
+## Manual contents
 
-The distinction is about purpose, not simply temporary versus saved. The Runtime Menu is the quickest place to choose the airport, profile, mode, groups, insets, and datalink actions. The Control Center defines profiles, modes, colors, icons, tags, rules, AVISO styling, alerts, groups, and data sources. Some Runtime Menu selections, notably the active profile and mode, are saved and shared with other screens using the same Profiles file.
+1. [Home](Home) — Overview and manual contents.
+2. [Installing and Updating](Installing-and-Updating) — Install, update, back up, or roll back safely.
+3. [Getting Started](Getting-Started) — Prepare and verify a first session.
+4. [Runtime Menu](Runtime-Menu) — Make immediate choices inside the radar display.
+5. [Control Center](Control-Center) — Navigate and safely edit reusable configuration.
+6. [Display Configuration](Display-Configuration) — Set colors, icons, tags, and rules.
+7. [Profiles, Modes and Settings](Profiles-Modes-and-Settings) — Organize configurations and data sources.
+8. [Targets and Tags](Targets-and-Tags) — Understand the radar result.
+9. [AVISO and Groups](AVISO-and-Groups) — Configure airport maps, text, and visibility groups.
+10. [Insets](Insets) — Arrange auxiliary views and presets.
+11. [RIMCAS](RIMCAS) — Configure runway monitoring and alerts.
+12. [Datalink](Datalink) — Use VACDM, CPDLC, and PDC workflows.
+13. [Native RDF](Native-RDF) — Display TrackAudio radio-direction bearings.
+14. [Commands and Troubleshooting](Commands-and-Troubleshooting) — Commands, diagnostics, recovery, and support reports.
 
-## What you can do
-
-- Build Night and Day AVISO presentations from airport GeoJSON data.
-- Configure `NOVA`, aircraft-silhouette `Icon`, or `Triangle` targets and their trails.
-- Design normal and detailed tags with conditional color rules.
-- Create operational modes with requirements, status visibility, and airborne limits.
-- Configure RIMCAS runway monitoring and warning presentation.
-- Arrange AVISO, SRW 1, Weather, and Timer insets in airport-scoped presets.
-- Use VACDM data, Hoppie CPDLC/PDC workflows, and native TrackAudio RDF when configured.
-
-> [!WARNING]
-> Validate profiles, airport data, runway geometry, alerts, and integrations away from live traffic before relying on them operationally. vSMR is an advisory EuroScope plug-in; it does not replace controller observation or local procedures.
-
-## Reference
-
-- [[Installation and Upgrades|Installation-and-Upgrades]]
-- [[Command Reference|Command-Reference]]
-- [[Data Files and Schemas|Data-Files-and-Schemas]]
-- [[Backup and Rollback|Backup-and-Rollback]]
-- [[Automatic Updates|Automatic-Updates]]
+Beta software should always be verified away from live traffic before operational use.

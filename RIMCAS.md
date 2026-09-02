@@ -1,113 +1,77 @@
-# RIMCAS alerts
+# RIMCAS
 
-RIMCAS provides runway-conflict prediction and movement-state alerts using the active airport, AVISO runway geometry, profile configuration, target state, and EuroScope runway context.
+RIMCAS provides advisory runway-conflict prediction and movement-state alerts using the active airport, AVISO runway geometry, target state, and EuroScope runway context.
 
 > [!WARNING]
-> vSMR RIMCAS is advisory. It does not replace controller observation, local procedures, or validated operational safety systems. Validate every runway area, direction, alert type, and timing away from live traffic.
+> vSMR RIMCAS does not replace controller observation, local procedures, or a validated operational safety system. Test every airport configuration away from live traffic.
 
-![Beta 5 Alerts page showing active alert types, Normal/LVP timing, and runway-pair configuration](assets/screenshots/control-center-alerts.png)
-
-*A genuine Beta 5 Control Center bundle render in its 728 x 500 host area. The shown runway pairs, enabled alerts, and timing values are offline-preview/sample state, not packaged operational defaults or operational recommendations.*
+![Alerts editor showing alert types, timing, visibility, and runway pairs](assets/screenshots/control-center-alerts.png)
 
 ## Configure an airport
 
-Select the correct airport and profile as described in [[Airport, Profile, and Mode|Runtime-Airport-Profile-and-Mode]], then configure the profile in [[Control Center: Alerts|Control-Center-Alerts]]. Check the active alert types, both **NORMAL** and **LVP** timing sets, the deliberate **Visibility** choice, and every runway pair's **ARR**, **DEP**, and **CLOSED** state. Exercise representative movements and conflict geometries in a safe session.
+Open **Control Center -> Alerts**, then:
 
-The runway controls include **All ARR**, **All DEP**, **Open all**, **Add runway pair**, and per-row delete.
+1. Select the intended alert types.
+2. Review both **NORMAL** and **LVP** timing values.
+3. Set **Visibility** deliberately.
+4. Add each runway pair and check its **ARR**, **DEP**, and **CLOSED** state.
+5. Test representative movements and conflicts.
 
-If a profile has no explicitly configured runway rows, Beta 5 follows EuroScope's current runway activity for compatibility. Explicit rows are easier to audit; in either case, confirm the effective runway state after sector or airport changes.
+The runway tools include **All ARR**, **All DEP**, **Open all**, **Add runway pair**, and per-row deletion. If no runway rows are explicitly configured, Beta 5 follows EuroScope's current runway activity for compatibility. Explicit rows are easier to audit.
 
-## Arrival countdown timing
+Runway geometry comes from the active AVISO document. If a conflict appears in the wrong place, verify the airport and geometry before changing timing values.
 
-The **Conflict timing** editor shows five values for Normal and five for LVP, with these UI labels:
+## Understand the five timing values
 
-- **Stage 1**
-- **Stage 2**
-- **Stage 3**
-- **Stage 4**
-- **Alert**
-
-These values are seconds used to build predicted runway-entry countdown bins for the runway arrival list. Despite the labels, they are **not five sequential alert-severity stages**. The runtime sorts the five numbers from highest to lowest and places a qualifying approaching arrival in the matching countdown row.
+The timing editor labels its five values **Stage 1**, **Stage 2**, **Stage 3**, **Stage 4**, and **Alert**. They are countdown-bin thresholds for the runway arrival list—not five severity stages.
 
 ~~~mermaid
-flowchart TD
-    T[Predicted runway-entry time] --> V[Choose Normal or LVP values]
-    V --> B[Sort values and select matching countdown bin]
-    B --> L[Show callsign in runway arrival countdown list]
-    C[Runway occupancy and approach-conflict logic] --> A{Conflict color state}
-    A --> N[No alert]
-    A --> S1[Stage One]
-    A --> S2[Stage Two]
-    S1 --> H[Color target and matching countdown row if present]
-    S2 --> H
+flowchart LR
+    T[Predicted runway-entry time] --> V[Normal or LVP values]
+    V --> B[Sort five thresholds]
+    B --> L[Place callsign in countdown row]
+    C[Conflict prediction] --> A[No alert / Stage One / Stage Two]
 ~~~
 
-Actual runway-conflict highlighting has three states: no alert, Stage One, and Stage Two. That conflict logic can color a target and its countdown row; it is separate from the five configurable countdown-bin values. Movement alerts such as **NO TAXI** and **RWY CLSD** are another separate layer.
+The actual conflict highlight has three states: no alert, Stage One, and Stage Two. It may color both the target and its countdown row. Movement alerts such as **NO TAXI** and **RWY CLSD** are a separate layer.
 
-Do not copy sample countdown values blindly. Tune and validate them against the airport geometry and local operating method.
+Do not copy sample timing values blindly. Validate them against the airport geometry and local operating method.
 
-## Movement-alert reference
+## Movement alerts
 
-| Alert | Beta 5 trigger summary | Presentation class |
+| Alert | Trigger summary | Class |
 | --- | --- | --- |
-| **NO PUSH** | Reversing movement above 2 kt without Push/Taxi/Line Up authorization; requires a reliable track/heading comparison | Caution |
-| **NO TAXI** | Forward movement above 5 kt without Taxi/Departure/Line Up authorization; requires reliable track | Caution |
-| **NO TKOF** | More than 35 kt on a runway without Departure authorization | Warning |
-| **STAT RPA** | Departure-authorized aircraft remains stationary after the 25-second clearance/readback grace period | Warning |
-| **RWY INC** | Aircraft is on a runway without Departure or Line Up authorization | Warning |
-| **RWY TYPE** | Movement above 3 kt on a runway where EuroScope reports either end as arrival-only | Caution |
-| **RWY CLSD** | Movement above 3 kt where EuroScope reports both ends of the runway pair closed | Warning |
-| **HIGH SPD** | Non-departure movement off runway above 35 kt in Normal or 25 kt in LVP | Caution |
-| **EMERG** | Reported squawk <code>7700</code> | Warning |
+| **NO PUSH** | Reversing above 2 kt without Push, Taxi, or Line Up status | Caution |
+| **NO TAXI** | Forward movement above 5 kt without Taxi, Departure, or Line Up status | Caution |
+| **NO TKOF** | Above 35 kt on a runway without Departure status | Warning |
+| **STAT RPA** | Departure-authorized aircraft remains stationary after the 25-second grace period | Warning |
+| **RWY INC** | Aircraft is on a runway without Departure or Line Up status | Warning |
+| **RWY TYPE** | Movement above 3 kt on a runway whose ends are reported arrival-only | Caution |
+| **RWY CLSD** | Movement above 3 kt where both runway ends are reported closed | Warning |
+| **HIGH SPD** | Non-departure movement off runway above 35 kt, or 25 kt in LVP | Caution |
+| **EMERG** | Squawk `7700` | Warning |
 
-The table summarizes implementation behavior, not clearance authority. Every movement alert first requires a correlated flight plan and a valid target position. Ground-state accuracy matters: an incorrect status can suppress an expected alert or produce one that is operationally inappropriate.
+These are implementation summaries, not clearance authority. A movement alert requires a correlated flight plan and a valid target position. Incorrect ground status can suppress an expected alert or create an inappropriate one.
 
-**RWY TYPE** and **RWY CLSD** use EuroScope's current per-end runway activity, not the profile row's ARR or CLOSED checkboxes. The profile runway flags separately configure conflict prediction and presentation. When several movement conditions are true, Beta 5 retains only the first match in its fixed evaluation order: RWY CLSD, RWY TYPE, RWY INC, STAT RPA, NO PUSH, HIGH SPD, NO TKOF, NO TAXI, then EMERG. Therefore a higher row can mask a lower one, including EMERG; validate combined cases as well as isolated triggers.
+**RWY TYPE** and **RWY CLSD** use EuroScope's live per-end runway activity. The profile's ARR/DEP/CLOSED rows separately configure conflict prediction and presentation.
 
-## Color and label behavior
+When several movement conditions are true, Beta 5 keeps the first match in this order: RWY CLSD, RWY TYPE, RWY INC, STAT RPA, NO PUSH, HIGH SPD, NO TKOF, NO TAXI, EMERG. A higher item can therefore mask a lower one.
 
-RIMCAS profile colors are edited under **Display** -> **Colors** -> **RIMCAS**; see [[Control Center: Display — Colors|Control-Center-Display-Colors]]. The profile stores Stage One/Stage Two colors plus caution/warning text and background colors for movement-alert bands. An **EMERG** target uses the fixed red emergency target presentation and the warning-class alert band.
+## Colors and display modes
 
-Keep warning text and target presentation legible against:
+Edit Stage One, Stage Two, caution, and warning colors under **Control Center -> Display -> Colors -> RIMCAS**. Check their legibility against both AVISO palettes, normal and detailed tags, and main/SRW views. An EMERG target uses the fixed red emergency presentation and warning-class band.
 
-- both AVISO Night and Day backgrounds;
-- normal and detailed tags;
-- main and SRW views;
-- selected and deconflicted tag positions.
-
-## Display modes do not disable safety processing
-
-Beta 5 modes can omit an airborne target from the main AVISO display and radar insets when it exceeds **Max altitude (ft)** or **Max speed (kt)**.
-
-RIMCAS continues processing that target. Do not diagnose an alert as stale solely because the target is hidden by a presentation mode.
-
-## Pre-session verification
-
-- [ ] Active ICAO is correct.
-- [ ] AVISO runway areas align with the airport.
-- [ ] Active profile is correct.
-- [ ] Every intended runway pair exists.
-- [ ] ARR, DEP, and CLOSED flags match the current operation.
-- [ ] **Visibility** is set to Normal or LVP deliberately.
-- [ ] Normal and LVP timing values were validated locally.
-- [ ] Required alert types are active.
-- [ ] RIMCAS colors are legible in Night and Day.
-- [ ] Test movements produce and clear expected alerts.
+A mode can hide an airborne target from the main display or insets because of altitude or speed limits. RIMCAS still processes that target; a hidden target does not prove that an alert is stale.
 
 ## If an alert looks wrong
 
-Check in this order:
+Check, in order:
 
-1. Active airport and AVISO file.
+1. Active airport and AVISO document.
 2. Runway-pair spelling and geometry.
 3. ARR/DEP/CLOSED flags and Normal/LVP selection.
-4. Aircraft correlation, position freshness, reported speed, and ground status.
+4. Aircraft correlation, position freshness, speed, and ground status.
 5. Active profile's alert types, timing, and colors.
-6. A <code>.smr diagnostics</code> report if the configuration still appears correct.
+6. A `.smr diagnostics` report if the configuration still appears correct.
 
-## Related pages
-
-- [[Control Center: Alerts|Control-Center-Alerts]]
-- [[AVISO]]
-- [[Profiles and Display|Profiles-and-Display]]
-- [[Targets, Tags, and Rules|Targets-Tags-and-Rules]]
+See [[AVISO and Groups|AVISO-and-Groups]] for map geometry and [[Profiles, Modes and Settings|Profiles-Modes-and-Settings]] for profile activation.

@@ -1,164 +1,115 @@
-# Datalink: VACDM, CPDLC, and PDC
+# Datalink
 
-Beta 5 integrates VACDM data with tags and rules, provides a Hoppie CPDLC connection, composes PDC clearances, and can run conservative automatic PDC reminders.
+Beta 5 combines Hoppie CPDLC, PDC composition, VACDM data, and optional PDC reminders. Use **CPDLC / PDC** in the native Runtime Menu and the EuroScope **Datalink menu**; older command-based CPDLC/PDC workflows are no longer supported.
 
-The supported operational interface is **CPDLC / PDC** in the native Runtime Menu plus the EuroScope **Datalink menu**. Older command-based CPDLC/PDC workflows were removed. Start with [[CPDLC and PDC|Runtime-CPDLC-and-PDC]] for the Runtime Menu controls; this page provides the operational and reference detail.
+## Before connecting
 
-## Prerequisites
+You need:
 
-Before using the full CPDLC/PDC workflow:
+- one unambiguous four-letter active airport;
+- a valid Hoppie logon code and controller login callsign;
+- current EuroScope flight-plan and controller data;
+- current VACDM data when its fields or reminders are required;
+- a `.cdm` entry in EuroScope's alias file for reminders.
 
-- set one unambiguous four-letter active airport;
-- obtain a valid Hoppie logon code;
-- use a controller login callsign appropriate for the session;
-- confirm the VACDM service is configured and current when its values are required;
-- confirm EuroScope has found the alias file containing the <code>.cdm</code> reminder text;
-- test away from live operations.
+The alias path is shown read-only under **Control Center -> Settings -> EuroScope alias**. A normal reminder alias can use:
 
-The CPDLC connection itself requires a EuroScope controller login plus the callsign and Hoppie code. The PDC composer separately uses EuroScope flight-plan/controller data and, when current, VACDM data. PDC reminders require a controller login, active airport, current VACDM snapshot, and <code>.cdm</code> alias; they post through EuroScope's command bar and do not require the Hoppie CPDLC connection.
+~~~text
+.cdm .msg $aircraft YOUR REMINDER TEXT
+~~~
 
-The EuroScope alias path is displayed read-only in [[Control Center: Settings|Control-Center-Settings]] under **EuroScope alias**. A reminder entry can use the normal form <code>.cdm .msg $aircraft YOUR REMINDER TEXT</code>; Beta 5 removes the optional <code>.msg</code> and <code>$aircraft</code> prefixes and supplies the callsign when it posts the command.
+vSMR supplies the callsign when it posts the command. The Hoppie credential is protected with Windows DPAPI; never include it in screenshots, logs, diagnostics, or issue text.
 
-## Configure and connect
+## Connect to Hoppie
 
-Use [[CPDLC and PDC|Runtime-CPDLC-and-PDC]] for the exact Runtime Menu flow. Set the Login callsign and Hoppie password, use **Poll** only for a one-off request, and choose **Connect** for normal connected operation. **Cancel** stops a pending connection attempt; **Disconnect** ends an established connection.
+Open **Runtime Menu -> CPDLC / PDC**.
 
-The saved Hoppie credential is protected with Windows DPAPI. Do not include it in screenshots, diagnostics attachments, issue text, or copied configuration.
+1. Enter the login callsign and Hoppie code.
+2. Use **Poll** only for a one-off request.
+3. Choose **Connect** for normal connected operation.
+4. Use **Cancel** for a pending connection or **Disconnect** for an established one.
 
-The panel may show **Polling...** while a request is in progress.
+The saved credentials persist, while connection and request state belong to the current plug-in session. The panel may show **Polling...** during a request.
 
-## Datalink workflow
+> [!NOTE]
+> This is native EuroScope UI. The bundled browser preview is not used as a screenshot because it omits current native actions.
 
 ~~~mermaid
 sequenceDiagram
-    participant Pilot
+    participant P as Pilot
     participant H as Hoppie
     participant V as vSMR
     participant E as EuroScope
-    Pilot->>H: CPDLC request/message
+    P->>H: CPDLC request
     V->>H: Poll while connected
     H-->>V: Request or message
-    V-->>E: Datalink tag/list state
+    V-->>E: Datalink indication
     E->>V: Open Datalink menu
-    V-->>E: PDC or message composer
-    E->>V: Review and send
-    V->>H: Controller response
+    V->>H: Reviewed response or PDC
 ~~~
 
-vSMR registers the EuroScope list item **Datalink clearance** and its **Datalink menu** function. Add them to the relevant EuroScope list/tag setup if your local configuration does not already expose them.
+## Use the aircraft Datalink menu
 
-## Use the Datalink menu
+Add vSMR's **Datalink clearance** list item and **Datalink menu** function to the relevant EuroScope list if they are not already present. Open the menu for an aircraft and choose:
 
-Open **Datalink menu** for the aircraft. Its exact actions are:
-
-| Action | Use |
+| Action | Result |
 | --- | --- |
-| **Confirm** | Open the PDC composer with available flight-plan, frequency, and VACDM data prefilled |
+| **Confirm** | Open the PDC composer with available data prefilled |
 | **Message** | Open a general message composer |
 | **Standby** | Send a STANDBY response |
-| **Voice** | Send the unable/call-on-frequency response |
-| **Reset** | Clear that callsign's request, standby/message/WILCO display flags, pending message, and clearance-sent marker |
+| **Voice** | Send the unable/contact-by-voice response |
+| **Reset** | Clear that callsign's request, display flags, pending message, and clearance-sent marker |
 | **Close** | Close the menu |
 
-Review every prefilled field. Availability does not guarantee operational correctness.
+**Reset** does not cancel a queued reminder, clear reminder cooldown/history, or close a PDC composer already in progress.
 
-**Reset** does not cancel a queued reminder, clear its cooldown/submission history, or clear a PDC composer already in flight.
+## Review and send a PDC
 
-## Compose a PDC
+The composer contains flight details, runway, SID, initial climb, squawk, TSAT, CTOT, next frequency, the pilot request, and an additional message field.
 
-The PDC dialog groups:
+Before selecting **Send PDC**:
 
-| Group | Fields |
-| --- | --- |
-| **Flight** | **Callsign**, **Aircraft**, **ADEP**, **ADES** |
-| **Clearance** | **RWY**, **SID**, **Initial climb**, **Squawk**, **TSAT**, **CTOT**, **Next frequency** |
-| Request/message | **Pilot request**, **Additional message** |
-| Actions | **Cancel**, **Send PDC** |
-
-Use this review sequence:
-
-1. Match Callsign, Aircraft, ADEP, and ADES to the EuroScope flight plan.
-2. Verify RWY and SID against the active airport and current clearance.
-3. Verify Initial climb, Squawk, and Next frequency.
+1. Match callsign, aircraft type, origin, and destination to the flight plan.
+2. Verify runway and SID against the current clearance.
+3. Verify initial climb, squawk, and next frequency.
 4. Treat TSAT and CTOT as data to validate, not authority to send.
-5. Read the Pilot request.
-6. Add only necessary text under Additional message.
-7. Select **Send PDC** only after the whole clearance is correct.
+5. Read the pilot request and add only necessary text.
 
-### How Next frequency is selected
+For the flight-plan origin, Beta 5 chooses the lowest staffed departure-chain position with a valid primary frequency in this order: Delivery, Ramp, Ground, Tower, Approach/Departure, Center. At LFPG, north/south runway affinity resolves otherwise suitable local ties. If no suitable origin position is found, the coordinated next controller is tried, then your own primary frequency.
 
-For the flight-plan origin, Beta 5 looks for the lowest staffed departure-chain position with a valid primary frequency in this order: Delivery, Ramp, Ground, Tower, Approach/Departure, then Center. At LFPG, north/south runway affinity breaks otherwise suitable local-position ties. If no matching origin position is found, the coordinated next controller is the first fallback, followed by your own primary frequency.
+Runway and SID come from the flight plan. Current matching VACDM data supplies TSAT and CTOT. The `.cdm` alias does not prefill PDC fields. Review every value even when it was filled automatically.
 
-Runway and SID come from the flight plan; TSAT and CTOT come from a current matching VACDM record. The <code>.cdm</code> alias has no role in PDC field prefilling. Always review the chosen frequency and every other value before sending.
+## PDC reminders
 
-## Run automatic PDC reminders
+The Runtime Menu provides **Delay**, **Cooldown**, **Check now**, and **Run/Stop**.
 
-The **PDC REMINDERS** section provides:
-
-- **Delay** with minus/plus minute steppers;
-- **Cooldown** with minus/plus minute steppers;
-- **Check now**;
-- **Run** or **Stop**.
-
-The initial Delay is 5 minutes and the initial Cooldown is 60 minutes. Both accept 0 to 1440 minutes and are stored in EuroScope's plug-in settings. **Run/Stop is session-only and always reloads stopped.** Selecting **Stop** clears the recurring tracker and reminders queued by automatic mode.
+- Delay defaults to 5 minutes.
+- Cooldown defaults to 60 minutes.
+- Both accept 0–1440 minutes and persist in EuroScope plug-in settings.
+- **Run/Stop** is session-only and reloads stopped.
+- **Stop** clears the recurring tracker and reminders queued by automatic mode.
 
 > [!WARNING]
-> **Check now is not a dry run.** It immediately scans and queues reminders for every currently eligible callsign, bypassing Delay. It still applies the safety gates and cooldown. Test it only where sending the resulting EuroScope <code>.msg</code> commands is safe.
+> **Check now is not a dry run.** It immediately scans and may queue messages for every eligible callsign, bypassing Delay while still applying the other safety gates and cooldown.
 
-Beta 5 reminders fail closed. An automatic reminder requires:
+An automatic reminder requires a matching active airport, a fresh correlated target near that airport, a non-simulated flight plan that has not started, very low ground and vertical speed, controller connection, current VACDM, a valid alias context, no submitted TOBT, continuous eligibility for the chosen Delay, and no clearance/reminder already submitted for that callsign.
 
-1. one unambiguous active airport that matches the flight-plan origin;
-2. a valid, correlated target with a position no more than 15 seconds old;
-3. a non-simulated flight plan that has not started and has no ground status;
-4. reported ground speed from 0 to 5 kt and absolute vertical speed no greater than 300 ft/min;
-5. a target within 5 NM of the active airport;
-6. controller connection plus current VACDM and a valid <code>.cdm</code> alias context;
-7. no submitted TOBT in the VACDM snapshot;
-8. continuous eligibility for the configured **Delay**;
-9. no clearance already sent or in flight, and no earlier reminder command submission for that callsign in this plug-in session when automatic mode is evaluating it.
+The automation fails closed when these requirements are uncertain. It is one-shot per callsign for the plug-in session. A submission started by **Check now** also prevents a later automatic submission for that callsign; cooldown still controls later manual checks.
 
-When eligible, the reminder is bound to that airport and queued for EuroScope. A current global VACDM snapshot is required, but the absence of a matching per-aircraft VACDM record does not by itself suppress a reminder; a present submitted TOBT does. vSMR waits until EuroScope's command bar consumes the posted <code>.msg</code> before marking the action complete.
+## VACDM data
 
-vSMR fails closed whenever the airport or eligibility gates fail. Before <kbd>Enter</kbd> is posted, it makes at most 20 command-line injection attempts, spaced five seconds apart. Once <kbd>Enter</kbd> is posted, ambiguous command consumption is not retried, avoiding a duplicate message. An aircraft that later becomes newly eligible must complete a fresh **Delay**.
+VACDM provides TOBT, TSAT, TTOT, ASAT, AOBT, ATOT, ASRT, AORT, and CTOT to tags and structured color rules. Modes can require **Valid TSAT** or **Active TOBT**. Current matching values can also prefill a PDC.
 
-Automatic mode is one-shot per callsign for the plug-in session. A command submission started by **Check now** also blocks a later automatic submission for that callsign; cooldown still governs whether a later manual **Check now** can queue it again.
+The VACDM service is configured once in the selected Profiles document. Beta 5 normally polls every 15 seconds and treats a snapshot older than 60 seconds as unavailable for reminder safety checks.
 
-## VACDM in tags, modes, and rules
-
-VACDM exposes TOBT, TSAT, TTOT, ASAT, AOBT, ATOT, ASRT, AORT, and CTOT to structured rules. Modes can require **Valid TSAT** or **Active TOBT**.
-
-The selected Profiles document configures VACDM once in its shared <code>_vsmr</code> metadata record. Set <code>vacdm.server_url</code> to a valid public HTTPS base URL, such as the packaged Beta 5 value <code>https://cdm.vatsim.fr</code>; the runtime appends <code>/api/v1/pilots</code>. A missing or invalid value disables VACDM polling. Beta 5 normally polls every 15 seconds and treats a snapshot older than 60 seconds as unavailable for reminder safety gates.
-
-~~~mermaid
-flowchart LR
-    V[VACDM pilot data] --> T[Tag values]
-    V --> R[Structured color rules]
-    V --> M[Mode requirements]
-    V --> P[PDC prefilling and reminder readiness]
-~~~
-
-If VACDM is unavailable or stale:
-
-- VACDM tag values can be empty;
-- dependent rules need not match;
-- a mode with a VACDM requirement can filter the target;
-- automatic PDC reminders remain unavailable.
+When VACDM is missing or stale, related tag values can be empty, rules need not match, a VACDM-dependent mode can filter the target, and automatic reminders remain unavailable.
 
 ## Troubleshooting
 
-- **Connect** unavailable: set both Login and Password.
-- Reminder controls not ready: verify controller connection, active airport, VACDM, and EuroScope alias.
-- Pilot request absent: poll/connection may be unavailable or no current request exists.
-- Wrong PDC runway/SID/frequency: check the flight plan and connected-controller staffing, then manually review the composer; the alias file does not supply these fields.
-- Repeated automatic reminder expected: Beta 5 permits at most one automatic submission per callsign per plug-in session, and an earlier **Check now** submission also suppresses the automatic one.
-- Ambiguous consumption after <kbd>Enter</kbd> was posted: vSMR suppresses automatic retry to avoid a duplicate.
+- **Connect** unavailable: enter both login and password.
+- Reminder controls unavailable: check controller connection, airport, VACDM, and alias path.
+- Pilot request missing: ensure polling/connection is active and a current request exists.
+- Wrong runway, SID, or frequency: inspect the flight plan and controller staffing, then correct the composer.
+- Another automatic reminder expected: Beta 5 allows only one automatic submission per callsign per session.
 
-Never place a Hoppie code in a log excerpt or wiki screenshot.
-
-## Related pages
-
-- [[CPDLC and PDC|Runtime-CPDLC-and-PDC]]
-- [[Runtime Menu and Daily Use|Runtime-Menu-and-Daily-Use]]
-- [[Control Center: Settings|Control-Center-Settings]]
-- [[Targets, Tags, and Rules|Targets-Tags-and-Rules]]
-- [[Data Files and Schemas|Data-Files-and-Schemas]]
+For Runtime popup navigation, see [[Runtime Menu|Runtime-Menu]]. For VACDM-driven tag rules, see [[Targets and Tags|Targets-and-Tags]].

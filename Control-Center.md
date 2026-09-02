@@ -1,90 +1,65 @@
 # Control Center
 
-The Control Center is vSMR 2.0's persistent configuration workspace. Use it to define how targets and tags look, which operational modes exist, how an airport map is styled, how RIMCAS is configured, and where vSMR loads its data. Open it from **Open Control Center** in the native Runtime Menu, or enter `.smr` in EuroScope.
+The Control Center edits vSMR's reusable presentation, airport map, alert configuration, profiles, and data sources. Open it from **Open Control Center** in the native Runtime Menu. The command `.smr` opens **Settings**; `.smr editor` opens **Display**.
 
-![Beta 5 Control Center Settings page](assets/screenshots/control-center-settings.png)
+![Control Center Settings page](assets/screenshots/control-center-settings.png)
 
-*Orientation view. This is the genuine Beta 5 interface in its 728 × 500 host area; the paths and values are sanitized preview data.*
+## Open and navigate
 
-> [!NOTE]
-> Every close-up in this manual is a deterministic crop of an authentic Beta 5 Control Center screenshot. It does not depict an AI-generated or reconstructed interface.
+Drag the striped title bar to move the window. The title-bar **×** closes it. The vertical rail changes page; its blue button is the current page.
 
-## Window and navigation
+![Control Center page rail](assets/screenshots/details/common-page-rail.png)
 
-| Interface | What it does |
+| Rail button | Configuration |
 | --- | --- |
-| ![vSMR title bar and Close button](assets/screenshots/details/common-title-close.png) | Drag the striped title bar to move the window. **×** closes it. Wait for the saved confirmation and resolve any error banner before closing. |
-| ![Control Center page rail](assets/screenshots/details/common-page-rail.png) | From top to bottom: **Display**, **AVISO**, **Alerts**, **Groups**, **Modes**, **Profiles**, **Settings**, then **Revert to saved configuration**. The blue button is the current page. |
+| **Display** | [Colors, icons, trails, tags, and rules](Display-Configuration) |
+| **AVISO** | [Airport geometry and text styles](AVISO-and-Groups) |
+| **Alerts** | [RIMCAS types, countdown bins, visibility, and runway pairs](RIMCAS) |
+| **Groups** | [Named AVISO content layers](AVISO-and-Groups#groups) |
+| **Modes** | [Requirements, limits, and visible target states](Profiles-Modes-and-Settings#modes) |
+| **Profiles** | [Profile creation, selection, and activation](Profiles-Modes-and-Settings#profiles) |
+| **Settings** | [Display options, sources, updates, and recovery](Profiles-Modes-and-Settings#settings) |
+| **Revert to saved configuration** | Reloads the last validated Profiles and AVISO files from disk |
 
-The seven page areas are:
+Display has **Colors**, **Icons**, **Tags**, and **Rules** tabs. AVISO has **Geometry** and **Text** tabs. Left/Right or Home/End moves through a focused tab bar.
 
-| Page | Purpose |
-| --- | --- |
-| **Display** | [Colors](Control-Center-Display-Colors), [Icons and trails](Control-Center-Display-Icons), [Tags](Control-Center-Display-Tags), and [structured color rules](Control-Center-Display-Rules) |
-| **AVISO** | [Geometry and palette colors](Control-Center-AVISO-Geometry) or [text, halos, and zoom visibility](Control-Center-AVISO-Text) |
-| **Alerts** | [RIMCAS alert types, countdown timing, visibility, and runway pairs](Control-Center-Alerts) |
-| **Groups** | [Named AVISO layers and their text, line, and area contents](Control-Center-Groups) |
-| **Modes** | [Requirements, presentation limits, and visible target states](Control-Center-Modes) |
-| **Profiles** | [Create, duplicate, rename, delete, select, and activate profiles](Control-Center-Profiles) |
-| **Settings** | [Resolution preset, FPS, updater preferences, data sources, and recovery](Control-Center-Settings) |
-
-## Saving and Revert
-
-There is no Save button. On profile-backed and AVISO editor pages, each complete, valid edit updates the live editor model, then a short debounce starts a serialized save. An edit made while an earlier snapshot is being written is queued and saved afterward.
-
-```mermaid
-flowchart LR
-    E[Valid control edit] --> M[Live editor model]
-    M --> D[Short debounce]
-    D --> Q[Serialized save]
-    Q --> F[Profiles and/or AVISO file]
-    F --> R[Matching runtime state refreshes]
-    I[Invalid or unfinished value] --> V[Validation feedback]
-    V --> N[No invalid write]
-```
-
-Not every Control Center action ends in those two data files. Owner-screen choices such as **Show FPS** and the selected Night/Day palette also stage ASR state, while updater preferences use per-user updater storage. The palette is persisted per owner screen, but a Control Center save also applies it live to other open radars using the same Profiles source. [[Settings|Control-Center-Settings]] maps the individual persistence scopes.
-
-The circular-arrow rail button is **Revert to saved configuration**. It reloads the last validated files from disk. If the current value is invalid or changes are still unsaved, vSMR asks before discarding them. Revert is not an Undo history and cannot reverse an edit that is already present in the saved file.
-
-Beta 5 deliberately has no Undo, Redo, or routine per-save `.bak` creation. [[Settings|Control-Center-Settings]] always shows **Restore legacy .bak**, but enables it only when a separately validated legacy Profiles backup exists.
-
-A persistent status banner can include its own **× / Dismiss status** action. That hides the message only; it does not repair a failed save, invalid source, or updater error. Depending on the condition, the banner can also offer **Restore legacy .bak**, **Defaults**, **Settings**, or **Assign to _ICAO_**. Restore and Defaults replace configuration data, Settings only navigates, and Assign moves airport-less legacy inset-preset metadata into the named active airport.
-
-## Which configuration are you editing?
+## Know what you are editing
 
 ```mermaid
 flowchart TD
-    P[Active profile] --> D[Display pages]
+    P[Active profile] --> D[Display]
     P --> M[Modes]
     P --> A[Alerts]
-    ICAO[Active airport / AVISO source] --> G[AVISO Geometry and Text]
-    ICAO --> GR[Groups]
-    S[Owner radar screen / ASR] --> FPS[Show FPS and persisted active palette]
-    FPS -. Control Center save live-syncs palette .-> O[Open radars sharing the Profiles source]
+    I[Active airport AVISO] --> V[Geometry and Text]
+    I --> G[Groups]
+    S[Owner radar / ASR] --> F[Show FPS, palette, source paths]
+    U[Windows user] --> X[Updater preferences]
 ```
 
-Selecting a row on the **Profiles** page does not activate it. Until **Set active** succeeds, Display, Modes, and Alerts continue to edit the active profile. AVISO and Groups operate on the active airport's validated AVISO source.
+Display, Modes, and Alerts always edit the **active** profile. On the Profiles page, a blue row is merely selected for management; the dot marks the active profile. Selecting another row does not redirect those editors. Use **Set active** when the intended profile is ready.
 
-For the complete Runtime Menu relationship—including which choices are shared and which remain per radar screen—see [[Runtime Menu and Control Center|Runtime-Menu-and-Control-Center]].
+Profile and mode activation are shared through the Profiles source. Every open vSMR screen using that file reloads the confirmed choice. AVISO Geometry, Text, and Groups instead edit the active airport's validated GeoJSON source.
 
-## Lists and selection
+Some settings remain local to one radar screen. **Show FPS**, the selected Profiles and AVISO paths, and the persisted Night/Day palette belong to its ASR. A palette saved through the Control Center is also applied live to other open radars using the same Profiles source, but those screens keep their own persisted ASR choice. Updater preferences belong to the current Windows user.
 
-Manager pages place a list on the left and the selected item's editor on the right. Their bottom icons mean **New**, **Duplicate**, and **Delete**. Colors and Tags add collapsible section headings. Tags and AVISO styles also support Ctrl-click for additive selection and Shift-click for a range; their detailed pages explain batch-edit behavior.
+## Saving, errors, and Revert
 
-With keyboard focus in a list, use Up/Down or Home/End to move through rows. Left/Right and Home/End move through a tab bar.
+There is no Save button. A complete, valid profile or AVISO edit enters the live model and is written automatically after a short delay. Saves are serialized, so a newer edit made while a write is in progress is queued behind it. Wait for the saved confirmation before activating another profile or mode or replacing a source.
 
-## Safe first exercise
+Invalid or unfinished fields are not written. A persistent banner reports validation, source, save, or updater failures. Its **×** dismisses the message only; it does not fix the condition.
 
-1. Duplicate a profile rather than experimenting in the operational one.
-2. Wait for the saved confirmation before activating that copy.
-3. Change one visible property and verify it in a non-operational EuroScope session.
-4. Restore the old active profile when the exercise is complete.
-5. If an error banner appears, stop and resolve it before changing another source or profile.
+**Revert to saved configuration** reloads the validated files. If a value is invalid or work is still unsaved, vSMR asks before discarding it. Revert is not an edit history: there is no Undo or Redo, and once a change has reached the file, Revert cannot recover the earlier value. Normal saves do not create or refresh a `.bak`; **Restore legacy .bak** is enabled in Settings only when an older validated Profiles backup exists.
 
-## Related pages
+## Lists and manager actions
 
-- [[Runtime Menu and Control Center|Runtime-Menu-and-Control-Center]]
-- [[Getting Started|Getting-Started]]
-- [[Backup and Rollback|Backup-and-Rollback]]
-- [[Troubleshooting and Diagnostics|Troubleshooting-and-Diagnostics]]
+Manager pages put a list on the left and the selected record on the right. Their lower buttons are **New**, **Duplicate**, and **Delete**. Colors and Tags use collapsible headings. Tags and AVISO styles accept Ctrl-click for additive selection and Shift-click for a range; only the changed properties are propagated where batch editing is supported.
+
+With a list focused, Up/Down moves one row and Home/End moves to the first or last row. Before a broad change, duplicate the relevant profile or data file, make one coherent edit at a time, and resolve any error before continuing.
+
+## Make a controlled change
+
+1. Confirm the dotted active profile, active mode, airport, and source paths.
+2. Duplicate the profile or back up the AVISO file before a broad edit.
+3. Change the smallest useful set of controls and wait for the saved confirmation.
+4. If a profile or mode must change, select it and use **Set active** only after the editor is clean.
+5. Verify the affected main view, insets, tags, groups, or RIMCAS behavior before relying on it operationally.
