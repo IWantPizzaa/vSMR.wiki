@@ -41,17 +41,6 @@ Return to the [Runtime Menu](Runtime-Menu) for operational controls.
 
 ## Know what you are editing
 
-```mermaid
-flowchart TD
-    P[Active profile] --> D[Display]
-    P --> M[Modes]
-    P --> A[Alerts]
-    I[Active airport AVISO] --> V[Geometry and Text]
-    I --> G[Groups]
-    S[Owner radar / ASR] --> F[Show FPS, palette, source paths]
-    U[Windows user] --> X[Updater preferences]
-```
-
 Display, Modes, and Alerts always edit the **active** profile. On the Profiles page, a blue row is merely selected for management; the dot marks the active profile. Selecting another row does not redirect those editors. Use **Set active** when the intended profile is ready.
 
 Profile and mode activation are shared through the Profiles source. Every open vSMR screen using that file reloads the confirmed choice. AVISO Geometry, Text, and Groups instead edit the active airport's validated GeoJSON source.
