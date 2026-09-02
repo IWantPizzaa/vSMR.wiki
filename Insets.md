@@ -71,6 +71,8 @@ Unlike the other insets, Timer has a fixed compact size. It can be positioned ag
 
 <br clear="left">
 
+
+
 | Interaction | Result |
 | --- | --- |
 | Left-click a cell | Start its countdown |
