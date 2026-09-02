@@ -1,5 +1,3 @@
-# Control Center — AVISO
-
 **Control Center:** [Overview](Control-Center) · [Display](Control-Center-Display) · **AVISO** · [Alerts](Control-Center-Alerts) · [Groups](Control-Center-Groups) · [Modes](Control-Center-Modes) · [Profiles](Control-Center-Profiles) · [Settings](Control-Center-Settings)
 
 The **AVISO** page edits the active airport's validated GeoJSON source. Its tabs are **Geometry** and **Text**. Confirm the airport in the [Runtime Menu](Runtime-Menu#airport) and the source on [Settings](Control-Center-Settings) before editing.
