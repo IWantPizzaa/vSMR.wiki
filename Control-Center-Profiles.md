@@ -17,9 +17,3 @@ The dot identifies the active profile; blue identifies the row selected for mana
 - [Alerts](Control-Center-Alerts): RIMCAS alert types, timings, visibility, and runway pairs.
 
 Profiles do not select the active airport or store the current inset layout.
-
-## Related pages
-
-- [Runtime Menu — Profile](Runtime-Menu#profile) changes the active profile operationally.
-- [Control Center — Settings](Control-Center-Settings) selects or replaces the Profiles source.
-- [Control Center overview](Control-Center) explains autosave, Revert, and active-versus-selected state.
