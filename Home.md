@@ -4,7 +4,7 @@ Welcome to the vSMR 2.0 user manual. vSMR is an airport surface-movement display
 
 ![Operational vSMR surface display at LFPG with map and inset windows](assets/screenshots/overview.png)
 
-vSMR 2.0 Beta 5 adds a dedicated **Control Center** for reusable configuration while keeping immediate session choices in the native **Runtime Menu** inside EuroScope. Current features include:
+vSMR 2.0 adds a dedicated **Control Center** for reusable configuration while keeping immediate session choices in the native **Runtime Menu** inside EuroScope. Current features include:
 
 - Night and Day AVISO presentation with selectable map groups.
 - Configurable aircraft symbols, trails, tag layouts, tokens, and conditional rules.
