@@ -69,13 +69,14 @@ Change the active airport from the [Runtime Menu](Runtime-Menu#airport).
 
 Unlike the other insets, Timer has a fixed compact size. It can be positioned against an edge or corner but does not use the resizable map-style layout.
 
+<br clear="left">
+
 | Interaction | Result |
 | --- | --- |
 | Left-click a cell | Start its countdown |
 | Right-click a cell | Reset that countdown |
 | Countdown expires | Show `0:00` and play the configured alarm |
 
-<br clear="left">
 
 > [!IMPORTANT]
 > Runtime Menu **Reset**, hiding Timer, and selecting **No preset** do not cancel a running countdown. A hidden timer continues and may still sound.
