@@ -28,6 +28,10 @@ The browser-only Runtime Menu preview is deliberately excluded. Beta 5's operati
 
 runtime-menu.png, runtime-menu-modes.png, runtime-menu-groups.png, runtime-menu-insets.png, runtime-menu-profile.png, and runtime-menu-datalink.png are direct captures of the native Beta 5 Runtime Menu. runtime-menu-ICAO.png and runtime-menu-control-center.png are unscaled rectangular crops of runtime-menu.png using source rectangles (3,15,46,23) and (4,244,47,43). No Runtime Menu pixels were painted, replaced, retouched, or generatively filled.
 
+Targets and tags captures
+
+target1.png through target6.png are native EuroScope/vSMR target screenshots supplied for the Targets and Tags guide. They are published as provided; this documentation work did not generate, redraw, retouch, or synthetically reconstruct them.
+
 Schemes
 
 Concept, ownership, and workflow schemes are editable Mermaid source embedded in the Markdown pages. They are factual diagrams derived from the Beta 5 interface and code paths; they are not generated raster artwork.
