@@ -26,7 +26,7 @@ Runtime Menu boundary
 
 The browser-only Runtime Menu preview is deliberately excluded. Beta 5's operational Runtime Menu is drawn natively inside EuroScope, while the browser preview is hidden in host mode and omits or changes current actions. Presenting it as an operational screenshot would be misleading.
 
-No sanitized native Beta 5 Runtime Menu capture is present in this working copy. Until a maintainer performs an offline EuroScope capture session, Runtime Menu pages use editable, source-accurate Mermaid schemes and control/state tables instead of fabricated imagery.
+runtime-menu.png, runtime-menu-modes.png, runtime-menu-groups.png, runtime-menu-insets.png, runtime-menu-profile.png, and runtime-menu-datalink.png are direct captures of the native Beta 5 Runtime Menu. runtime-menu-ICAO.png and runtime-menu-control-center.png are unscaled rectangular crops of runtime-menu.png using source rectangles (3,15,46,23) and (4,244,47,43). No Runtime Menu pixels were painted, replaced, retouched, or generatively filled.
 
 Schemes
 
