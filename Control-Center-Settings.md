@@ -1,5 +1,3 @@
-# Control Center — Settings
-
 **Control Center:** [Overview](Control-Center) · [Display](Control-Center-Display) · [AVISO](Control-Center-AVISO) · [Alerts](Control-Center-Alerts) · [Groups](Control-Center-Groups) · [Modes](Control-Center-Modes) · [Profiles](Control-Center-Profiles) · **Settings**
 
 The **Settings** page manages screen-local presentation options, data sources, updater preferences, and recovery actions. The `.smr` command opens the Control Center on this page.
