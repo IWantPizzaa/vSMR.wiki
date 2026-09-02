@@ -131,8 +131,3 @@ Every Match row contains **Source**, **Token**, **Condition**, an optional value
 
 Under **Applies to**, narrow the tag kind, detail level, and statuses. Then enable only the required **Target**, **Tag**, or **Text** channel and set its six-digit color. Rules affect presentation only while **Structured rules** is enabled on [Control Center — Modes](Control-Center-Modes).
 
-## Related pages
-
-- [Targets and Tags](Targets-and-Tags) explains the live result and tag interactions.
-- [Control Center — Modes](Control-Center-Modes) controls structured rules and target filtering.
-- [Control Center — Alerts](Control-Center-Alerts) uses the RIMCAS color family configured here.
