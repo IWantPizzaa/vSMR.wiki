@@ -12,12 +12,6 @@ vSMR 2.0 Beta 5 adds a dedicated **Control Center** for reusable configuration w
 - RIMCAS runway monitoring, airport-scoped inset presets, weather, and timers.
 - Optional VACDM, Hoppie CPDLC/PDC, and TrackAudio RDF integrations.
 
-| Tag layout editor | RIMCAS runway configuration |
-| --- | --- |
-| ![Normal and detailed tag rows in the Beta 5 Control Center](assets/screenshots/details/tags-layout.png) | ![Runway pairs and operating states in the Beta 5 Control Center](assets/screenshots/details/alerts-runways.png) |
-
-*The large surface view is an existing operational vSMR screenshot. The interface close-ups are unmodified crops of genuine Beta 5 Control Center captures; no image on this page was AI-generated.*
-
 ## Manual contents
 
 1. [Home](Home) — Overview and manual contents.
@@ -34,5 +28,3 @@ vSMR 2.0 Beta 5 adds a dedicated **Control Center** for reusable configuration w
 12. [Datalink](Datalink) — Use VACDM, CPDLC, and PDC workflows.
 13. [Native RDF](Native-RDF) — Display TrackAudio radio-direction bearings.
 14. [Commands and Troubleshooting](Commands-and-Troubleshooting) — Commands, diagnostics, recovery, and support reports.
-
-Beta software should always be verified away from live traffic before operational use.
