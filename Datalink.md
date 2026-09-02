@@ -331,16 +331,3 @@ Beta 5 allows only **one automatic reminder submission per callsign per plug-in 
 * [[Runtime Menu](https://chatgpt.com/c/Runtime-Menu)](Runtime-Menu) — Runtime popup and CPDLC / PDC controls
 * [[Targets and Tags](https://chatgpt.com/c/Targets-and-Tags)](Targets-and-Tags) — VACDM values in tags and structured rules
 * [[Settings](https://chatgpt.com/c/Settings)](Settings) — EuroScope alias and data-source configuration
-
-```
-
-### Screenshots I'd use
-
-For this page, I wouldn't fill it with full-screen EuroScope captures. I'd make **four tight screenshots**:
-
-1. `runtime-menu-datalink.png` — just the CPDLC/PDC Runtime popup.
-2. `datalink-aircraft-menu.png` — just the aircraft's Datalink context menu.
-3. `pdc-composer.png` — the PDC composer itself, large enough that its fields are readable.
-4. `pdc-reminders.png` — a very tight crop around **Delay / Cooldown / Check now / Run**.
-
-That makes each screenshot answer *"where is the thing you're talking about?"* instead of just decorating the page.
