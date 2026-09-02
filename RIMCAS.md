@@ -21,22 +21,6 @@ The runway tools include **All ARR**, **All DEP**, **Open all**, **Add runway pa
 
 Runway geometry comes from the active AVISO document. If a conflict appears in the wrong place, verify the airport and geometry before changing timing values.
 
-## Understand the five timing values
-
-The timing editor labels its five values **Stage 1**, **Stage 2**, **Stage 3**, **Stage 4**, and **Alert**. They are countdown-bin thresholds for the runway arrival list—not five severity stages.
-
-~~~mermaid
-flowchart LR
-    T[Predicted runway-entry time] --> V[Normal or LVP values]
-    V --> B[Sort five thresholds]
-    B --> L[Place callsign in countdown row]
-    C[Conflict prediction] --> A[No alert / Stage One / Stage Two]
-~~~
-
-The actual conflict highlight has three states: no alert, Stage One, and Stage Two. It may color both the target and its countdown row. Movement alerts such as **NO TAXI** and **RWY CLSD** are a separate layer.
-
-Do not copy sample timing values blindly. Validate them against the airport geometry and local operating method.
-
 ## Movement alerts
 
 | Alert | Trigger summary | Class |
@@ -62,16 +46,5 @@ When several movement conditions are true, Beta 5 keeps the first match in this 
 Edit Stage One, Stage Two, caution, and warning colors under **Control Center -> Display -> Colors -> RIMCAS**. Check their legibility against both AVISO palettes, normal and detailed tags, and main/SRW views. An EMERG target uses the fixed red emergency presentation and warning-class band.
 
 A mode can hide an airborne target from the main display or insets because of altitude or speed limits. RIMCAS still processes that target; a hidden target does not prove that an alert is stale.
-
-## If an alert looks wrong
-
-Check, in order:
-
-1. Active airport and AVISO document.
-2. Runway-pair spelling and geometry.
-3. ARR/DEP/CLOSED flags and Normal/LVP selection.
-4. Aircraft correlation, position freshness, speed, and ground status.
-5. Active profile's alert types, timing, and colors.
-6. A `.smr diagnostics` report if the configuration still appears correct.
 
 See [[Control Center — AVISO|Control-Center-AVISO]] for map geometry, [[Control Center — Alerts|Control-Center-Alerts]] for alert configuration, and [[Control Center — Profiles|Control-Center-Profiles]] for profile activation.
