@@ -4,7 +4,7 @@ vSMR 2.0 is a configurable airport surface-movement display that runs inside 32-
 
 This manual is organized around the two interfaces used during a session: the **Runtime Menu** inside the radar screen and the **Control Center** used to define and maintain the display. It documents the current vSMR 2.0 Beta 5 interface without treating the manual as a release changelog.
 
-![vSMR 2.0 Control Center showing the profile color editor](assets/screenshots/control-center-colors.png)
+![vSMR 2.0 Control Center showing the profile color editor](assets/screenshots/control-center.png)
 
 *An authentic render of the bundled vSMR 2.0 Beta 5 Control Center. The visible values are sanitized sample state.*
 
