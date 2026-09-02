@@ -7,57 +7,27 @@ The Control Center edits vSMR's reusable presentation, airport map, alert config
 Drag the striped title bar to move the window. The title-bar **×** closes it. The vertical rail changes page; its blue button is the current page.
 
 <table>
-  <tr>
-    <td valign="top">
-      <img src="assets/screenshots/details/common-page-rail.png"
-           alt="Control Center page rail">
-    </td>
+<tr>
+<td width="100" valign="top">
 
-    <td valign="top">
-      <table>
-        <thead>
-          <tr>
-            <th>Rail button</th>
-            <th>Configuration</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Display</strong></td>
-            <td><a href="Control-Center-Display">Colors, icons, trails, tags, and rules</a></td>
-          </tr>
-          <tr>
-            <td><strong>AVISO</strong></td>
-            <td><a href="Control-Center-AVISO">Airport geometry and text styles</a></td>
-          </tr>
-          <tr>
-            <td><strong>Alerts</strong></td>
-            <td><a href="Control-Center-Alerts">RIMCAS types, countdown bins, visibility, and runway pairs</a></td>
-          </tr>
-          <tr>
-            <td><strong>Groups</strong></td>
-            <td><a href="Control-Center-Groups">Named AVISO content layers</a></td>
-          </tr>
-          <tr>
-            <td><strong>Modes</strong></td>
-            <td><a href="Control-Center-Modes">Requirements, limits, and visible target states</a></td>
-          </tr>
-          <tr>
-            <td><strong>Profiles</strong></td>
-            <td><a href="Control-Center-Profiles">Profile creation, selection, and activation</a></td>
-          </tr>
-          <tr>
-            <td><strong>Settings</strong></td>
-            <td><a href="Control-Center-Settings">Display options, sources, updates, and recovery</a></td>
-          </tr>
-          <tr>
-            <td><strong>Revert to saved configuration</strong></td>
-            <td>Reloads the last validated Profiles and AVISO files from disk</td>
-          </tr>
-        </tbody>
-      </table>
-    </td>
-  </tr>
+<img src="assets/screenshots/details/common-page-rail.png" alt="Control Center page rail">
+
+</td>
+<td valign="top">
+
+| Rail button | Configuration |
+| --- | --- |
+| **Display** | [Colors, icons, trails, tags, and rules](Control-Center-Display) |
+| **AVISO** | [Airport geometry and text styles](Control-Center-AVISO) |
+| **Alerts** | [RIMCAS types, countdown bins, visibility, and runway pairs](Control-Center-Alerts) |
+| **Groups** | [Named AVISO content layers](Control-Center-Groups) |
+| **Modes** | [Requirements, limits, and visible target states](Control-Center-Modes) |
+| **Profiles** | [Profile creation, selection, and activation](Control-Center-Profiles) |
+| **Settings** | [Display options, sources, updates, and recovery](Control-Center-Settings) |
+| **Revert to saved configuration** | Reloads the last validated Profiles and AVISO files from disk |
+
+</td>
+</tr>
 </table>
 
 Display has **Colors**, **Icons**, **Tags**, and **Rules** tabs. AVISO has **Geometry** and **Text** tabs. Left/Right or Home/End moves through a focused tab bar.
