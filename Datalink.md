@@ -5,8 +5,6 @@ Most day-to-day controls are available from the **Runtime Menu → CPDLC / PDC**
 > [!NOTE]
 > vSMR 2.0 uses the new Datalink interface described on this page. Older command-based CPDLC/PDC workflows are no longer supported.
 
----
-
 ## Before you start
 
 To use Datalink, you will need:
