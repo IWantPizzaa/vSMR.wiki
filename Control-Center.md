@@ -12,16 +12,32 @@ Drag the striped title bar to move the window. The title-bar **×** closes it. T
 
 | Rail button | Configuration |
 | --- | --- |
-| **Display** | [Colors, icons, trails, tags, and rules](Display-Configuration) |
-| **AVISO** | [Airport geometry and text styles](AVISO-and-Groups) |
-| **Alerts** | [RIMCAS types, countdown bins, visibility, and runway pairs](RIMCAS) |
-| **Groups** | [Named AVISO content layers](AVISO-and-Groups#groups) |
-| **Modes** | [Requirements, limits, and visible target states](Profiles-Modes-and-Settings#modes) |
-| **Profiles** | [Profile creation, selection, and activation](Profiles-Modes-and-Settings#profiles) |
-| **Settings** | [Display options, sources, updates, and recovery](Profiles-Modes-and-Settings#settings) |
+| **Display** | [Colors, icons, trails, tags, and rules](Control-Center-Display) |
+| **AVISO** | [Airport geometry and text styles](Control-Center-AVISO) |
+| **Alerts** | [RIMCAS types, countdown bins, visibility, and runway pairs](Control-Center-Alerts) |
+| **Groups** | [Named AVISO content layers](Control-Center-Groups) |
+| **Modes** | [Requirements, limits, and visible target states](Control-Center-Modes) |
+| **Profiles** | [Profile creation, selection, and activation](Control-Center-Profiles) |
+| **Settings** | [Display options, sources, updates, and recovery](Control-Center-Settings) |
 | **Revert to saved configuration** | Reloads the last validated Profiles and AVISO files from disk |
 
 Display has **Colors**, **Icons**, **Tags**, and **Rules** tabs. AVISO has **Geometry** and **Text** tabs. Left/Right or Home/End moves through a focused tab bar.
+
+Each rail page has its own guide. The navigation row at the top of every guide moves directly between all seven Control Center pages.
+
+## Runtime controls and configuration
+
+| Runtime Menu control | Related configuration |
+| --- | --- |
+| **Airport** | [AVISO geometry and text](Control-Center-AVISO), [Groups](Control-Center-Groups), and the [AVISO source](Control-Center-Settings#data-sources) |
+| **Mode** | [Mode requirements, limits, statuses, and structured rules](Control-Center-Modes) |
+| **Groups** | [Group names, order, and AVISO membership](Control-Center-Groups) |
+| **Insets** | Operated and saved from the Runtime Menu; see [Insets](Insets) |
+| **Profile** | [Profile creation, selection, and activation](Control-Center-Profiles) |
+| **CPDLC / PDC** | Operated from the Runtime Menu; see [Datalink](Datalink) |
+| **Open Control Center** | Opens or raises the editor described on this page |
+
+Return to the [Runtime Menu](Runtime-Menu) for operational controls.
 
 ## Know what you are editing
 

@@ -6,7 +6,7 @@ vSMR draws aircraft targets, trails, labels, and status information directly on 
 
 Departure, arrival, airborne, and uncorrelated aircraft can use different colors and tag layouts. A normal and a detailed tag may be defined separately, or the detailed tag may inherit the normal layout. A mode can also filter target statuses, altitude, speed, and VACDM-dependent states.
 
-Configure symbols, trails, layouts, tokens, and conditional colors in [[Display Configuration|Display-Configuration]]. Configure mode filters in [[Profiles, Modes and Settings|Profiles-Modes-and-Settings]]. Always check the result in EuroScope with representative correlated, uncorrelated, ground, and airborne targets; a Control Center preview cannot demonstrate every live state.
+Configure symbols, trails, layouts, tokens, and conditional colors in [[Control Center — Display|Control-Center-Display]]. Configure mode filters in [[Control Center — Modes|Control-Center-Modes]]. Always check the result in EuroScope with representative correlated, uncorrelated, ground, and airborne targets; a Control Center preview cannot demonstrate every live state.
 
 ## Use tag interactions
 
@@ -28,4 +28,4 @@ The ground-status menu offers **No Status** plus the applicable departure choice
 
 **Line Up** is a vSMR session-only distinction layered over EuroScope's `TAXI` state. It is cleared when the plug-in unloads or EuroScope reports a different ground state.
 
-For VACDM-driven fields and PDC indications, see [[Datalink]]. For target filtering by mode, see [[Profiles, Modes and Settings|Profiles-Modes-and-Settings]].
+For VACDM-driven fields and PDC indications, see [[Datalink]]. For target filtering by mode, see [[Control Center — Modes|Control-Center-Modes]].

@@ -58,7 +58,7 @@ There is no `.smr rdf status` command in Beta 5. See [Native RDF](Native-RDF) fo
 | The Control Center is blank | Install the x86 WebView2 Evergreen Runtime and confirm that `vSMR_Data\vSMR_webUI` came from the complete package. |
 | The Control Center opens off-screen | Close EuroScope, move `%LOCALAPPDATA%\vSMR\control-center-window.json` aside, then reopen it. |
 | A configuration change does not persist | Check the save/status message and the active profile or airport. Correct invalid input. If another editor changed the file, preserve needed text, then Revert or reload before editing again. |
-| Profiles or an AVISO map fail to load | Check the active paths and JSON/GeoJSON validity in [Profiles, Modes and Settings](Profiles-Modes-and-Settings) and [AVISO and Groups](AVISO-and-Groups). Restore only from a known backup. |
+| Profiles or an AVISO map fail to load | Check the active paths on [Control Center — Settings](Control-Center-Settings), then inspect [Profiles](Control-Center-Profiles) or [AVISO](Control-Center-AVISO). Restore only from a known backup. |
 | Aircraft are unexpectedly hidden | Check the active profile, mode statuses, requirements, altitude, and speed limits; see [Targets and Tags](Targets-and-Tags). |
 | RIMCAS or an inset behaves unexpectedly | Verify the active airport and configuration in [RIMCAS](RIMCAS) or [Insets](Insets) before changing data. |
 | CPDLC/PDC or native RDF is unavailable | Follow the connection checks in [Datalink](Datalink) or [Native RDF](Native-RDF). |

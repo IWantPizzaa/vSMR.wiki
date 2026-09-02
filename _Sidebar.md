@@ -17,9 +17,13 @@
 **Configuration**
 
 - [[Control Center|Control-Center]]
-- [[Display Configuration|Display-Configuration]]
-- [[Profiles, Modes and Settings|Profiles-Modes-and-Settings]]
-- [[AVISO and Groups|AVISO-and-Groups]]
+  - [[Display|Control-Center-Display]]
+  - [[AVISO|Control-Center-AVISO]]
+  - [[Alerts|Control-Center-Alerts]]
+  - [[Groups|Control-Center-Groups]]
+  - [[Modes|Control-Center-Modes]]
+  - [[Profiles|Control-Center-Profiles]]
+  - [[Settings|Control-Center-Settings]]
 
 **Support**
 

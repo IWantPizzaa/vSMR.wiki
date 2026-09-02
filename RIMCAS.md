@@ -9,7 +9,7 @@ RIMCAS provides advisory runway-conflict prediction and movement-state alerts us
 
 ## Configure an airport
 
-Open **Control Center -> Alerts**, then:
+Open [Control Center — Alerts](Control-Center-Alerts), then:
 
 1. Select the intended alert types.
 2. Review both **NORMAL** and **LVP** timing values.
@@ -74,4 +74,4 @@ Check, in order:
 5. Active profile's alert types, timing, and colors.
 6. A `.smr diagnostics` report if the configuration still appears correct.
 
-See [[AVISO and Groups|AVISO-and-Groups]] for map geometry and [[Profiles, Modes and Settings|Profiles-Modes-and-Settings]] for profile activation.
+See [[Control Center — AVISO|Control-Center-AVISO]] for map geometry, [[Control Center — Alerts|Control-Center-Alerts]] for alert configuration, and [[Control Center — Profiles|Control-Center-Profiles]] for profile activation.
