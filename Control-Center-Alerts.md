@@ -1,5 +1,3 @@
-# Control Center — Alerts
-
 **Control Center:** [Overview](Control-Center) · [Display](Control-Center-Display) · [AVISO](Control-Center-AVISO) · **Alerts** · [Groups](Control-Center-Groups) · [Modes](Control-Center-Modes) · [Profiles](Control-Center-Profiles) · [Settings](Control-Center-Settings)
 
 The **Alerts** page configures RIMCAS for the active profile: enabled alert types, Normal and LVP timing bins, visibility, and runway pairs. For operational behavior and alert meanings, see [RIMCAS](RIMCAS).
