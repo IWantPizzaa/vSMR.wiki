@@ -5,7 +5,6 @@ vSMR 2.0 can draw radio-direction-finding cues directly on the vSMR display usin
 ## Requirements
 
 - TrackAudio is running on the same computer.
-- Its local service is available at `127.0.0.1:49080/ws`.
 - A transmitting callsign matches a target in the current EuroScope scene.
 - The vSMR screen has the correct airport and map view.
 
