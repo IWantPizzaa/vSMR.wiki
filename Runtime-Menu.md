@@ -13,7 +13,7 @@ The Runtime Menu is the compact control rail drawn by vSMR inside the EuroScope 
       <td rowspan="8" valign="middle">
         <img src="assets/screenshots/runtime-menu.png"
              alt="Runtime Menu"
-             width="90">
+             width="70">
       </td>
       <td><strong>Airport ICAO</strong></td>
       <td>Edit this radar screen's active airport</td>
