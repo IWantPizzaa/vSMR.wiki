@@ -104,6 +104,8 @@ Select **Confirm** from the aircraft Datalink menu to open the PDC composer.
 
 vSMR fills as much of the clearance as possible using the aircraft's flight plan, controller information, and VACDM data.
 
+<br clear="left">
+
 Before selecting **Send PDC**, check:
 
 * callsign and aircraft type;
@@ -115,8 +117,6 @@ Before selecting **Send PDC**, check:
 * TSAT and CTOT, when available;
 * the pilot's request;
 * any additional message you entered.
-
-<br clear="left">
 
 ### Where does the information come from?
 
