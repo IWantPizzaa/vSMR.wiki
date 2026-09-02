@@ -1,5 +1,3 @@
-# Control Center
-
 The Control Center edits vSMR's reusable presentation, airport map, alert configuration, profiles, and data sources. Open it from **Open Control Center** in the native Runtime Menu. The command `.smr` opens **Settings**; `.smr editor` opens **Display**.
 
 ![Control Center Settings page](assets/screenshots/control-center-settings.png)
