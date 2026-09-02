@@ -2,8 +2,8 @@ vSMR's Datalink tools let you receive **Hoppie CPDLC requests**, reply to pilots
 
 Most day-to-day controls are available from the **Runtime Menu → CPDLC / PDC** popup and from the **Datalink menu** attached to an aircraft.
 
-&gt; [!NOTE]
-&gt; vSMR 2.0 uses the new Datalink interface described on this page. Older command-based CPDLC/PDC workflows are no longer supported.
+> [!NOTE]
+> vSMR 2.0 uses the new Datalink interface described on this page. Older command-based CPDLC/PDC workflows are no longer supported.
 
 ---
 
