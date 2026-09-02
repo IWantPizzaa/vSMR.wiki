@@ -47,11 +47,11 @@ The initial group name, ordering, contents, and default visibility come from the
 | What changes? | Where to do it | Persistence |
 | --- | --- | --- |
 | Show or hide one group now | Runtime **Groups** eye | This radar, current session |
-| Rename, create, duplicate, remove, or reorder a group | [[Control Center — Groups|Control-Center-Groups]] | Active AVISO file |
-| Add/remove line, area, or text membership | [[Control Center — Groups|Control-Center-Groups]] | Active AVISO file |
-| Change line/area style | [[Control Center — AVISO Geometry|Control-Center-AVISO-Geometry]] | Active AVISO file |
-| Change label/text style | [[Control Center — AVISO Text|Control-Center-AVISO-Text]] | Active AVISO file |
-| Replace the active airport's AVISO source | [[Control Center — Settings|Control-Center-Settings]] | This radar screen / ASR source selection |
+| Rename, create, duplicate, remove, or reorder a group | [Control Center — Groups](Control-Center-Groups) | Active AVISO file |
+| Add/remove line, area, or text membership | [Control Center — Groups](Control-Center-Groups) | Active AVISO file |
+| Change line/area style | [Control Center — AVISO Geometry](Control-Center-AVISO-Geometry) | Active AVISO file |
+| Change label/text style | [Control Center — AVISO Text](Control-Center-AVISO-Text) | Active AVISO file |
+| Replace the active airport's AVISO source | [Control Center — Settings](Control-Center-Settings) | This radar screen / ASR source selection |
 
 ## Follow a group to the map
 

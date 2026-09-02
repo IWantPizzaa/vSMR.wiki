@@ -55,10 +55,10 @@ Use representative ground, airborne, correlated, and uncorrelated targets. Verif
 
 | Check | Where to continue |
 | --- | --- |
-| Profile, mode requirements, status filters, and airborne limits | [[Profiles and Display|Profiles-and-Display]] |
-| Symbols, trails, tag rows, and structured color rules | [[Targets, Tags, and Rules|Targets-Tags-and-Rules]] |
-| AVISO geometry, labels, Night/Day palettes, and runtime groups | [[AVISO]] and [[AVISO Groups|Runtime-AVISO-Groups]] |
-| Runway pairs, Normal/LVP timing, alert types, and alert colors | [[RIMCAS]] and [[Control Center: Alerts|Control-Center-Alerts]] |
+| Profile, mode requirements, status filters, and airborne limits | [Profiles and Display](Profiles-and-Display) |
+| Symbols, trails, tag rows, and structured color rules | [Targets, Tags, and Rules](Targets-Tags-and-Rules) |
+| AVISO geometry, labels, Night/Day palettes, and runtime groups | [[AVISO]] and [AVISO Groups](Runtime-AVISO-Groups) |
+| Runway pairs, Normal/LVP timing, alert types, and alert colors | [[RIMCAS]] and [Control Center: Alerts](Control-Center-Alerts) |
 
 Treat RIMCAS as advisory. Do not rely on it until the airport geometry, runway directions, current runway state, and locally appropriate timings have been validated in a safe session.
 

@@ -31,7 +31,7 @@ All other valid mode edits autosave to the active Profiles source. They do not b
 | **Valid TSAT** | Requires a current valid VACDM TSAT state |
 | **Active TOBT** | Requires a current active VACDM TOBT state |
 | **Tower filter** | Enables the tower-oriented target-role filter |
-| **Structured rules** | Enables [[Display — Rules|Control-Center-Display-Rules]] for this mode |
+| **Structured rules** | Enables [Display — Rules](Control-Center-Display-Rules) for this mode |
 
 VACDM-dependent requirements correctly filter targets whose required data is absent or stale. Enable them only after validating the VACDM source.
 

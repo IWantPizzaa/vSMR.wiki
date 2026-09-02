@@ -73,13 +73,13 @@ Use the Control Center rail to reach these definitions:
 
 | Runtime result | Definition page |
 | --- | --- |
-| Profile list and complete presentation | [[Control Center — Profiles|Control-Center-Profiles]] |
-| Mode list, requirements, limits, and visibility filters | [[Control Center — Modes|Control-Center-Modes]] |
-| AVISO group names, order, and membership | [[Control Center — Groups|Control-Center-Groups]] |
-| AVISO lines, areas, styles, and labels | [[Control Center — AVISO Geometry|Control-Center-AVISO-Geometry]] and [[AVISO Text|Control-Center-AVISO-Text]] |
-| Main/SRW colors, symbols, trails, tags, and conditional rules | [[Display Colors|Control-Center-Display-Colors]], [[Icons|Control-Center-Display-Icons]], [[Tags|Control-Center-Display-Tags]], and [[Rules|Control-Center-Display-Rules]] |
-| RIMCAS types, timing, runway, and Normal/LVP presentation | [[Control Center — Alerts|Control-Center-Alerts]] |
-| Profiles/AVISO sources and PDC alias readiness | [[Control Center — Settings|Control-Center-Settings]] |
+| Profile list and complete presentation | [Control Center — Profiles](Control-Center-Profiles) |
+| Mode list, requirements, limits, and visibility filters | [Control Center — Modes](Control-Center-Modes) |
+| AVISO group names, order, and membership | [Control Center — Groups](Control-Center-Groups) |
+| AVISO lines, areas, styles, and labels | [Control Center — AVISO Geometry](Control-Center-AVISO-Geometry) and [AVISO Text](Control-Center-AVISO-Text) |
+| Main/SRW colors, symbols, trails, tags, and conditional rules | [Display Colors](Control-Center-Display-Colors), [Icons](Control-Center-Display-Icons), [Tags](Control-Center-Display-Tags), and [Rules](Control-Center-Display-Rules) |
+| RIMCAS types, timing, runway, and Normal/LVP presentation | [Control Center — Alerts](Control-Center-Alerts) |
+| Profiles/AVISO sources and PDC alias readiness | [Control Center — Settings](Control-Center-Settings) |
 
 Replacing the Profiles source changes the Profile and Mode lists and the shared airport preset definitions. Replacing the active airport's AVISO source changes its rendered map and Groups list. **Show FPS** affects this screen's rendering, while updater options affect maintenance. **Resolution** stores compatibility metadata in the Profiles source, but Beta 5's target renderer does not currently consume it; none of these settings adds another Runtime Menu control.
 

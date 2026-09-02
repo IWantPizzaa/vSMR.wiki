@@ -12,12 +12,12 @@ This manual is organized around the two interfaces used during a session: the **
 
 | I want to... | Start with |
 | --- | --- |
-| Understand what vSMR 2.0 is | [[Introducing vSMR 2.0|Introducing-vSMR-2.0]] |
-| Install it and prepare a first screen | [[Getting Started|Getting-Started]] |
-| Operate the controls inside EuroScope | [[Runtime Menu and daily use|Runtime-Menu-and-Daily-Use]] |
-| Understand which interface owns a setting | [[Runtime Menu and Control Center|Runtime-Menu-and-Control-Center]] |
-| Change the reusable presentation | [[Control Center|Control-Center]] |
-| Diagnose or recover the installation | [[Troubleshooting and Diagnostics|Troubleshooting-and-Diagnostics]] |
+| Understand what vSMR 2.0 is | [Introducing vSMR 2.0](Introducing-vSMR-2.0) |
+| Install it and prepare a first screen | [Getting Started](Getting-Started) |
+| Operate the controls inside EuroScope | [Runtime Menu and daily use](Runtime-Menu-and-Daily-Use) |
+| Understand which interface owns a setting | [Runtime Menu and Control Center](Runtime-Menu-and-Control-Center) |
+| Change the reusable presentation | [Control Center](Control-Center) |
+| Diagnose or recover the installation | [Troubleshooting and Diagnostics](Troubleshooting-and-Diagnostics) |
 
 ## Two interfaces, one display
 

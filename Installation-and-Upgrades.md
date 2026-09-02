@@ -24,7 +24,7 @@ Install the x86 runtimes even on 64-bit Windows. EuroScope loads a Win32 plug-in
 | 2.0.0-beta.3 | Install manually; its loader is older than Beta 5's minimum loader `1.1.0` |
 | Unsigned 2.0.0-beta.4 package | Install manually; that loader cannot authenticate Beta 5 remotely |
 | 2.0.0-beta.5 | Use the same complete manual procedure to repair or reinstall it |
-| A later trusted loader and a compatible signed release | The startup updater may activate the runtime/data update; see [[Automatic updates|Automatic-Updates]] |
+| A later trusted loader and a compatible signed release | The startup updater may activate the runtime/data update; see [Automatic updates](Automatic-Updates) |
 
 Do not use `-PreserveLoader` or `-RuntimeUpdate` for an ordinary manual installation. Those switches belong to the verified startup-updater workflow.
 

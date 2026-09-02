@@ -9,12 +9,12 @@ The Runtime Menu is vSMR's compact operational control inside the EuroScope rada
 
 | I want to... | Go to... |
 | --- | --- |
-| Identify every rail button, move or minimize the rail, or open the Control Center | [[Runtime Menu overview|Runtime-Menu-Overview]] |
-| Set the airport, profile, or mode | [[Airport, Profile, and Mode|Runtime-Airport-Profile-and-Mode]] |
-| Show or hide AVISO map groups | [[AVISO Groups|Runtime-AVISO-Groups]] |
-| Show, reset, save, recall, or remove an inset arrangement | [[Insets and presets|Runtime-Insets-and-Presets]] |
-| Connect CPDLC, poll Hoppie, or operate PDC reminders | [[CPDLC and PDC|Runtime-CPDLC-and-PDC]] |
-| Follow a Control Center edit to its Runtime Menu or radar result | [[Runtime Menu and Control Center|Runtime-Menu-and-Control-Center]] |
+| Identify every rail button, move or minimize the rail, or open the Control Center | [Runtime Menu overview](Runtime-Menu-Overview) |
+| Set the airport, profile, or mode | [Airport, Profile, and Mode](Runtime-Airport-Profile-and-Mode) |
+| Show or hide AVISO map groups | [AVISO Groups](Runtime-AVISO-Groups) |
+| Show, reset, save, recall, or remove an inset arrangement | [Insets and presets](Runtime-Insets-and-Presets) |
+| Connect CPDLC, poll Hoppie, or operate PDC reminders | [CPDLC and PDC](Runtime-CPDLC-and-PDC) |
+| Follow a Control Center edit to its Runtime Menu or radar result | [Runtime Menu and Control Center](Runtime-Menu-and-Control-Center) |
 
 ## Start the session
 

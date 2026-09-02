@@ -20,13 +20,13 @@ The seven page areas are:
 
 | Page | Purpose |
 | --- | --- |
-| **Display** | [[Colors|Control-Center-Display-Colors]], [[Icons and trails|Control-Center-Display-Icons]], [[Tags|Control-Center-Display-Tags]], and [[structured color rules|Control-Center-Display-Rules]] |
-| **AVISO** | [[Geometry and palette colors|Control-Center-AVISO-Geometry]] or [[text, halos, and zoom visibility|Control-Center-AVISO-Text]] |
-| **Alerts** | [[RIMCAS alert types, countdown timing, visibility, and runway pairs|Control-Center-Alerts]] |
-| **Groups** | [[Named AVISO layers and their text, line, and area contents|Control-Center-Groups]] |
-| **Modes** | [[Requirements, presentation limits, and visible target states|Control-Center-Modes]] |
-| **Profiles** | [[Create, duplicate, rename, delete, select, and activate profiles|Control-Center-Profiles]] |
-| **Settings** | [[Resolution preset, FPS, updater preferences, data sources, and recovery|Control-Center-Settings]] |
+| **Display** | [Colors](Control-Center-Display-Colors), [Icons and trails](Control-Center-Display-Icons), [Tags](Control-Center-Display-Tags), and [structured color rules](Control-Center-Display-Rules) |
+| **AVISO** | [Geometry and palette colors](Control-Center-AVISO-Geometry) or [text, halos, and zoom visibility](Control-Center-AVISO-Text) |
+| **Alerts** | [RIMCAS alert types, countdown timing, visibility, and runway pairs](Control-Center-Alerts) |
+| **Groups** | [Named AVISO layers and their text, line, and area contents](Control-Center-Groups) |
+| **Modes** | [Requirements, presentation limits, and visible target states](Control-Center-Modes) |
+| **Profiles** | [Create, duplicate, rename, delete, select, and activate profiles](Control-Center-Profiles) |
+| **Settings** | [Resolution preset, FPS, updater preferences, data sources, and recovery](Control-Center-Settings) |
 
 ## Saving and Revert
 

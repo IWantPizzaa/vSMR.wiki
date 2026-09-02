@@ -10,7 +10,7 @@ The Text editor styles label groups in the active airport's AVISO source. It con
 
 | Close-up | Control behavior |
 | --- | --- |
-| ![Geometry/Text tabs and Night/Day palette](assets/screenshots/details/aviso-text-header.png) | **Text** selects this editor. **Night** or **Day** selects the palette being changed and is shared with Geometry. Its owner-ASR persistence and save-time live synchronization to screens using the same Profiles source are explained under [[AVISO — Geometry|Control-Center-AVISO-Geometry]]. |
+| ![Geometry/Text tabs and Night/Day palette](assets/screenshots/details/aviso-text-header.png) | **Text** selects this editor. **Night** or **Day** selects the palette being changed and is shared with Geometry. Its owner-ASR persistence and save-time live synchronization to screens using the same Profiles source are explained under [AVISO — Geometry](Control-Center-AVISO-Geometry). |
 | ![AVISO text style list](assets/screenshots/details/aviso-text-list.png) | The eye button shows or hides every label using that style. Select its name/swatch to edit it. Ctrl-click adds/removes a style; Shift-click selects a range; Ctrl+A selects all; Escape keeps the current style. |
 
 As in Geometry, multi-selection preserves untouched properties. Mixed fields remain independent until you deliberately change them.
