@@ -16,15 +16,14 @@ vSMR 2.0 Beta 5 adds a dedicated **Control Center** for reusable configuration w
 
 1. [Home](Home) — Overview and manual contents.
 2. [Installing and Updating](Installing-and-Updating) — Install, update, back up, or roll back safely.
-3. [Getting Started](Getting-Started) — Prepare and verify a first session.
-4. [Runtime Menu](Runtime-Menu) — Make immediate choices inside the radar display.
-5. [Control Center](Control-Center) — Navigate and safely edit reusable configuration.
-6. [Display Configuration](Display-Configuration) — Set colors, icons, tags, and rules.
-7. [Profiles, Modes and Settings](Profiles-Modes-and-Settings) — Organize configurations and data sources.
-8. [Targets and Tags](Targets-and-Tags) — Understand the radar result.
-9. [AVISO and Groups](AVISO-and-Groups) — Configure airport maps, text, and visibility groups.
-10. [Insets](Insets) — Arrange auxiliary views and presets.
-11. [RIMCAS](RIMCAS) — Configure runway monitoring and alerts.
-12. [Datalink](Datalink) — Use VACDM, CPDLC, and PDC workflows.
-13. [Native RDF](Native-RDF) — Display TrackAudio radio-direction bearings.
-14. [Commands and Troubleshooting](Commands-and-Troubleshooting) — Commands, diagnostics, recovery, and support reports.
+3. [Runtime Menu](Runtime-Menu) — Make immediate choices inside the radar display.
+4. [Control Center](Control-Center) — Navigate and safely edit reusable configuration.
+5. [Display Configuration](Display-Configuration) — Set colors, icons, tags, and rules.
+6. [Profiles, Modes and Settings](Profiles-Modes-and-Settings) — Organize configurations and data sources.
+7. [Targets and Tags](Targets-and-Tags) — Understand the radar result.
+8. [AVISO and Groups](AVISO-and-Groups) — Configure airport maps, text, and visibility groups.
+9. [Insets](Insets) — Arrange auxiliary views and presets.
+10. [RIMCAS](RIMCAS) — Configure runway monitoring and alerts.
+11. [Datalink](Datalink) — Use VACDM, CPDLC, and PDC workflows.
+12. [Native RDF](Native-RDF) — Display TrackAudio radio-direction bearings.
+13. [Commands and Troubleshooting](Commands-and-Troubleshooting) — Commands, diagnostics, recovery, and support reports.

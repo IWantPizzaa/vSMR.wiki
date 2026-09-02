@@ -4,7 +4,6 @@
 
 - [[Home]]
 - [[Installing and Updating|Installing-and-Updating]]
-- [[Getting Started|Getting-Started]]
 
 **Using vSMR**
 
