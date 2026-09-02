@@ -1,5 +1,3 @@
-# Insets
-
 Beta 5 provides four native inset windows: **AVISO**, **SRW 1**, **Weather**, and **Timer**. Insets provide secondary information and controls without leaving the EuroScope radar display.
 
 Open, hide, reset, and manage their layouts from [Runtime Menu → Insets](Runtime-Menu#insets-and-presets).
