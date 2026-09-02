@@ -4,10 +4,6 @@ The **Settings** page manages screen-local presentation options, data sources, u
 
 ![Settings page](assets/screenshots/control-center-settings.png)
 
-## Display options
-
-**Resolution** offers 1080p, 2k, and 4k and writes `small_icon_boost_resolution_preset` across every profile in the active source. The declared scales are 1.00, 1.25, and 1.55, but Beta 5's target renderer does not consume the getter, so the setting does not guarantee a visible size change. **Show FPS** is stored only in the current radar's ASR.
-
 ## Update preferences
 
 Automatic-update preferences belong to the Windows user. **Channel** selects Stable or Beta eligibility. **Download verified updates** depends on **Check GitHub when EuroScope starts**; **Activate verified runtime before load** depends on download being enabled. **Protect locally edited AVISOs** governs optional reload/migration handling.
