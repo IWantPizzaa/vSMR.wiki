@@ -28,20 +28,4 @@ The ground-status menu offers **No Status** plus the applicable departure choice
 
 **Line Up** is a vSMR session-only distinction layered over EuroScope's `TAXI` state. It is cleared when the plug-in unloads or EuroScope reports a different ground state.
 
-## Assign a holding point
-
-The holding-point selector offers:
-
-- a manual value through **[...]**;
-- **None** to clear the assignment;
-- airport/runway-specific choices supplied with vSMR.
-
-vSMR synchronizes the value through a `VSMRHP/<value>` marker in the flight-plan remarks and removes duplicate legacy markers when updating it. For an assignment observed during the current session, vSMR automatically removes the marker when you track the flight plan and the correlated target exceeds 50 kt.
-
-An empty value is omitted from a normal tag. A detailed layout can display the clickable `HP` placeholder so that a holding point can still be assigned.
-
-## Arrival presentation
-
-An arrival at 40 kt or below uses the arrived presentation, including while it remains on a runway. When migrating an older profile, check its target and tag colors on both sides of this threshold.
-
 For VACDM-driven fields and PDC indications, see [[Datalink]]. For target filtering by mode, see [[Profiles, Modes and Settings|Profiles-Modes-and-Settings]].
