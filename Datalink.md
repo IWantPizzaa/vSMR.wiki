@@ -1,6 +1,4 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><p>I’d make this page much more task-oriented: <strong>connect → use an aircraft request → review/send PDC → optionally configure reminders</strong>, with the technical details moved next to the feature they affect.</p><p>I’d also use cropped screenshots throughout rather than full EuroScope screenshots.</p><pre><code class="language-markdown"># Datalink
+# Datalink
 
 vSMR's Datalink tools let you receive **Hoppie CPDLC requests**, reply to pilots, prepare and send **PDC clearances**, and optionally remind aircraft that have not yet requested their clearance.
 
@@ -346,4 +344,3 @@ For this page, I wouldn't fill it with full-screen EuroScope captures. I'd make 
 4. `pdc-reminders.png` — a very tight crop around **Delay / Cooldown / Check now / Run**.
 
 That makes each screenshot answer *"where is the thing you're talking about?"* instead of just decorating the page.
-```
