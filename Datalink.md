@@ -134,95 +134,62 @@ If no suitable origin controller is found, vSMR tries the coordinated next contr
 
 ---
 
+````markdown
 ## PDC reminders
 
-vSMR can remind eligible aircraft to request their PDC.
+vSMR can automatically remind eligible aircraft to request their PDC. Controls are available under **Runtime Menu → CPDLC / PDC**.
 
-The reminder controls are available in **Runtime Menu → CPDLC / PDC**.
+- **Delay** — how long an aircraft must remain eligible before a reminder.
+- **Cooldown** — prevents repeated manual reminders too close together.
+- **Run / Stop** — start or stop automatic checking.
+- **Check now** — immediately check all eligible aircraft.
 
-<!-- A tight crop showing only Delay / Cooldown / Check now / Run is ideal here -->
+Default **Delay** is **5 min** and **Cooldown** is **60 min**. Both are saved, but automatic checking always starts **stopped** when vSMR loads.
 
-<img src="assets/screenshots/pdc-reminders.png"
-  alt="PDC reminder controls"
-  width="300"
-  align="left">
 
-**Delay** controls how long an aircraft must remain eligible before an automatic reminder is sent.
+### How it works
 
-**Cooldown** prevents repeated manual checks from sending reminders too frequently.
+```text
+Aircraft detected
+       │
+       ▼
+  On the ground?
+       │
+      Yes
+       ▼
+ Current VACDM data?
+ No TOBT submitted?
+ Correct airport?
+       │
+      Yes
+       ▼
+ Eligible for Delay
+       │
+       ▼
+ No previous clearance
+    or reminder?
+       │
+      Yes
+       ▼
+  SEND REMINDER
+````
 
-**Run** starts automatic reminder checks.
+vSMR also checks that the target is current and correlated, near the selected airport, has sufficiently low ground/vertical speed, and has not already started its flight.
 
-**Stop** stops automatic checks and clears reminders that were queued by automatic mode.
-
-**Check now** immediately performs a manual check.
-
-<br clear="left">
-
-The defaults are:
-
-| Setting      |    Default |
-| ------------ | ---------: |
-| **Delay**    |  5 minutes |
-| **Cooldown** | 60 minutes |
-
-Both can be set between **0 and 1440 minutes** and are saved between sessions.
-
-Automatic reminder checking itself is **not** saved. It always starts stopped when vSMR is loaded.
+If any required condition cannot be verified, **no reminder is sent**.
 
 > [!WARNING]
->
-> ### Check now can send messages
->
-> **Check now is not a preview or dry run.**
->
-> It immediately checks all eligible aircraft and may queue reminder messages. It ignores the normal Delay, but still applies the other safety checks and Cooldown.
-
-### When is a reminder sent?
-
-vSMR deliberately requires several conditions before an automatic reminder can be sent.
-
-Among other checks, the aircraft must:
-
-* belong to the currently selected airport;
-* have a current, correlated target near that airport;
-* still be on the ground and not have started its flight;
-* have sufficiently low ground and vertical speed;
-* have current VACDM data;
-* have no submitted TOBT;
-* remain eligible for the configured Delay;
-* not already have a clearance or reminder recorded.
-
-You must also be connected as a controller and have a valid `.cdm` alias available.
-
-If vSMR cannot confidently verify these conditions, **it does not send the reminder**.
+> **Check now is not a preview.** It bypasses the configured Delay and may immediately queue reminders for eligible aircraft. Cooldown and all other safety checks still apply.
 
 > [!NOTE]
-> Automatic reminders are limited to one submission per callsign during the current plug-in session.
->
-> Using **Check now** for an aircraft also prevents the automatic system from later submitting another reminder for that callsign.
+> A callsign can only receive one reminder submission per plug-in session. A reminder sent through **Check now** also prevents a later automatic reminder.
 
-### Hoppie is not required for reminders
+### Hoppie is not required
 
-PDC reminders and Hoppie CPDLC are separate systems.
+PDC reminders are separate from Hoppie CPDLC. They are sent through EuroScope using your `.cdm` alias, so **no Hoppie connection is required**.
 
-Reminders are sent through EuroScope using your `.cdm` alias and therefore **do not require a Hoppie connection**.
+You must still be connected as a controller and have a valid `.cdm` alias configured.
 
----
+```
+```
 
-## VACDM data
-
-VACDM provides several departure timestamps used throughout vSMR:
-
-**TOBT, TSAT, TTOT, ASAT, AOBT, ATOT, ASRT, AORT, and CTOT.**
-
-These values can appear in tags, affect structured color rules and modes, prefill parts of a PDC, and determine whether an aircraft is eligible for an automatic reminder.
-
-The VACDM service is configured in the selected Profiles document.
-
-Beta 5 normally checks for new VACDM data every **15 seconds**. For reminder safety, data older than **60 seconds** is treated as unavailable.
-
-> [!IMPORTANT]
-> If VACDM data is missing or outdated, vSMR does not guess.
->
-> VACDM-dependent tag values may be empty, rules may not match, modes may filter the aircraft, and automatic PDC reminders remain unavailable.
