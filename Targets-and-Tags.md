@@ -1,5 +1,3 @@
-# Targets and tags
-
 vSMR draws aircraft targets, trails, labels, and status information directly on the EuroScope SMR display. Their appearance comes from the active profile; the information itself comes from the current target and flight plan.
 
 ![vSMR surface display with the main map and inset windows](assets/screenshots/overview.png)
