@@ -1,5 +1,3 @@
-# Control Center — Profiles
-
 **Control Center:** [Overview](Control-Center) · [Display](Control-Center-Display) · [AVISO](Control-Center-AVISO) · [Alerts](Control-Center-Alerts) · [Groups](Control-Center-Groups) · [Modes](Control-Center-Modes) · **Profiles** · [Settings](Control-Center-Settings)
 
 Profiles contain Display definitions, modes, and RIMCAS settings. Profile activation is shared by every open vSMR screen using the same Profiles source. The [Runtime Menu Profile popup](Runtime-Menu#profile) activates the same profiles without opening the editor.
