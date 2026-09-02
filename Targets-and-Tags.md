@@ -1,5 +1,3 @@
-# Targets and tags
-
 vSMR draws aircraft targets, trails, labels, and status information directly on the EuroScope SMR display. Their appearance comes from the active profile; the information itself comes from the current target and flight plan. Configure symbols, trails, layouts, tokens, and conditional colors in [[Control Center - Display|Control-Center-Display]]. Configure mode filters in [[Control Center - Modes|Control-Center-Modes]]
 
 <table>
