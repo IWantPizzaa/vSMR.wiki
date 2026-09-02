@@ -73,7 +73,7 @@ Open the aircraft's **Datalink menu** to handle the request.
 
 <img src="https://github.com/user-attachments/assets/c2dfdcf6-7acf-48ae-af9b-4bbc57721c21"
   alt="Aircraft Datalink menu"
-  width="300"
+  width="100"
   align="left">
 
 | Action      | What it does                                                        |
@@ -89,9 +89,6 @@ Open the aircraft's **Datalink menu** to handle the request.
 
 If the Datalink options are missing from EuroScope, add vSMR's **Datalink clearance** list item and **Datalink menu** function to the appropriate EuroScope list.
 
-> [!NOTE]
-> **Reset** clears the aircraft's current request and Datalink display state. It does not cancel an already queued PDC reminder or a PDC composer that is currently open.
-
 ---
 
 ## Sending a PDC
@@ -100,7 +97,7 @@ Select **Confirm** from the aircraft Datalink menu to open the PDC composer.
 
 <!-- Replace with the actual screenshot filename -->
 
-<img src="assets/screenshots/pdc-composer.png"
+<img src="https://github.com/user-attachments/assets/1b01cb32-f12d-46fa-a66b-1af3bd984adf"
   alt="PDC composer"
   width="420"
   align="left">
@@ -120,11 +117,6 @@ Before selecting **Send PDC**, check:
 * any additional message you entered.
 
 <br clear="left">
-
-> [!IMPORTANT]
-> Automatically filled does **not** mean automatically correct.
->
-> Always review the clearance before sending it.
 
 ### Where does the information come from?
 
