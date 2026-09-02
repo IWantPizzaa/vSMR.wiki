@@ -1,7 +1,3 @@
-# Installing and updating
-
-The `vSMR.dll` file and the `vSMR_Data` folder belong together, so always install or update both at the same time.
-
 > [!IMPORTANT]
 > **Beta 5 must be updated manually.**
 >
@@ -42,6 +38,7 @@ Before installing vSMR, make sure you have:
 4. **Extract the ZIP into your EuroScope plug-in directory.**
 
    Keep `vSMR.dll` and the complete `vSMR_Data` folder together.
+   The `vSMR.dll` file and the `vSMR_Data` folder belong together, so always install or update both at the same time.
 
 ## Checking that everything works
 
