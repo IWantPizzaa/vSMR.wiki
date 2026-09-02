@@ -90,6 +90,3 @@ Unlike the other insets, Timer has a fixed compact size. It can be positioned ag
 Inset presets save complete window arrangements so a working layout can be restored without repositioning each inset manually.
 
 After arranging the insets, select **Save current** from [Runtime Menu → Insets](Runtime-Menu#insets-and-presets). Beta 5 creates and activates a unique preset name. Rename it, then load it once to verify the layout.
-
-> [!NOTE]
-> **No preset** does not delete any saved preset. It is also different from using **Reset** on an individual inset.
