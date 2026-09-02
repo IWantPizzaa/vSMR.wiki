@@ -29,8 +29,3 @@ Under **Visible statuses**, **All** or **None** changes the complete set. Indivi
 
 Mode activation is shared through the Profiles source. Every open vSMR screen using that source reloads the confirmed choice. Selecting a mode in the Runtime Menu or using **Set active** here changes the same active mode.
 
-## Related pages
-
-- [Runtime Menu — Mode](Runtime-Menu#mode) is the operational mode selector.
-- [Control Center — Profiles](Control-Center-Profiles) owns the modes and other reusable presentation settings.
-- [Targets and Tags](Targets-and-Tags) explains the filtered live result.
