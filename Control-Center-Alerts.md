@@ -29,9 +29,3 @@ Edit Stage One, Stage Two, caution, and warning colors under [Display → Colors
 
 The Alerts page always edits the active profile, even when another row is merely selected on [Profiles](Control-Center-Profiles). A mode can filter a target from the main display or insets, but RIMCAS continues processing it.
 
-## Related pages
-
-- [RIMCAS](RIMCAS) lists movement alerts and troubleshooting checks.
-- [Control Center — AVISO](Control-Center-AVISO) supplies runway geometry.
-- [Control Center — Display](Control-Center-Display#colors) controls alert colors.
-- [Control Center — Profiles](Control-Center-Profiles) explains active versus selected profiles.
