@@ -329,3 +329,5 @@ Beta 5 allows only **one automatic reminder submission per callsign per plug-in 
 * [[Runtime Menu](https://chatgpt.com/c/Runtime-Menu)](Runtime-Menu) — Runtime popup and CPDLC / PDC controls
 * [[Targets and Tags](https://chatgpt.com/c/Targets-and-Tags)](Targets-and-Tags) — VACDM values in tags and structured rules
 * [[Settings](https://chatgpt.com/c/Settings)](Settings) — EuroScope alias and data-source configuration
+
+h
