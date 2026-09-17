@@ -2,8 +2,6 @@
 
 A mode is a presentation and filter definition inside the active profile. The dot marks the active mode. The [Runtime Menu Mode popup](Runtime-Menu#mode) activates the same definitions without opening the editor.
 
-![Mode requirements, limits, and statuses](assets/screenshots/control-center-modes.png)
-
 **New**, **Duplicate**, **Delete**, **Name**, and **Set active** behave like their profile counterparts. The final mode cannot be deleted. Activation is refused until current edits are saved or reverted. New modes start with all statuses visible, Accept pilot squawk and Structured rules enabled, the other requirements clear, and 5,500 ft / 250 kt limits. An empty name becomes `Mode`.
 
 ## Requirements
@@ -13,9 +11,10 @@ Requirements are evaluated together:
 | Toggle | Effect |
 | --- | --- |
 | **Assigned squawk** | Requires the assigned-squawk match for tag visibility; the target symbol may remain |
-| **Accept pilot squawk** | Accepts valid pilot correlation without bypassing an Assigned-squawk mismatch |
+| **Accept pilot squawk** | Accepts pilot correlation when a valid flight plan exists, including without an assigned/reported squawk match |
 | **Clearance** | Requires vSMR clearance state |
-| **Valid TSAT** / **Active TOBT** | Requires current VACDM states; missing or stale data filters the target |
+| **Valid TSAT** / **Active TOBT** | Requires the current CDM bridge-derived TSAT/TOBT state; missing required data filters the target |
+| **Ready** | Requires ASRT published by CDM; missing ASRT/provider data filters the target |
 | **Tower filter** | Applies the tower-oriented target-role filter |
 | **Structured rules** | Enables conditional colors from [Control Center — Display](Control-Center-Display#rules) |
 
@@ -27,5 +26,7 @@ Under **Visible statuses**, **All** or **None** changes the complete set. Indivi
 
 ## Activation and scope
 
-Mode activation is shared through the Profiles source. Every open vSMR screen using that source reloads the confirmed choice. Selecting a mode in the Runtime Menu or using **Set active** here changes the same active mode.
+Modes and their active-mode choice are stored in the shared profile definition. Selecting a mode in the Runtime Menu or using Set active here changes that profile's active mode. Reloading the shared source preserves each ASR's own active-profile selection; screens using another profile are not switched to this one.
+
+Independent active profiles do not create private copies of their definitions. See [Profiles](Control-Center-Profiles) and [Integrations](Integrations).
 

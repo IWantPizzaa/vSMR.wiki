@@ -1,7 +1,5 @@
 # Display configuration
 
-Display configuration now has a dedicated page for the Control Center screen:
+Use [Control Center — Display](Control-Center-Display) for colors, icons, trails, tag definitions, provider tokens and Rules.
 
-- [Control Center — Display](Control-Center-Display) — Colors, icons, trails, tags, and structured rules.
-
-The live result is explained in [Targets and Tags](Targets-and-Tags). The [Runtime Menu](Runtime-Menu) selects the active profile and mode that determine which configuration is shown.
+[Targets and Tags](Targets-and-Tags) explains the live result and interactions. The [Runtime Menu](Runtime-Menu) selects the screen's profile and its display mode. [Settings](Control-Center-Settings) controls rendering resolution without resizing the UI.

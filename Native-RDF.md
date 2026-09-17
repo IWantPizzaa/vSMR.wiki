@@ -1,25 +1,15 @@
-vSMR 2.0 can draw radio-direction-finding cues directly on the vSMR display using TrackAudio's feed like the RDF plugin.
+# Native RDF
 
-## Requirements
+vSMR draws radio-direction cues from TrackAudio's feed. TrackAudio must run on the same computer, and a transmitting callsign must match a target in the current scene.
 
-- TrackAudio is running on the same computer.
-- A transmitting callsign matches a target in the current EuroScope scene.
-- The vSMR screen has the correct airport and map view.
+## Enable or disable
 
-## Enable RDF
+Enter `.smr rdf on` or `.smr rdf off`. The choice is remembered. Off hides the native overlay immediately; the receiver remains available rather than blocking the UI while waiting for a network worker to stop. On can restore an ongoing transmission.
 
-Enter:
+Ground-aircraft indications are suppressed in SRW according to the scene's airborne classification.
 
-~~~text
-.smr rdf on
-~~~
+## Avoid duplicate overlays
 
-vSMR confirms **Native RDF enabled** and remembers the choice. Disable it with:
+A separately loaded RDFPlugin can draw its own overlay, unaffected by `.smr rdf off`. Ensure only the intended plug-in draws on the SMR radar display. If the separate RDFPlugin build needs a code change to exclude it, follow the [repository's companion patch/build instructions](https://github.com/IWantPizzaa/vSMR/blob/dev/docs/integrations/rdf-smr.md).
 
-~~~text
-.smr rdf off
-~~~
-
-> [!WARNING]
->
-> If you are useing the RDF plugin, you need to forbide it to draw on the SMR Radar Display in the Plugin-ins settings of Euroscope.
+Other radar displays can retain their separate RDF behavior. Test native off/on during an active transmission and while TrackAudio is idle.

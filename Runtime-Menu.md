@@ -1,176 +1,71 @@
-The Runtime Menu is the compact control rail drawn by vSMR inside the EuroScope radar display. Use it for immediate operational choices; use the [Control Center](Control-Center) to define profiles, modes, map content, presentation, and alerts.
+# Runtime Menu
 
-<table>
-  <thead>
-    <tr>
-      <th></th>
-      <th>Control</th>
-      <th>Immediate action</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td rowspan="8" valign="middle">
-        <img src="assets/screenshots/runtime-menu.png"
-             alt="Runtime Menu"
-             width="70">
-      </td>
-      <td><strong>Airport ICAO</strong></td>
-      <td>Edit this radar screen's active airport</td>
-    </tr>
-    <tr>
-      <td><strong>Mode</strong></td>
-      <td>Select a display mode from the active profile</td>
-    </tr>
-    <tr>
-      <td><strong>Groups</strong></td>
-      <td>Show or hide AVISO groups for this screen and session</td>
-    </tr>
-    <tr>
-      <td><strong>Insets</strong></td>
-      <td>Operate AVISO, SRW 1, Weather, Timer, and their presets</td>
-    </tr>
-    <tr>
-      <td><strong>Profile</strong></td>
-      <td>Select the complete presentation and behavior definition</td>
-    </tr>
-    <tr>
-      <td><strong>CPDLC / PDC</strong></td>
-      <td>Operate Hoppie CPDLC and the separate PDC-reminder path</td>
-    </tr>
-    <tr>
-      <td><strong>Open Control Center</strong></td>
-      <td>Open or raise this screen's configuration window</td>
-    </tr>
-  </tbody>
-</table>
+The native Runtime Menu is the compact control rail inside the EuroScope radar display. Use it for immediate choices; use the [Control Center](Control-Center) for reusable configuration.
 
-Select a popup button again to close it, select another to switch popup, or use the header **x**. Moving the rail or selecting another EuroScope screen object also closes the popup. The rail position and minimized state are saved in this radar screen's ASR.
+| Control | Purpose |
+| --- | --- |
+| Airport ICAO | Set this radar screen's active airport; right-click for recent airports |
+| Mode | Select a display mode in the active profile |
+| Groups | Show/hide the active airport's AVISO groups for this screen's session |
+| Insets | Operate AVISO, SRW 1, Weather, Timer and airport presets |
+| Profile | Select this radar screen's active profile |
+| vSID / CPDLC | Open the separate vSID and CPDLC panels together |
+| Open Control Center | Open or raise the configuration window |
+
+Select the same rail button again to close its popup, or another button to switch. **Runtime popups no longer have header close buttons.** Moving the rail or selecting another EuroScope screen object also closes the popup. Rail placement and minimized state are saved in the ASR.
+
+Resolution presets do not resize this menu.
 
 ## Airport
 
-Select the airport text and enter the exact four-letter ICAO. vSMR trims the entry and converts it to uppercase; a blank entry is ignored. The field itself does not reject every malformed value, so verify it rather than inferring the airport from the map.
+Select the ICAO text and enter the intended four-letter airport. Right-click the field for up to **five recently opened airports**, kept for this screen's current session.
 
-Changing airport saves the outgoing live inset state, then loads the new airport's AVISO, groups, weather, runway/RIMCAS context, and airport-keyed inset state or default preset. It does not change the profile or mode. The airport belongs to this radar screen and is saved in its ASR.
-
-> [!WARNING]
-> Automatic PDC reminders require every open vSMR radar screen to agree on one valid four-letter airport. A different or invalid airport on one screen makes **Run** and **Check now** unavailable.
+Changing airport saves the outgoing live inset state and loads the new airport's map, groups, weather, runway/RIMCAS context and airport-keyed inset arrangement. It does not select another profile. The active airport belongs to this screen and is saved with its ASR.
 
 ## Mode
 
-<img src="assets/screenshots/runtime-menu-modes.png"
-     alt="Modes"
-     width="240"
-     align="left">
+The Mode popup lists the active profile's modes. A choice changes presentation requirements, visible statuses, airborne limits and whether structured color rules apply.
 
-The **Mode** popup lists modes in the active profile. The active row is highlighted.
+Mode definitions and their active-mode choice are stored in the shared profile configuration. Reloading that source preserves each ASR's own active-profile selection; do not confuse independent profile selection with independent copies of profile definitions.
 
-Selecting a row saves that profile's active mode, reloads every open radar using the same Profiles source, refreshes the Control Center, and closes the popup. A mode controls requirements, visible statuses, airborne limits, and whether structured rules apply; it does not change airport or insets.
-
-See [Profiles, Modes and Settings](Profiles-Modes-and-Settings).
-
-<br clear="left">
+See [Modes](Control-Center-Modes).
 
 ## Groups
 
-<img src="assets/screenshots/runtime-menu-groups.png"
-     alt="Groups"
-     width="240"
-     align="left">
+Groups appear in their configured order. A toggle affects both the main AVISO and this screen's AVISO inset.
 
-The **Groups** popup lists the active airport's AVISO groups in their configured order.
-
-One toggle affects both the main AVISO map and this radar's AVISO inset.
-
-It is a **per-radar, current-session** choice: it is not saved to the ASR or AVISO file and is not sent to another radar screen.
-
-Define names, order, and text/line/area membership through [AVISO and Groups](AVISO-and-Groups).
-
-<br clear="left">
+This visibility choice is per-radar and session-only; it does not rewrite the GeoJSON or another screen's visibility. Names and membership are configured under [Groups](Control-Center-Groups). Only groups actually present in the selected map are offered.
 
 ## Insets and presets
 
-<img src="assets/screenshots/runtime-menu-insets.png"
-     alt="Insets popup"
-     width="240"
-     align="left">
+Use the eye controls to show/hide AVISO, SRW 1, Weather and Timer. The rail dots indicate visible insets. Reset restores an inset's placement/view while preserving its visibility.
 
-The **Insets** popup controls **AVISO**, **SRW 1**, **Weather**, and **Timer**.
+Presets belong to the active airport and are stored in the Profiles source. Save current records an arrangement; load it to verify the result. The selected preset and live inset state belong to the radar screen's ASR. **No preset** clears the active preset/linked-view state and hides the insets.
 
-Select the eye beside an inset to show or hide it. **Reset** restores that window's placement and view while preserving its visibility.
+Linked movement is a saved preset property. The native popup has no separate Linked movement switch.
 
-The four dots on the rail represent the four inset windows. A bright dot means that inset is visible.
+> Hiding Timer, resetting its window, or selecting No preset does not cancel a countdown. Right-click the timer cell to clear it.
 
-Selecting a preset loads its saved arrangement immediately. Presets belong to the active airport and are shared through the selected Profiles source.
-
-The selected preset and live inset layout belong to the current radar screen's ASR. A saved preset can retain that state, while **No preset** clears it.
-
-See [Insets](Insets) for moving, resizing, snapping, and using each window.
-
-<br clear="left">
-
-> [!IMPORTANT]
-> Timer **Reset**, hiding Timer, and **No preset** do not cancel a running countdown. Presets do not store countdown values. Operate or cancel a countdown inside the Timer window.
+See [Insets](Insets).
 
 ## Profile
 
-<img src="assets/screenshots/runtime-menu-profile.png"
-     alt="Profile popup"
-     width="240"
-     align="left">
+A profile supplies symbols, trails, tags, colors, rules, modes and alert settings. Selecting it does not change the airport or live inset arrangement.
 
-The **Profile** popup lists the available profiles. The active profile is highlighted.
+**Only this radar screen changes its active profile.** Other ASRs retain their choices. Save the ASR to preserve the selection. Editing a shared profile definition can still affect other screens using that definition.
 
-Selecting one changes the complete presentation: colors, target symbols, trails, tags, rules, RIMCAS settings, and modes. It does not change the airport or the current inset layout.
+See [Profiles](Control-Center-Profiles).
 
-Manage profiles through [Profiles, Modes and Settings](Profiles-Modes-and-Settings).
+## vSID / CPDLC
 
-<br clear="left">
+One rail button opens two separate panels, each with its own connection state in the title.
 
-> [!NOTE]
-> A profile change reloads every open vSMR screen using the same Profiles file. Coordinate the change when several displays share it.
+The vSID panel provides Auto mode and supported configuration, status, synchronization and reload actions. State comes from the provider; an older provider without the required snapshot can show Unknown. Paris selections are manual and are explained in [Paris vSID Configuration](Paris-vSID-Configuration). Auto mode is not the removed Auto runways feature.
 
-## CPDLC / PDC
+The CPDLC panel provides Login, Password, Poll and Connect/Cancel/Disconnect. Credentials are saved, but the Hoppie connection starts disconnected when the plug-in loads. Login and Password are not editable while connecting/connected. The code is protected with Windows DPAPI; do not include it in screenshots or reports.
 
-<img src="assets/screenshots/runtime-menu-datalink.png"
-     alt="CPDLC and PDC popup"
-     width="240"
-     align="left">
-
-The **CPDLC / PDC** popup connects vSMR to Hoppie and controls automatic PDC reminders.
-
-The header dot is green while Hoppie is connected and red while disconnected or connecting.
-
-Login details and reminder timing are saved. The connection and reminder runner always start stopped after the plug-in reloads.
-
-See [Datalink](Datalink) for the aircraft menu, PDC composer, VACDM requirements, and reminder eligibility.
-
-<br clear="left">
-
-| Control | State and action |
-| --- | --- |
-| **Login** | Set or display the Hoppie login callsign |
-| **Password** | Set or change the protected Hoppie code |
-| **Poll** | Request messages once while connected |
-| Connection | **Connect**, **Cancel** while connecting, or **Disconnect** when connected |
-
-Login and Password cannot be edited while connecting or connected. The Hoppie code is protected with Windows DPAPI; never expose it in a screenshot or log.
-
-### PDC reminders
-
-Use **Delay** to choose how long an aircraft must remain eligible and **Cooldown** to limit repeated manual checks. **Run** starts automatic checks; **Stop** clears automatic tracking and reminders still queued by that mode.
-
-> [!WARNING]
-> **Check now is not a dry run.** It immediately scans and can queue messages for every eligible callsign. It bypasses Delay but still applies cooldown and the other safety checks.
-
-PDC reminders require a controller connection, one agreed active airport, current VACDM data, and a valid `.cdm` alias. They post EuroScope `.msg` commands and do not require a Hoppie connection.
+**There are no Delay, Cooldown, Run/Stop or Check now reminder controls.** See [Datalink](Datalink) for manual aircraft messages and PDC composition.
 
 ## Open Control Center
 
-Open Control Center closes the current popup and opens or raises the configuration window on its last page.
-
-Use the Control Center to edit reusable Display, AVISO, Alerts, Groups, Modes, Profiles, and data-source settings.
-
-Operational inset presets and CPDLC controls remain in the Runtime Menu.
-
-See [Control Center](Control-Center).
+This closes the popup and opens or raises the configuration window. Operational inset presets and integration connection controls remain in the Runtime Menu.

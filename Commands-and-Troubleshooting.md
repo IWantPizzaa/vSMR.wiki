@@ -35,7 +35,7 @@ The two window commands require an active **SMR radar display**. `.smr reload` d
 | `.smr rdf on` | Enable the native RDF overlay and remember the setting. |
 | `.smr rdf off` | Disable the native RDF overlay and remember the setting. |
 
-There is no `.smr rdf status` command in Beta 5. See [Native RDF](Native-RDF) for TrackAudio requirements.
+There is no `.smr rdf status` command in beta.6. See [Native RDF](Native-RDF) for TrackAudio requirements.
 
 ## First response to a problem
 
@@ -61,8 +61,13 @@ There is no `.smr rdf status` command in Beta 5. See [Native RDF](Native-RDF) fo
 | Profiles or an AVISO map fail to load | Check the active paths on [Control Center — Settings](Control-Center-Settings), then inspect [Profiles](Control-Center-Profiles) or [AVISO](Control-Center-AVISO). Restore only from a known backup. |
 | Aircraft are unexpectedly hidden | Check the active profile, mode statuses, requirements, altitude, and speed limits; see [Targets and Tags](Targets-and-Tags). |
 | RIMCAS or an inset behaves unexpectedly | Verify the active airport and configuration in [RIMCAS](RIMCAS) or [Insets](Insets) before changing data. |
+| CDM, vSID or Ramp Agent values are empty | Check the bridge, compatible provider schemas and matching flight plan; see [Integrations](Integrations). Legacy AOBT/ATOT/AORT/event-booking tokens are currently empty by design. |
+| An aircraft disappears with Ready/TSAT/TOBT required | Check CDM-published data and mode requirements; missing data can filter the aircraft. |
+| A profile selection differs between ASRs | Active profiles are intentionally independent. Save each ASR; shared profile edits are a separate operation. |
+| A map/palette/group is missing | Check the selected source and current bundle. The source contains 160 maps; Real is airport-specific and LFPG no longer supplies the old East/West arrow groups. |
+| Looking for PDC reminders or Auto runways | Those features were removed. Manual Hoppie workflows and the separate vSID Auto mode remain. |
 | CPDLC/PDC or native RDF is unavailable | Follow the connection checks in [Datalink](Datalink) or [Native RDF](Native-RDF). |
-| An update is blocked, deferred, or requests a manual loader update | Leave the installed runtime in place, close other EuroScope sessions, preserve diagnostics, and use the complete manual package procedure. The published Beta 5 loader cannot authenticate a later remote update. |
+| An update is blocked, deferred, or requests a manual loader update | Leave the installed runtime in place, close other EuroScope sessions, preserve diagnostics, and use the complete manual package procedure. An installed unsigned/untrusted loader may not be able to authenticate a remote update; check the installed package's release instructions. |
 
 If antivirus quarantines a component, record the exact detection, verify the official release source, then re-extract and reinstall the complete package. Restoring one DLL can leave the loader, runtime, and data mismatched; do not create a broad exclusion simply to make it load.
 
@@ -107,7 +112,7 @@ Preserve the exact installed package metadata and affected Profiles or AVISO fil
 
 1. Preserve diagnostics, logs, crash information, and the affected data.
 2. Close EuroScope and copy the complete installation plus active external sources.
-3. Use **Revert to saved configuration** only for pending editor state; use a known Profiles or AVISO backup for a single-file problem.
+3. Revert reloads the last validated saved configuration, not an undo history. Use a known Profiles/AVISO backup to recover earlier custom data; Bundled defaults restores supplied configuration.
 4. Restore a complete installer backup for a package-level failure.
 5. Reinstall the complete matching package if files are missing or mixed.
 6. Re-run `.smr diagnostics` and verify the airport, profile, mode, AVISO, RIMCAS, and insets away from live traffic.

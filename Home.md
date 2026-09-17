@@ -1,29 +1,34 @@
-# vSMR 2.0
+# vSMR 2.0 — beta 6
 
-Welcome to the vSMR 2.0 user manual. vSMR is an airport surface-movement display for 32-bit EuroScope, combining airport mapping, configurable targets and tags, runway monitoring, inset tools, and optional controller integrations in one working view.
+This manual describes **2.0.0-beta.6 on the dev branch**, including its current bundled data. It does not announce that a downloadable beta.6 package has been published. Check [Installing and Updating](Installing-and-Updating) and the release notes for the package you actually install.
 
-![Operational vSMR surface display at LFPG with map and inset windows](assets/screenshots/overview.png)
+vSMR is an airport surface-movement display for 32-bit EuroScope. It combines airport mapping, aircraft targets and tags, runway monitoring, inset tools, and optional controller integrations.
 
-vSMR 2.0 adds a dedicated **Control Center** for reusable configuration while keeping immediate session choices in the native **Runtime Menu** inside EuroScope. Current features include:
+> Beta software requires testing away from live traffic. Keep a known-good backup and verify airport, map, profile, runway monitoring, and alerts before controlling.
 
-- Night and Day AVISO presentation with selectable map groups.
-- Configurable aircraft symbols, trails, tag layouts, tokens, and conditional rules.
-- Reusable profiles and operating modes with visibility requirements and limits.
-- RIMCAS runway monitoring, airport-scoped inset presets, weather, and timers.
-- Optional VACDM, Hoppie CPDLC/PDC, and TrackAudio RDF integrations.
+## Current features
+
+- NOVA, aircraft-silhouette Icon, and Triangle symbols, configurable trails, normal/detailed tags, and conditional color rules.
+- 160 bundled airport AVISO maps with shared geometry, labels and groups; Dark/Light palettes and Real where supplied.
+- Rendering resolution presets for AVISO and aircraft icons/tags, without resizing menus or other UI.
+- Independent active profiles for each ASR, reusable display modes, and airport-scoped inset presets.
+- RIMCAS runway monitoring that follows EuroScope's active-airport runway selection.
+- AVISO, SRW 1, Weather and Timer insets.
+- Optional CDM, Ramp Agent and vSID data through EuroScope Plugin Bridge.
+- Manual Hoppie CPDLC/PDC workflows and native TrackAudio RDF.
+
+The former VACDM HTTP integration and automatic PDC/CDM reminder workflow are no longer available. See [Beta 6 Release Notes](Beta-6-Release-Notes) for migration differences.
 
 ## Manual contents
 
-1. [Home](Home) — Overview and manual contents.
-2. [Installing and Updating](Installing-and-Updating) — Install, update, back up, or roll back safely.
-3. [Runtime Menu](Runtime-Menu) — Make immediate choices inside the radar display.
-4. [Control Center](Control-Center) — Navigate and safely edit reusable configuration.
-5. [Display Configuration](Display-Configuration) — Set colors, icons, tags, and rules.
-6. [Profiles, Modes and Settings](Profiles-Modes-and-Settings) — Organize configurations and data sources.
-7. [Targets and Tags](Targets-and-Tags) — Understand the radar result.
-8. [AVISO and Groups](AVISO-and-Groups) — Configure airport maps, text, and visibility groups.
-9. [Insets](Insets) — Arrange auxiliary views and presets.
-10. [RIMCAS](RIMCAS) — Configure runway monitoring and alerts.
-11. [Datalink](Datalink) — Use VACDM, CPDLC, and PDC workflows.
-12. [Native RDF](Native-RDF) — Display TrackAudio radio-direction bearings.
-13. [Commands and Troubleshooting](Commands-and-Troubleshooting) — Commands, diagnostics, recovery, and support reports.
+- [Installing and Updating](Installing-and-Updating)
+- [Runtime Menu](Runtime-Menu)
+- [Control Center](Control-Center): [Display](Control-Center-Display), [AVISO](Control-Center-AVISO), [Alerts](Control-Center-Alerts), [Groups](Control-Center-Groups), [Modes](Control-Center-Modes), [Profiles](Control-Center-Profiles), [Settings](Control-Center-Settings)
+- [Targets and Tags](Targets-and-Tags)
+- [Insets](Insets) and [RIMCAS](RIMCAS)
+- [Integrations](Integrations) and [Paris vSID Configuration](Paris-vSID-Configuration)
+- [Datalink](Datalink) and [Native RDF](Native-RDF)
+- [Commands and Troubleshooting](Commands-and-Troubleshooting)
+- [Development and Releases](Development-and-Releases)
+
+Screenshots retained in individual guides are illustrative examples from earlier builds, not a specification of beta.6 controls. Outdated configuration screenshots have been removed where they would advertise controls that no longer exist.

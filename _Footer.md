@@ -1,1 +1,1 @@
-vSMR **2.0.0-beta.5** · [[Home]] · [[Runtime Menu|Runtime-Menu]] · [[Control Center|Control-Center]] · [[Troubleshooting|Commands-and-Troubleshooting]]
+vSMR **2.0.0-beta.6 development guide** · [[Home]] · [[Beta 6 notes|Beta-6-Release-Notes]] · [[Runtime Menu|Runtime-Menu]] · [[Control Center|Control-Center]] · [[Troubleshooting|Commands-and-Troubleshooting]]

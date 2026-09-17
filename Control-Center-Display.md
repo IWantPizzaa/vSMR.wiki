@@ -4,33 +4,23 @@
 
 The **Display** page changes the active profile's colors, target symbols, trails, tag definitions, and conditional rules. Its tabs are **Colors**, **Icons**, **Tags**, and **Rules**.
 
-![Display tabs](assets/screenshots/details/display-tabs.png)
-
 Runtime connection: changing the [active profile](Runtime-Menu#profile) loads a different Display configuration; changing [mode](Runtime-Menu#mode) can enable structured rules and filter visible targets.
 
 ## Colors
-
-![Profile color families](assets/screenshots/details/colors-list.png)
 
 The left list groups colors under **Tags**, **Targets**, **RIMCAS**, and **SRW 1**. Select a heading to collapse it and a row to edit it. Target rows depend on **Icon style**: NOVA exposes one target color, while Icon and Triangle expose departure and arrival colors.
 
 The editor provides a saturation/brightness field, preview, **Hex**, **Hue** (0–360), **Red**, **Green**, and **Blue** (0–255), and **Opacity** (0–100%). Hex commits only when a complete six-digit RGB value is valid. Arrow keys move the saturation/brightness selection by 1%; Shift+Arrow moves it by 5%.
 
-![Color picker and channel controls](assets/screenshots/details/colors-editor.png)
-
 **Copy** writes `#RRGGBBAA`. **Paste** accepts six-digit RGB or eight-digit RGBA, with or without `#`; RGB becomes fully opaque. Rules can override Target, Tag, or Text colors when **Structured rules** is enabled in the active mode.
 
 ## Icons and trails
 
-![Target icon and trail controls](assets/screenshots/details/icons-overview.png)
-
-**Icon style** offers **NOVA**, **Icon**, and **Triangle**. **Symbol size** ranges from 0.50× to 1.50× in 0.05 steps.
+**Icon style** offers **NOVA**, **Icon**, and **Triangle**. **Symbol size** ranges from 0.25× to 5.00× in 0.05 steps.
 
 **Show moving-aircraft trail** controls recorded position points. When cleared, **Ground points** and **Airborne points** are disabled. Each slider accepts 0–16. Verify the result at the actual EuroScope resolution.
 
 ## Tags
-
-![Tag definitions and layout](assets/screenshots/details/tags-layout.png)
 
 Definitions are grouped under **DEPARTURE**, **ARRIVAL**, and **UNCORRELATED**. Ctrl-click selects several definitions and Shift-click selects a range. Ctrl+A selects all while the list is focused; Escape keeps only the current row. **Copy** copies the current normal/detailed structure; **Paste** applies it to every selected definition.
 
@@ -38,7 +28,7 @@ Definitions are grouped under **DEPARTURE**, **ARRIVAL**, and **UNCORRELATED**. 
 
 Choose a token, place the caret in an enabled line, and select **Insert token**. The dropdown contains the most common tokens; every renderer token in the reference below can also be typed directly into a Normal or Detailed line. Use the lowercase spelling shown.
 
-The Beta 5 dropdown exposes `callsign`, `actype`, `sctype`, `wake`, `deprwy`, `gs`, `flightlevel`, `tendency`, `scratchpad`, `holdingpoint`, `remark`, `asid`, `uk_stand`, `sqerror`, `groundstatus`, and `systemid`. Type any other supported token from the tables below directly into the line.
+The beta.6 dropdown includes aircraft/flight-plan tokens plus `vsid_sid`, `vsid_rwy`, `vsid_cfl`, `ready_startup`, `tobt`, `tsat`, `ttot`, `ctot`, `tsac`, `asrt` and `asat`. Other supported renderer tokens can still be entered directly. Provider-dependent values require the matching [integration](Integrations).
 
 ### Aircraft and surveillance tokens
 
@@ -76,27 +66,32 @@ The Beta 5 dropdown exposes `callsign`, `actype`, `sctype`, `wake`, `deprwy`, `g
 | --- | --- |
 | `gate` | Stand/gate derived from the scratchpad, with `STAND=` removed and the result shortened to four characters; `NoGate` when unavailable |
 | `sate` | Gate/stand value, changing to ground speed above 25 kt |
-| `uk_stand` | Assigned stand from EuroScope flight-strip annotation 3, used by compatible stand integrations |
-| `remark` | Controller/ramp remark from flight-strip annotation 4 |
+| `uk_stand` | Assigned stand published by Ramp Agent through EuroScope Plugin Bridge; empty when unavailable |
+| `remark` | Remark published by Ramp Agent through EuroScope Plugin Bridge; empty when unavailable |
 | `scratchpad` | EuroScope scratchpad text; `...` when empty |
 | `holdingpoint` | vSMR holding-point assignment synchronized through flight-plan remarks; empty when none is assigned |
 
-### VACDM tokens
+### CDM and vSID tokens
 
-VACDM times use four-digit UTC `HHMM` values and remain empty when unavailable. `tobt` falls back to the flight plan's estimated departure time when VACDM has no aircraft entry.
+The retired VACDM HTTP source is replaced by bridge-enabled CDM. Valid times render as four-digit UTC HHMM; missing values remain empty. **TOBT has no estimated-departure-time fallback.**
 
 | Token | Meaning |
 | --- | --- |
 | `tobt` | Target Off-Block Time |
 | `tsat` | Target Start-up Approval Time |
 | `ttot` | Target Take-Off Time |
-| `asat` | Actual Start-up Approval Time |
-| `aobt` | Actual Off-Block Time |
-| `atot` | Actual Take-Off Time |
-| `asrt` | Actual Start-up Request Time |
-| `aort` | Actual Off-Block Request Time |
 | `ctot` | Calculated Take-Off Time |
-| `event_booking` | `B` when the aircraft has a VACDM event booking; otherwise empty |
+| `tsac` | CDM TSAC time |
+| `asrt` | Actual Start-up Request Time |
+| `asat` | Actual Start-up Approval Time |
+| `ready_startup` | RDY, red until CDM publishes ASRT, then green; left-click invokes CDM's own toggle |
+| `vsid_sid` | SID published by vSID |
+| `vsid_rwy` | Runway published by vSID |
+| `vsid_cfl` | Cleared flight level published by vSID |
+
+The legacy tokens `aobt`, `atot`, `aort` and `event_booking` are recognized for compatibility but **currently produce empty values**. They are not available CDM bridge fields.
+
+See [Integrations](Integrations) for provider requirements and missing-data behavior.
 
 ### Token formatting
 
@@ -115,19 +110,15 @@ Tokens on a line may be separated by spaces or commas. These renderer modifiers 
 
 The **Bold** option beside **Insert token** inserts the selected dropdown token with the `b:` prefix. An RGB suffix must be typed manually. Empty data can leave a token or an entire line invisible; in a Detailed holding-point layout, vSMR can show the clickable `HP` placeholder when no holding point is assigned.
 
-![Tag behavior and typography](assets/screenshots/details/tags-options.png)
+**Rounded corners**, **Auto deconfliction**, **Fit background to each text line**, **Typeface**, **Weight**, and **Label font size** apply to the profile, not only the selected definition. Per-line backgrounds follow each line's measured width in the main view, AVISO inset and SRW.
 
-**Rounded corners**, **Auto deconfliction**, **Typeface**, **Weight**, and **Label font size** apply to the whole profile, not only the selected definition.
+Settings → Resolution scales rendered icons, trails, tag text/backgrounds and hit areas. It does not resize this editor. The symbol-size multiplier is separate from that resolution scale.
 
 ## Rules
 
-Rules conditionally replace Target, Tag, or Text colors. They run in list order; later matching rules refine only the channels they enable. **New** appends a starter VACDM TSAT rule, **Duplicate** inserts a copy after the selection, and **Delete** confirms first. There is no reorder control.
+Rules conditionally replace Target, Tag, or Text colors. They run in list order; later matching rules refine only the channels they enable. **New** appends a starter CDM TSAT rule, **Duplicate** inserts a copy after the selection, and **Delete** confirms first. There is no reorder control. **Copy** and **Paste** transfer a validated rule definition; review its conditions and scope before using it.
 
-![Rule match controls](assets/screenshots/details/rules-match.png)
-
-Every Match row contains **Source**, **Token**, **Condition**, an optional values field, and **×**. **+ condition** adds a row; all rows must match. VACDM supplies time-state conditions. Runway and SID/custom sources support `any`, `set`, `missing`, `in`, and `not in`; list values are comma-separated.
-
-![Rule scope and expanded Status menu](assets/screenshots/details/rules-status-menu.png)
+Every Match row contains **Source**, **Token**, **Condition**, an optional values field, and **×**. **+ condition** adds a row; all rows must match. CDM supplies published time/state and operational data; the dedicated vSID source supplies its SID, runway and cleared-flight-level data. Runway and SID/custom sources support `any`, `set`, `missing`, `in`, and `not in`; list values are comma-separated.
 
 Under **Applies to**, narrow the tag kind, detail level, and statuses. Then enable only the required **Target**, **Tag**, or **Text** channel and set its six-digit color. Rules affect presentation only while **Structured rules** is enabled on [Control Center — Modes](Control-Center-Modes).
 

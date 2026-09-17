@@ -1,9 +1,7 @@
 # Profiles, modes and settings
 
-These Control Center screens now have one dedicated page each:
+- [Profiles](Control-Center-Profiles): manage shared definitions and select an independent active profile for each ASR.
+- [Modes](Control-Center-Modes): shared profile requirements, limits, statuses and structured-rule gating.
+- [Settings](Control-Center-Settings): UI theme, rendering-only resolution, sources, updates and recovery.
 
-- [Control Center — Profiles](Control-Center-Profiles) — Create, duplicate, delete, and activate complete configurations.
-- [Control Center — Modes](Control-Center-Modes) — Configure requirements, limits, visible statuses, and structured rules.
-- [Control Center — Settings](Control-Center-Settings) — Manage display options, data sources, updates, and recovery.
-
-Operational profile and mode selection remains in the [Runtime Menu](Runtime-Menu).
+Operational profile/mode choices remain in the [Runtime Menu](Runtime-Menu). Save each ASR to retain its active-profile selection.

@@ -3,8 +3,6 @@ RIMCAS provides advisory runway-conflict prediction and movement-state alerts us
 > [!WARNING]
 > vSMR RIMCAS does not replace controller observation, local procedures, or a validated operational safety system. Test every airport configuration away from live traffic.
 
-![Alerts editor showing alert types, timing, visibility, and runway pairs](assets/screenshots/control-center-alerts.png)
-
 ## Configure an airport
 
 Open [Control Center — Alerts](Control-Center-Alerts), then:
@@ -12,10 +10,10 @@ Open [Control Center — Alerts](Control-Center-Alerts), then:
 1. Select the intended alert types.
 2. Review both **NORMAL** and **LVP** timing values.
 3. Set **Visibility** deliberately.
-4. Add each runway pair and check its **ARR**, **DEP**, and **CLOSED** state.
+4. Verify the automatically listed runway pairs and read-only ARR/DEP state against EuroScope. Set manual Closed state where required.
 5. Test representative movements and conflicts.
 
-The runway tools include **All ARR**, **All DEP**, **Open all**, **Add runway pair**, and per-row deletion. If no runway rows are explicitly configured, Beta 5 follows EuroScope's current runway activity for compatibility. Explicit rows are easier to audit.
+Runway pairs and ARR/DEP assignments always follow the active airport's EuroScope runway selection. There are no All ARR, All DEP, Add runway pair or deletion controls. Closed remains independently editable; Open all clears manual closure state without changing EuroScope.
 
 Runway geometry comes from the active AVISO document. If a conflict appears in the wrong place, verify the airport and geometry before changing timing values.
 
@@ -35,13 +33,13 @@ Runway geometry comes from the active AVISO document. If a conflict appears in t
 
 These are implementation summaries, not clearance authority. A movement alert requires a correlated flight plan and a valid target position. Incorrect ground status can suppress an expected alert or create an inappropriate one.
 
-**RWY TYPE** and **RWY CLSD** use EuroScope's live per-end runway activity. The profile's ARR/DEP/CLOSED rows separately configure conflict prediction and presentation.
+**RWY TYPE** and **RWY CLSD** use EuroScope's live per-end runway activity. Conflict prediction uses the synchronized ARR/DEP monitoring state plus the independent manual Closed flags. Do not confuse manual conflict-monitor closure flags with EuroScope's per-end activity used by these movement alerts.
 
-When several movement conditions are true, Beta 5 keeps the first match in this order: RWY CLSD, RWY TYPE, RWY INC, STAT RPA, NO PUSH, HIGH SPD, NO TKOF, NO TAXI, EMERG. A higher item can therefore mask a lower one.
+When several movement conditions are true, vSMR keeps the first match in this order: RWY CLSD, RWY TYPE, RWY INC, STAT RPA, NO PUSH, HIGH SPD, NO TKOF, NO TAXI, EMERG. A higher item can therefore mask a lower one.
 
 ## Colors and display modes
 
-Edit Stage One, Stage Two, caution, and warning colors under **Control Center -> Display -> Colors -> RIMCAS**. Check their legibility against both AVISO palettes, normal and detailed tags, and main/SRW views. An EMERG target uses the fixed red emergency presentation and warning-class band.
+Edit Stage One, Stage Two, caution, and warning colors under **Control Center -> Display -> Colors -> RIMCAS**. Check their legibility against all available AVISO palettes, normal and detailed tags, and main/SRW views. An EMERG target uses the fixed red emergency presentation and warning-class band.
 
 A mode can hide an airborne target from the main display or insets because of altitude or speed limits. RIMCAS still processes that target; a hidden target does not prove that an alert is stale.
 

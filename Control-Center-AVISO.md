@@ -1,32 +1,34 @@
 **Control Center:** [Overview](Control-Center) · [Display](Control-Center-Display) · **AVISO** · [Alerts](Control-Center-Alerts) · [Groups](Control-Center-Groups) · [Modes](Control-Center-Modes) · [Profiles](Control-Center-Profiles) · [Settings](Control-Center-Settings)
 
-The **AVISO** page edits the active airport's validated GeoJSON source. Its tabs are **Geometry** and **Text**. Confirm the airport in the [Runtime Menu](Runtime-Menu#airport) and the source on [Settings](Control-Center-Settings) before editing.
+AVISO edits the active airport's validated GeoJSON. Confirm the airport in the Runtime Menu and the source in Settings first. The tabs are Geometry and Text.
+
+## Palettes and shared content
+
+Choose **Dark**, **Light** or **Real** where available. Unavailable choices are disabled; airport changes select a valid fallback. All 160 currently bundled maps provide Dark/Light; LFML, LFMN, LFPG and LFPO also provide Real.
+
+Palettes share geometry, text configuration and groups. Changing palette changes colors, not airport geometry. Color edits target the selected palette; text/font/zoom settings and content changes are shared. Older documents are normalized to the shared representation when loaded/imported.
+
+The map palette is independent from the Settings Night/Day **UI theme**. The main AVISO and its inset use the same selected map palette.
 
 ## Geometry
 
-![AVISO Geometry editor](assets/screenshots/control-center-aviso-geometry.png)
+Styles are grouped by layer. Background cannot be hidden; other rows have an eye control for stored style visibility, separate from session-only Runtime Menu group visibility.
 
-Select **Night** or **Day**. The palette choice carries into Text. The owner radar persists it in its ASR; a Control Center save also applies that palette live to open radars using the same Profiles source.
+Select a row to edit it. Ctrl-click adds/removes selections, Shift-click selects a range, Ctrl+A selects all and Escape keeps the current row. Mixed values mean the selected styles disagree; only deliberately changed properties are propagated.
 
-The list groups styles by AVISO layer. **Background** cannot be hidden here. Every other row has an eye button that shows or hides all features using that style. This stored visibility is independent from the Runtime Menu's session-only [group visibility](Runtime-Menu#groups).
-
-Select a name or swatch to edit one style, Ctrl-click to add or remove styles, or Shift-click a range. Ctrl+A selects all and Escape keeps only the current row.
-
-![Geometry selection and editor](assets/screenshots/details/aviso-geometry-editor-night.png)
-
-The editor controls **Background**, **Line**, or **Fill color** with Hex, HSB/RGB channels, and Opacity. Background is always opaque. Night and Day are separate stored values.
-
-![Mixed geometry values](assets/screenshots/details/aviso-geometry-mixed-editor.png)
-
-With several styles selected, disagreements appear as **Mixed**. Only a property deliberately changed is propagated, so changing Opacity can preserve each style's color.
+The editor exposes applicable background, line or fill colors and opacity. Background is opaque. Copy/Paste transfers validated geometry-style settings and supports the existing multi-selection workflow. Review the selected palette and rows before pasting.
 
 ## Text
 
-![AVISO Text editor](assets/screenshots/control-center-aviso-text.png)
+The text list supports the same visibility and selection workflow. Text and Halo choose which color to edit. Font suggests installed faces; Size accepts 6–32, Halo width 0–6 in 0.5 steps, and Level controls zoom visibility (0 for all ranges; 1–14 for progressively closer ranges).
 
-The Text list uses the same eye and multi-selection behavior. **Text** edits glyph color; **Halo** edits outline color. Neither has an opacity slider.
+Copy/Paste transfers validated text-style settings. Untouched mixed properties remain independent.
 
-![Halo color editor](assets/screenshots/details/aviso-text-halo-editor.png)
+## Rendering resolution and coverage
 
-**Font** suggests installed faces. **Size** accepts 6–32 and **Halo width** accepts 0–6 in 0.5 steps. **Level** sets zoom visibility: 0 means all ranges; levels 1–14 progressively restrict text to closer ranges. In multi-selection, untouched values remain independent.
+Settings → Resolution scales rendered AVISO labels/lines and aircraft icons/tags without changing map coordinates, geographic zoom or editor dimensions.
+
+The current source includes **160 maps**, not the earlier 192-map set. Only groups actually supplied in a map are available. In particular, the supplied LFPG file has no former East/West arrow groups; those are unrelated to [Paris vSID controls](Paris-vSID-Configuration).
+
+Keep a backup before editing custom maps. Release installation/migration behavior is governed by the actual package policy and modified-map protection, not merely by which files exist in the source checkout.
 

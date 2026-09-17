@@ -1,7 +1,9 @@
-Beta 5 provides four native inset windows: **AVISO**, **SRW 1**, **Weather**, and **Timer**. Insets provide secondary information and controls without leaving the EuroScope radar display.
+Beta 6 provides four native inset windows: **AVISO**, **SRW 1**, **Weather**, and **Timer**. Insets provide secondary information and controls without leaving the EuroScope radar display.
 
 Open, hide, reset, and manage their layouts from [Runtime Menu → Insets](Runtime-Menu#insets-and-presets).
 
+
+Retained inset screenshots are illustrative examples from an earlier build; colors and tag layouts depend on the current profile and theme.
 
 ## AVISO
 
@@ -10,11 +12,11 @@ Open, hide, reset, and manage their layouts from [Runtime Menu → Insets](Runti
      width="360"
      align="left">
 
-**AVISO** is a second viewport of the active airport map. It shares the main display's Night/Day palette and the [Runtime Menu's group visibility](Runtime-Menu#groups).
+**AVISO** is a second viewport of the active airport map. It shares the main display's Dark/Light/Real palette, where available and the [Runtime Menu's group visibility](Runtime-Menu#groups).
 
 When a preset contains **Linked movement**, AVISO follows the main geographic center and scale. Otherwise, it keeps an independent view.
 
-The Beta 5 Runtime popup has no Linked movement switch. Load a preset that already contains the required state or select **No preset** to clear it.
+The Beta 6 Runtime popup has no Linked movement switch. Load a preset that already contains the required state or select **No preset** to clear it.
 
 Map geometry, text, colors, and zoom visibility are configured on [Control Center - AVISO](Control-Center-AVISO). Group names and membership are configured on [Control Center - Groups](Control-Center-Groups).
 
@@ -87,4 +89,10 @@ Unlike the other insets, Timer has a fixed compact size. It can be positioned ag
 
 Inset presets save complete window arrangements so a working layout can be restored without repositioning each inset manually.
 
-After arranging the insets, select **Save current** from [Runtime Menu → Insets](Runtime-Menu#insets-and-presets). Beta 5 creates and activates a unique preset name. Rename it, then load it once to verify the layout.
+After arranging the insets, select **Save current** from [Runtime Menu → Insets](Runtime-Menu#insets-and-presets). Beta 6 creates and activates a unique preset name. Rename it, then load it once to verify the layout.
+
+## Aircraft presentation
+
+AVISO and SRW share the active profile's icons and normal/detailed tags, including interactive detailed hover fields and optional per-line backgrounds. AVISO uses automatic tag deconfliction and draws target symbols beneath tags.
+
+Resolution presets scale map/aircraft rendering inside these views. They do not resize inset title bars, borders/buttons, Weather or Timer. UI theme colors are independent of the map palette. Ground-aircraft RDF indications are suppressed in SRW; see [Native RDF](Native-RDF).

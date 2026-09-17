@@ -1,31 +1,26 @@
 **Control Center:** [Overview](Control-Center) · [Display](Control-Center-Display) · [AVISO](Control-Center-AVISO) · **Alerts** · [Groups](Control-Center-Groups) · [Modes](Control-Center-Modes) · [Profiles](Control-Center-Profiles) · [Settings](Control-Center-Settings)
 
-The **Alerts** page configures RIMCAS for the active profile: enabled alert types, Normal and LVP timing bins, visibility, and runway pairs. For operational behavior and alert meanings, see [RIMCAS](RIMCAS).
-
-![Alerts editor showing alert types, timing, visibility, and runway pairs](assets/screenshots/control-center-alerts.png)
-
+Alerts configures the active profile's RIMCAS alert types, Normal/LVP timing, visibility and manual runway closure state. See [RIMCAS](RIMCAS) for operational behavior and limitations.
 
 ## Configure an airport
 
-1. Select the intended alert types.
-2. Review both **NORMAL** and **LVP** timing values.
-3. Set **Visibility** deliberately.
-4. Add each runway pair and check its **ARR**, **DEP**, and **CLOSED** state.
-5. Test representative movements and conflicts.
+1. Select the intended airport in the Runtime Menu.
+2. Verify runway selections in EuroScope. Runway pairs and ARR/DEP assignments are derived automatically for that airport.
+3. Select the required alert types and review Normal and LVP timings.
+4. Set Visibility deliberately.
+5. Review the independent Closed state, then test representative movements/conflicts away from live traffic.
 
-The runway tools include **All ARR**, **All DEP**, **Open all**, **Add runway pair**, and per-row deletion. If no rows are explicitly configured, Beta 5 follows EuroScope's current runway activity for compatibility. Explicit rows are easier to audit.
+Runway names and ARR/DEP indicators are read-only. **All ARR, All DEP, Add runway pair and row deletion are no longer available.** Edit runway selection in EuroScope instead.
 
-Runway geometry comes from the active [AVISO document](Control-Center-AVISO). If a conflict appears in the wrong place, verify the Runtime Menu airport and geometry before changing timing values.
+Closed remains manually editable; **Open all** clears manual closure state. This does not change EuroScope's runway selection. Missing runway rows require checking the active airport/sector context, not adding manual rows.
 
-## Timing values
+Map runway geometry comes from the active AVISO. Verify it before changing alert timing.
 
-The five values labelled **Stage 1**, **Stage 2**, **Stage 3**, **Stage 4**, and **Alert** are countdown-bin thresholds for the runway arrival list—not five alert severities.
+## Timing and presentation
 
-The conflict highlight has three states: no alert, Stage One, and Stage Two. Movement alerts such as **NO TAXI** and **RWY CLSD** are separate. Do not copy sample timing values blindly; validate them against airport geometry and local procedures.
+Stage 1, Stage 2, Stage 3, Stage 4 and Alert are countdown-bin thresholds for the arrival list, not five conflict severities. Conflict presentation has no alert, Stage One and Stage Two states; movement warnings are separate.
 
-## Presentation and scope
+Alert colors are under Display → Colors. Check them against every available airport palette and normal/detailed tags. A display-mode filter can hide a target while RIMCAS continues processing it.
 
-Edit Stage One, Stage Two, caution, and warning colors under [Display → Colors](Control-Center-Display#colors). Check their legibility against both AVISO palettes, normal and detailed tags, and main/SRW views.
-
-The Alerts page always edits the active profile, even when another row is merely selected on [Profiles](Control-Center-Profiles). A mode can filter a target from the main display or insets, but RIMCAS continues processing it.
+Alerts edits the active profile. Merely selecting another row on Profiles does not redirect this editor.
 

@@ -1,8 +1,8 @@
 # AVISO and groups
 
-These Control Center screens now have one dedicated page each:
+- [AVISO](Control-Center-AVISO): shared airport geometry/text, Dark/Light/Real palettes, Copy/Paste and zoom visibility.
+- [Groups](Control-Center-Groups): names, order and text/line/area membership.
+- [Runtime Menu](Runtime-Menu): active airport and session-only group visibility.
+- [Insets](Insets): AVISO and SRW operation.
 
-- [Control Center — AVISO](Control-Center-AVISO) — Edit airport geometry, text styles, Night/Day colors, and zoom visibility.
-- [Control Center — Groups](Control-Center-Groups) — Organize AVISO text, line, and area content into named layers.
-
-The active airport and session-only group visibility are selected in the [Runtime Menu](Runtime-Menu). AVISO and SRW window operation is covered under [Insets](Insets).
+The current source bundles 160 maps. Palette and group availability depends on the selected GeoJSON; Real is supplied for LFML, LFMN, LFPG and LFPO. The current LFPG map has no former East/West arrow groups.

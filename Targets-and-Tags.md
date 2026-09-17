@@ -26,6 +26,8 @@ vSMR draws aircraft targets, trails, labels, and status information directly on 
 </table>
 
 
+The target images above are illustrative examples; actual appearance follows the active profile, palette and rendering-resolution preset.
+
 ## Use tag interactions
 
 The exact clickable areas depend on the configured layout. The standard functions are:
@@ -37,11 +39,21 @@ The exact clickable areas depend on the configured layout. The standard function
 | Middle-click callsign | Open the communication popup |
 | Right-click flight-plan item | Open the flight-plan dialog |
 | Right-click runway or SID | Open its selector |
-| Right-click scratchpad or stand | Edit the value |
+| Right-click scratchpad or scratchpad-derived gate | Open the corresponding EuroScope editor |
+| Right-click Ramp Agent stand (`uk_stand`) | Dispatch the Ramp Agent stand interaction |
 | Click holding point | Open the holding-point selector |
 | Click clearance item | Toggle clearance |
+| Left-click Ready Startup (RDY) | Invoke CDM's authoritative Ready Startup toggle |
 | Click target symbol | Rotate the tag anchor by 22.5 degrees |
 
 The ground-status menu offers **No Status** plus the applicable departure choices (**Startup**, **Push**, **Taxi**, **Line Up**, **Departure**) or arrival choices (**Taxi In**, **Parked**, **Arrival**).
 
 **Line Up** is a vSMR session-only distinction layered over EuroScope's `TAXI` state. It is cleared when the plug-in unloads or EuroScope reports a different ground state.
+
+## Integration values and rendering
+
+RDY is red until CDM publishes ASRT and green afterwards. The toggle requires the compatible CDM integration and respects its permissions; it is not a reminder sender.
+
+Ramp Agent supplies uk_stand and remark through the bridge, not strip annotations. Scratchpad-derived gate/stand values are separate. See the [token reference](Control-Center-Display#stand-and-controller-entered-tokens).
+
+Normal/detailed hover tags and interactive fields also work in AVISO/SRW insets. Fit background to each text line follows each line's width. Resolution presets scale aircraft icons, trails, tags and hit areas without changing geographic anchors or menu dimensions. See [Settings](Control-Center-Settings).
