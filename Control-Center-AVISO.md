@@ -4,7 +4,7 @@ AVISO edits the active airport's validated GeoJSON. Confirm the airport in the R
 
 ## Palettes and shared content
 
-Choose **Dark**, **Light** or **Real** where available. Unavailable choices are disabled; airport changes select a valid fallback. All 160 currently bundled maps provide Dark/Light; LFML, LFMN, LFPG and LFPO also provide Real.
+Choose **Dark**, **Light** or **Real** where available. Unavailable choices are disabled; airport changes select a valid fallback. All 160 currently bundled maps provide Dark/Light; LFBO, LFLL, LFML, LFMN, LFPG and LFPO also provide Real. LFBO and LFLL have screenshot-inspired palettes and a shared LFBO / LFLL profile.
 
 Palettes share geometry, text configuration and groups. Changing palette changes colors, not airport geometry. Color edits target the selected palette; text/font/zoom settings and content changes are shared. Older documents are normalized to the shared representation when loaded/imported.
 
@@ -28,7 +28,7 @@ Copy/Paste transfers validated text-style settings. Untouched mixed properties r
 
 Settings → Resolution scales rendered AVISO labels/lines and aircraft icons/tags without changing map coordinates, geographic zoom or editor dimensions.
 
-The current source includes **160 maps**, not the earlier 192-map set. Only groups actually supplied in a map are available. In particular, the supplied LFPG file has no former East/West arrow groups; those are unrelated to [Paris vSID controls](Paris-vSID-Configuration).
+The current source includes **160 maps**, not the earlier 192-map set. Only groups actually supplied in a map are available. LFPG includes independent **East Arrows** and **West Arrows** groups (89 and 97 arrow lines respectively); these are unrelated to [Paris vSID controls](Paris-vSID-Configuration).
 
 Keep a backup before editing custom maps. Release installation/migration behavior is governed by the actual package policy and modified-map protection, not merely by which files exist in the source checkout.
 

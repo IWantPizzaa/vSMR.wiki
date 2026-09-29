@@ -1,8 +1,9 @@
-## vSMR 2.0 Beta 6
+## vSMR 2.0.0
 
 **Start here**
 
 - [[Home]]
+- [[2.0.0 Release Notes|Release-2.0.0]]
 - [[Beta 6 Release Notes|Beta-6-Release-Notes]]
 - [[Installing and Updating|Installing-and-Updating]]
 

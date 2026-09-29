@@ -39,6 +39,8 @@ If necessary, add vSMR's Datalink clearance list item and Datalink menu function
 
 Select Confirm, then verify callsign, aircraft type, origin, destination, runway, SID, initial climb, squawk, next frequency, TSAT/CTOT, pilot request and any additional text before sending.
 
+The PDC and message composers use the standard vSMR title bar and compact fields. Editable values have light-grey backgrounds; read-only information is dark grey with muted text. Pilot request and additional message use full-height fields. The title-bar X performs the same action as Cancel and does not send a message.
+
 Runway and SID come from the EuroScope flight plan. TSAT and CTOT use matching data published by the CDM bridge when available. Missing integration data must be checked or entered as appropriate; loading the bridge alone does not supply CDM values.
 
 For the next frequency, vSMR looks for a suitable staffed origin controller in this order:

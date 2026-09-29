@@ -16,7 +16,7 @@ Retained inset screenshots are illustrative examples from an earlier build; colo
 
 When a preset contains **Linked movement**, AVISO follows the main geographic center and scale. Otherwise, it keeps an independent view.
 
-The Beta 6 Runtime popup has no Linked movement switch. Load a preset that already contains the required state or select **No preset** to clear it.
+The Runtime popup has no Linked movement switch. Load a preset that already contains the required state or select **No preset** to clear it.
 
 Map geometry, text, colors, and zoom visibility are configured on [Control Center - AVISO](Control-Center-AVISO). Group names and membership are configured on [Control Center - Groups](Control-Center-Groups).
 
@@ -52,6 +52,8 @@ The Runtime Menu calls this inset **Weather**; its window title is **Metar**.
 
 It displays the current report with wind direction and speed, QNH, variation, runway headwind/crosswind, and highlighted raw METAR groups.
 
+QNH has a dedicated high-contrast strip with larger digits, including a pressure-first compact layout. The wind rose uses a shaded face, cardinal markers and a tapered gradient from the wind-from bearing toward the center. Calm/variable wind and variation arcs remain supported.
+
 Headwind and crosswind depend on the active airport and runway context. Treat missing or stale weather as unavailable.
 
 Change the active airport from the [Runtime Menu](Runtime-Menu#airport).
@@ -66,6 +68,8 @@ Change the active airport from the [Runtime Menu](Runtime-Menu#airport).
      align="left">
 
 **Timer** provides four independent countdowns: **1M**, **2M**, **3M**, and **4M**.
+
+The entire Timer follows the Settings Night/Day theme, including running, hover and expired states, without resetting countdowns. Timer and CPDLC audio have embedded fallbacks if their external WAV files are missing or cannot be played; Windows volume/mute and the selected output device still apply.
 
 Unlike the other insets, Timer has a fixed compact size. It can be positioned against an edge or corner but does not use the resizable map-style layout.
 
@@ -89,7 +93,7 @@ Unlike the other insets, Timer has a fixed compact size. It can be positioned ag
 
 Inset presets save complete window arrangements so a working layout can be restored without repositioning each inset manually.
 
-After arranging the insets, select **Save current** from [Runtime Menu → Insets](Runtime-Menu#insets-and-presets). Beta 6 creates and activates a unique preset name. Rename it, then load it once to verify the layout.
+After arranging the insets, select **Save current** from [Runtime Menu → Insets](Runtime-Menu#insets-and-presets). vSMR creates and activates a unique preset name. Rename it, then load it once to verify the layout.
 
 ## Aircraft presentation
 

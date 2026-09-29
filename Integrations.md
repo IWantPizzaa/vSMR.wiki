@@ -11,7 +11,7 @@ Load the bridge and the bridge-enabled provider plug-ins through EuroScope's plu
 - [Ramp Agent](https://github.com/AlexisBalzano/EuroscopeRampAgent)
 - [vSID](https://github.com/AlexisBalzano/vSID)
 
-A plug-in name alone does not guarantee compatible published fields. Use builds supporting the schemas in the [repository integration specification](https://github.com/IWantPizzaa/vSMR/blob/dev/docs/integrations/plugin-bridge.md). Every provider is optional: missing data disables its related values/features, not the rest of vSMR.
+A plug-in name alone does not guarantee compatible published fields. Use builds supporting the schemas below and verify their published values. Every provider is optional: missing data disables its related values/features, not the rest of vSMR.
 
 ## Data used by vSMR
 
@@ -21,8 +21,8 @@ A plug-in name alone does not guarantee compatible published fields. Use builds 
 | CDM | De-icing, TOBT author, flow/ECFMP restrictions, manual CTOT | CDM Rules |
 | Ramp Agent (1.x) | Stand, remark | `uk_stand`, `remark` |
 | vSID (1.x) | SID, runway, cleared flight level | `vsid_sid`, `vsid_rwy`, `vsid_cfl` and vSID Rules |
-| vSID (1.1+) | Auto-mode snapshot | Auto mode status |
 | vSID Paris companion (1.2/1.3) | Manual Paris configuration snapshot | Paris selections; 1.3 enables regional buttons |
+| vSID Paris companion (1.4) | `lfpg_taxi` | Live LFPG taxi-area highlights; older builds use last-completed-command fallback |
 
 CDM times are rendered as UTC HHMM when valid. Unavailable values remain empty; TOBT is not replaced by the flight plan's estimated departure time. The legacy `aobt`, `atot`, `aort` and `event_booking` tokens currently remain empty.
 
@@ -36,9 +36,9 @@ The `ready_startup` token displays RDY, red until CDM publishes ASRT and green a
 
 ## vSID controls
 
-Use Runtime Menu → vSID / CPDLC for supported Auto mode, status, synchronization, reload and airport configuration actions. The display uses published provider state, not an assumption that a command succeeded.
+Use Runtime Menu → vSID / CPDLC for supported status, synchronization, reload and airport configuration actions. Auto mode controls have been removed from this popup without disabling vSID's own automatic SID assignment. The display uses published provider state where available; the LFPG taxi fallback is explicitly identified in its tooltip.
 
-Paris custom rules are always selected manually. Follow [Paris vSID Configuration](Paris-vSID-Configuration) for the companion build and migration requirements.
+Paris custom rules are always selected manually. See [Paris vSID Configuration](Paris-vSID-Configuration) for supported commands and provider requirements.
 
 ## Verify the integration
 

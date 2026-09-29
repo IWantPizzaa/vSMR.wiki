@@ -48,7 +48,7 @@ The exact clickable areas depend on the configured layout. The standard function
 
 The ground-status menu offers **No Status** plus the applicable departure choices (**Startup**, **Push**, **Taxi**, **Line Up**, **Departure**) or arrival choices (**Taxi In**, **Parked**, **Arrival**).
 
-**Line Up** is a vSMR session-only distinction layered over EuroScope's `TAXI` state. It is cleared when the plug-in unloads or EuroScope reports a different ground state.
+**Line Up** is shared between vSMR clients using EuroScope's `TAXI` state and a reserved controller-assigned speed value. Real speed assignments are preserved. The shared indication clears when the aircraft becomes airborne or another ground state is selected. Changes to aircraft tracked by another controller are declined with an explanation.
 
 ## Integration values and rendering
 

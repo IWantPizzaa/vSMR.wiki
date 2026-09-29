@@ -35,7 +35,7 @@ The two window commands require an active **SMR radar display**. `.smr reload` d
 | `.smr rdf on` | Enable the native RDF overlay and remember the setting. |
 | `.smr rdf off` | Disable the native RDF overlay and remember the setting. |
 
-There is no `.smr rdf status` command in beta.6. See [Native RDF](Native-RDF) for TrackAudio requirements.
+There is no `.smr rdf status` command. See [Native RDF](Native-RDF) for TrackAudio requirements.
 
 ## First response to a problem
 
@@ -64,10 +64,10 @@ There is no `.smr rdf status` command in beta.6. See [Native RDF](Native-RDF) fo
 | CDM, vSID or Ramp Agent values are empty | Check the bridge, compatible provider schemas and matching flight plan; see [Integrations](Integrations). Legacy AOBT/ATOT/AORT/event-booking tokens are currently empty by design. |
 | An aircraft disappears with Ready/TSAT/TOBT required | Check CDM-published data and mode requirements; missing data can filter the aircraft. |
 | A profile selection differs between ASRs | Active profiles are intentionally independent. Save each ASR; shared profile edits are a separate operation. |
-| A map/palette/group is missing | Check the selected source and current bundle. The source contains 160 maps; Real is airport-specific and LFPG no longer supplies the old East/West arrow groups. |
-| Looking for PDC reminders or Auto runways | Those features were removed. Manual Hoppie workflows and the separate vSID Auto mode remain. |
+| A map/palette/group is missing | Check the selected source and current bundle. The source contains 160 maps; Real is airport-specific. LFPG provides separate East Arrows and West Arrows groups. |
+| Looking for PDC reminders, Auto runways or the vSID Auto mode button | Those vSMR controls were removed. Manual Hoppie workflows remain, and vSID's underlying automatic SID assignment is unaffected. |
 | CPDLC/PDC or native RDF is unavailable | Follow the connection checks in [Datalink](Datalink) or [Native RDF](Native-RDF). |
-| An update is blocked, deferred, or requests a manual loader update | Leave the installed runtime in place, close other EuroScope sessions, preserve diagnostics, and use the complete manual package procedure. An installed unsigned/untrusted loader may not be able to authenticate a remote update; check the installed package's release instructions. |
+| An update is blocked, deferred, or requests a manual loader update | Preserve diagnostics and check the installed package's release instructions. Per-file updates require loader 1.3.0 and the matching runtime/helper. Signing is optional unless explicitly required by that installation; failure to find a published channel manifest is separate from signature validation. |
 
 If antivirus quarantines a component, record the exact detection, verify the official release source, then re-extract and reinstall the complete package. Restoring one DLL can leave the loader, runtime, and data mismatched; do not create a broad exclusion simply to make it load.
 

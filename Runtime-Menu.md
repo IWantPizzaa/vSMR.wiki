@@ -60,7 +60,7 @@ See [Profiles](Control-Center-Profiles).
 
 One rail button opens two separate panels, each with its own connection state in the title.
 
-The vSID panel provides Auto mode and supported configuration, status, synchronization and reload actions. State comes from the provider; an older provider without the required snapshot can show Unknown. Paris selections are manual and are explained in [Paris vSID Configuration](Paris-vSID-Configuration). Auto mode is not the removed Auto runways feature.
+The vSID panel provides supported configuration, status, synchronization and reload actions. The Auto mode button and status row have been removed; vSID's underlying automatic SID assignment is unaffected. State comes from the provider; an older provider without the required snapshot can show Unknown. Paris selections are manual and are explained in [Paris vSID Configuration](Paris-vSID-Configuration).
 
 The CPDLC panel provides Login, Password, Poll and Connect/Cancel/Disconnect. Credentials are saved, but the Hoppie connection starts disconnected when the plug-in loads. Login and Password are not editable while connecting/connected. The code is protected with Windows DPAPI; do not include it in screenshots or reports.
 

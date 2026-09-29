@@ -16,9 +16,11 @@ The editor provides a saturation/brightness field, preview, **Hex**, **Hue** (0�
 
 ## Icons and trails
 
-**Icon style** offers **NOVA**, **Icon**, and **Triangle**. **Symbol size** ranges from 0.25× to 5.00× in 0.05 steps.
+**Icon style** offers **NOVA**, **Icon**, **Triangle**, and **Diamond**. **Symbol size** ranges from 0.25× to 5.00× in 0.05 steps.
 
 **Show moving-aircraft trail** controls recorded position points. When cleared, **Ground points** and **Airborne points** are disabled. Each slider accepts 0–16. Verify the result at the actual EuroScope resolution.
+
+Diamond trails use quarter-interval samples along the recent track for closer circles, without changing the configured point count or fade. Other icon styles retain their spacing.
 
 ## Tags
 
@@ -28,7 +30,7 @@ Definitions are grouped under **DEPARTURE**, **ARRIVAL**, and **UNCORRELATED**. 
 
 Choose a token, place the caret in an enabled line, and select **Insert token**. The dropdown contains the most common tokens; every renderer token in the reference below can also be typed directly into a Normal or Detailed line. Use the lowercase spelling shown.
 
-The beta.6 dropdown includes aircraft/flight-plan tokens plus `vsid_sid`, `vsid_rwy`, `vsid_cfl`, `ready_startup`, `tobt`, `tsat`, `ttot`, `ctot`, `tsac`, `asrt` and `asat`. Other supported renderer tokens can still be entered directly. Provider-dependent values require the matching [integration](Integrations).
+The dropdown includes aircraft/flight-plan tokens plus `vsid_sid`, `vsid_rwy`, `vsid_cfl`, `ready_startup`, `tobt`, `tsat`, `ttot`, `ctot`, `tsac`, `asrt` and `asat`. Other supported renderer tokens can still be entered directly. Provider-dependent values require the matching [integration](Integrations).
 
 ### Aircraft and surveillance tokens
 
@@ -111,6 +113,8 @@ Tokens on a line may be separated by spaces or commas. These renderer modifiers 
 The **Bold** option beside **Insert token** inserts the selected dropdown token with the `b:` prefix. An RGB suffix must be typed manually. Empty data can leave a token or an entire line invisible; in a Detailed holding-point layout, vSMR can show the clickable `HP` placeholder when no holding point is assigned.
 
 **Rounded corners**, **Auto deconfliction**, **Fit background to each text line**, **Typeface**, **Weight**, and **Label font size** apply to the profile, not only the selected definition. Per-line backgrounds follow each line's measured width in the main view, AVISO inset and SRW.
+
+**Label font size (px)** accepts 6-72 pixels, with common size suggestions and direct numeric entry instead of the old 1-5 preset numbers. Existing profiles keep their appearance until edited.
 
 Settings → Resolution scales rendered icons, trails, tag text/backgrounds and hit areas. It does not resize this editor. The symbol-size multiplier is separate from that resolution scale.
 

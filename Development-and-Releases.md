@@ -1,6 +1,6 @@
 # Development and Releases
 
-This page describes the current beta.6 dev source. End users should install a complete published package, not a raw source checkout.
+This page describes the 2.0.0 release-preparation source. End users should install a complete published package, not a raw source checkout. Source version metadata does not mean that the final release is available.
 
 ## Build
 
@@ -22,23 +22,24 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\vSMR\tests\run_tests.ps1
 
 ## Current validation status
 
-The supplied 160-map set loads through the native map-validation checks, but two existing LFPG assertions still require the old East/West arrow-control groups and counts. The suite reports those failures with the current dataset. The combined test script stops at native failure, so do not interpret that invocation as a completed browser-test run.
+Release-input checks enforce consistent product versions, the reviewed hashes of all 160 maps, stable feature/group identities and an update policy that does not delete a bundled airport. LFPG's East and West arrow groups have been restored and are covered by the current inventory and regressions.
 
-Resolve the expected map behavior before declaring a release gate green. Do not disable tests or alter supplied maps solely to conceal the mismatch.
+Run the complete native, browser and packaging regressions for the exact release commit. A previous development run is not a substitute for validating the final build. Do not disable tests to conceal a failure.
 
 ## Release preparation
 
-Before publishing beta.6:
+Before publishing 2.0.0:
 
-1. Align version metadata, package parameters and CI release settings. The plugin metadata and AVISO policy name beta.6, but the packaging script's default version and AppVeyor settings still name beta.5.
-2. Reconcile bundled-map documentation/provenance records and the installed AVISO migration policy with the current 160-file set. Source-file removals do not themselves update an installed package's deletion policy.
+1. Keep product metadata, package parameters, AVISO inventory/policy and CI settings aligned at 2.0.0. The loader's own version remains 1.3.0 and runtime ABI remains 1.
+2. Finish the resource/dependency provenance review. As of 2026-09-29, the original GPL CPDLC sound is identified, but aircraft silhouettes, the timer alarm, aircraft dimensions, historical/local AVISO additions and the compiled bridge client shim still require evidence.
 3. Run the complete required validation and inspect generated packages.
 4. Resolve every outstanding [bundled-asset provenance entry](https://github.com/IWantPizzaa/vSMR/blob/dev/vSMR/data/Licenses/ASSET_PROVENANCE.md).
-5. Build from a clean source commit, sign executable components, and use the matching pinned update signer and release metadata.
-6. Verify manual installation/rollback and updater eligibility with the actual packaged loader/runtime before announcing support.
+5. Build from a clean commit contained in main. Signing is optional; explicitly configured signer pins or `-RequireSignature` still enforce signing. Preserve the matching symbols archive for crash diagnosis.
+6. Set the changelog date only when publication is unblocked, create tag `v2.0.0`, and publish a non-prerelease GitHub release with the complete Win32 ZIP and matching ZIP update manifest.
+7. Publish the separately generated per-file stable feed from the same source. A push to main or a GitHub release alone does not publish that feed.
 
-The packager is fail-closed. Explicit non-publishable validation packages are not production releases and must not be used to bypass provenance or signing checks.
+The packager is fail-closed. Explicit non-publishable validation packages are not production releases and must not be used to bypass outstanding provenance or explicitly required signing checks. Until the permissions above are resolved, leave the release as a draft and do not publish a tag or stable feed.
 
 ## Documentation checks
 
-Keep wiki controls, token sources, screenshots and package instructions aligned with the release being described. The [beta.6 notes](Beta-6-Release-Notes) distinguish source behavior from package availability. Older screenshots are examples only; remove or replace any that show removed controls.
+Keep wiki controls, token sources, screenshots and package instructions aligned with the release being described. The [2.0.0 notes](Release-2.0.0) distinguish release preparation from package availability. [Beta 6 notes](Beta-6-Release-Notes) are historical. Older screenshots are examples only; remove or replace any that show removed controls.

@@ -20,5 +20,5 @@ There is no Apply or Cancel transaction. Candidate and bulk-selection actions up
 
 ## Palette and map scope
 
-Group definitions and geometry/text membership are shared across Dark, Light and Real palettes; switching palette changes colors, not group contents. The available groups depend on the selected GeoJSON. The current LFPG file has no former East/West arrow-control groups. [Paris vSID selections](Paris-vSID-Configuration) are separate operational controls, not map groups.
+Group definitions and geometry/text membership are shared across Dark, Light and Real palettes; switching palette changes colors, not group contents. The available groups depend on the selected GeoJSON. LFPG provides independent East Arrows and West Arrows groups. [Paris vSID selections](Paris-vSID-Configuration) are separate operational controls, not map groups.
 
