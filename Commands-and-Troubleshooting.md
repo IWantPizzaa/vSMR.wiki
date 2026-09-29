@@ -8,11 +8,12 @@ Enter vSMR commands in EuroScope's command/message bar. Commands are case-insens
 
 | Command | Effect |
 | --- | --- |
-| `.smr` | Open **Settings** in the Control Center for the first active SMR radar screen. |
-| `.smr editor` | Open **Display** in the Control Center for the first active SMR radar screen. |
+| `.smr` | Open **Settings** in the Control Center for the first available vSMR radar screen or attached inset host. |
+| `.smr editor` | Open **Display** in the Control Center for the first available vSMR radar screen or attached inset host. |
+| `.smr insets` | Show the runtime rail on attached CoFrance inset hosts and report host/refresh status. |
 | `.smr reload` | Reload configuration and data on open vSMR radar screens. |
 
-The two window commands require an active **SMR radar display**. `.smr reload` does not install a release or bypass validation; use it after correcting a valid local Profiles or AVISO file outside the Control Center.
+The two window commands require a vSMR screen or an attached inset host. They do not necessarily target the currently focused ASR when several screens are open. `.smr reload` does not install a release or bypass validation; use it after correcting a valid local Profiles or AVISO file outside the Control Center.
 
 ### Diagnostics and logging
 
@@ -53,11 +54,12 @@ There is no `.smr rdf status` command. See [Native RDF](Native-RDF) for TrackAud
 | Symptom | Checks and next action |
 | --- | --- |
 | `vSMR.dll` will not load | Confirm 32-bit EuroScope, the x86 Visual C++ Redistributable, the complete matching package, and Windows Security history. Use [Installing and Updating](Installing-and-Updating) for a complete repair. |
-| The loader starts but no vSMR display appears, or diagnostics shows an older version | Confirm `vSMR_Data\Runtime\vSMR.Runtime.dll` and `RELEASE-METADATA.json` are beside the loaded DLL. EuroScope may be loading another plug-in directory, or the files may be mixed. |
+| The loader starts but no vSMR display appears, or diagnostics shows an older version | Confirm that the loaded `vSMR.dll` has its matching `vSMR_Data` folder, including `Runtime\vSMR.Runtime.dll` and `RELEASE-METADATA.json`. EuroScope may be loading another plug-in directory, or the files may be mixed. |
 | `.smr` reports no active SMR radar screen | Create or open EuroScope's **SMR radar display**, then retry. |
 | The Control Center is blank | Install the x86 WebView2 Evergreen Runtime and confirm that `vSMR_Data\vSMR_webUI` came from the complete package. |
 | The Control Center opens off-screen | Close EuroScope, move `%LOCALAPPDATA%\vSMR\control-center-window.json` aside, then reopen it. |
 | A configuration change does not persist | Check the save/status message and the active profile or airport. Correct invalid input. If another editor changed the file, preserve needed text, then Revert or reload before editing again. |
+| Reset leaves some selected AVISO styles unchanged | Only styles with matching bundled defaults for the same airport can be reset. Custom styles remain intact; inspect the status message and [reset scope](Control-Center-AVISO#reset-selected-styles). |
 | Profiles or an AVISO map fail to load | Check the active paths on [Control Center — Settings](Control-Center-Settings), then inspect [Profiles](Control-Center-Profiles) or [AVISO](Control-Center-AVISO). Restore only from a known backup. |
 | Aircraft are unexpectedly hidden | Check the active profile, mode statuses, requirements, altitude, and speed limits; see [Targets and Tags](Targets-and-Tags). |
 | RIMCAS or an inset behaves unexpectedly | Verify the active airport and configuration in [RIMCAS](RIMCAS) or [Insets](Insets) before changing data. |

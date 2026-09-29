@@ -18,13 +18,15 @@ It scales AVISO label/line rendering and aircraft icons, trails, tags and their 
 
 **Show FPS** controls the screen's FPS overlay. UI theme and Show FPS are screen/ASR settings; resolution belongs to the shared profile.
 
+**Native RDF** enables the TrackAudio-driven overlay, using the same saved setting as `.smr rdf on` / `.smr rdf off`.
+
 ## Update preferences
 
 Preferences belong to the Windows user. Channel selects Stable or Beta eligibility. Download verified updates depends on checking GitHub at startup; automatic runtime activation depends on download being enabled.
 
-Protect locally edited AVISOs governs optional reload/migration handling. Contextual actions can queue Retry next startup, Reload AVISOs, clear a skipped release or open validated release notes.
+**User customizations are always preserved** is a checked, disabled indicator, not an optional protection switch. **Check / repair files** requests an application-file check against the channel manifest on the next startup; it does not reset user configuration or custom maps. Contextual actions can queue Retry next startup, clear a skipped release or open validated release notes.
 
-Update support depends on the actual installed package's trusted signer, metadata and loader. Do not assume beta.6 is automatically installable merely because these controls are visible. See [Installing and Updating](Installing-and-Updating).
+The current per-file updater requires loader **1.3.0** and its matching runtime/helper. Stable and Beta use their respective `version.json` feeds on the `update-feed` branch; publishing code or a GitHub release alone does not update that feed. Signing is optional unless explicitly required by the installation. See [Installing and Updating](Installing-and-Updating).
 
 ## Data sources
 
@@ -37,5 +39,7 @@ EuroScope alias shows the detected alias-file path. It does not enable the remov
 ## Recovery
 
 Use Revert to saved configuration in the rail to reload saved data. **Bundled defaults** provides recovery to supplied configuration; read the confirmation before replacing custom definitions.
+
+To reset only one part of the configuration, use the section **Reset** buttons in Display, Alerts or AVISO instead. Their scope and custom-profile fallback are listed in [Control Center](Control-Center#select-all-and-scoped-reset).
 
 There are no Undo/Redo controls or legacy profile .bak restore action. Keep external backups of custom profiles, maps and ASRs.

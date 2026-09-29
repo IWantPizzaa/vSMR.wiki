@@ -10,6 +10,8 @@ Runtime connection: changing the [active profile](Runtime-Menu#profile) loads a 
 
 The left list groups colors under **Tags**, **Targets**, **RIMCAS**, and **SRW 1**. Select a heading to collapse it and a row to edit it. Target rows depend on **Icon style**: NOVA exposes one target color, while Icon and Triangle expose departure and arrival colors.
 
+Ctrl-click selects multiple colors; Shift-click selects a range. **Select All** (or Ctrl+A with the list focused) selects the list's entries. **Reset** restores only the selected colors from bundled profile defaults after confirmation.
+
 The editor provides a saturation/brightness field, preview, **Hex**, **Hue** (0–360), **Red**, **Green**, and **Blue** (0–255), and **Opacity** (0–100%). Hex commits only when a complete six-digit RGB value is valid. Arrow keys move the saturation/brightness selection by 1%; Shift+Arrow moves it by 5%.
 
 **Copy** writes `#RRGGBBAA`. **Paste** accepts six-digit RGB or eight-digit RGBA, with or without `#`; RGB becomes fully opaque. Rules can override Target, Tag, or Text colors when **Structured rules** is enabled in the active mode.
@@ -22,9 +24,11 @@ The editor provides a saturation/brightness field, preview, **Hex**, **Hue** (0�
 
 Diamond trails use quarter-interval samples along the recent track for closer circles, without changing the configured point count or fade. Other icon styles retain their spacing.
 
+**Reset** restores this profile's bundled icon style, symbol size and trail options. It leaves colors, tag definitions and rendering resolution unchanged.
+
 ## Tags
 
-Definitions are grouped under **DEPARTURE**, **ARRIVAL**, and **UNCORRELATED**. Ctrl-click selects several definitions and Shift-click selects a range. Ctrl+A selects all while the list is focused; Escape keeps only the current row. **Copy** copies the current normal/detailed structure; **Paste** applies it to every selected definition.
+Definitions are grouped under **DEPARTURE**, **ARRIVAL**, and **UNCORRELATED**. Ctrl-click selects several definitions and Shift-click selects a range. **Select All**, or Ctrl+A while the list is focused, selects all definitions; Escape keeps only the current row. **Copy** copies the current normal/detailed structure; **Paste** applies it to every selected definition. The definition editor's **Reset** restores only the selected normal/detailed definitions and their inheritance settings.
 
 **Detailed tag inherits normal** uses Normal as the shared definition. Otherwise Normal and Detailed are independent. The editor begins with three lines and adds rows when needed. Tokens may be separated by spaces or commas.
 
@@ -116,11 +120,15 @@ The **Bold** option beside **Insert token** inserts the selected dropdown token 
 
 **Label font size (px)** accepts 6-72 pixels, with common size suggestions and direct numeric entry instead of the old 1-5 preset numbers. Existing profiles keep their appearance until edited.
 
+The separate tag-options **Reset** restores the profile's font, rounded corners, per-line background fitting and auto-deconfliction without replacing tag definitions.
+
 Settings → Resolution scales rendered icons, trails, tag text/backgrounds and hit areas. It does not resize this editor. The symbol-size multiplier is separate from that resolution scale.
 
 ## Rules
 
 Rules conditionally replace Target, Tag, or Text colors. They run in list order; later matching rules refine only the channels they enable. **New** appends a starter CDM TSAT rule, **Duplicate** inserts a copy after the selection, and **Delete** confirms first. There is no reorder control. **Copy** and **Paste** transfer a validated rule definition; review its conditions and scope before using it.
+
+**Reset** replaces the active profile's **whole rule list** with its bundled defaults, not just the selected rule. All section resets ask for confirmation and autosave; unmatched custom profiles use the bundled Default profile. See [reset scope and recovery](Control-Center#select-all-and-scoped-reset).
 
 Every Match row contains **Source**, **Token**, **Condition**, an optional values field, and **×**. **+ condition** adds a row; all rows must match. CDM supplies published time/state and operational data; the dedicated vSID source supplies its SID, runway and cleared-flight-level data. Runway and SID/custom sources support `any`, `set`, `missing`, `in`, and `not in`; list values are comma-separated.
 

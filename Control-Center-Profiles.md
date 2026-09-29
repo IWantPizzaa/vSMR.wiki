@@ -10,7 +10,9 @@ New clones the active profile as New profile. Duplicate copies the selected defi
 
 ## Each ASR keeps its own selection
 
-Activating a profile changes **this screen**, not all open screens. For example, LFPG can use Custom LFPG while LFPO uses Default. Save each ASR to preserve its selection.
+Activating a profile changes **this screen**, not all open screens. For example, LFPG can use the LFPG profile while LFPO uses Default. Save each ASR to preserve its selection.
+
+Bundled airport profiles are named **LFPG**, **LFMN** and **LFBO / LFLL**. The old Custom prefix was removed from airport names; Default and the numbered Custom profiles remain.
 
 Definitions and the Profiles source remain shared. Saving an edit or reloading the source can update shared definitions without replacing other ASRs' active-profile names. If a selected profile disappears, the screen falls back to Default, or the first available profile when Default is absent.
 

@@ -12,6 +12,7 @@ vSMR is an airport surface-movement display for 32-bit EuroScope. It combines ai
 - 160 bundled airport AVISO maps with shared geometry, labels and groups; Dark/Light palettes and Real where supplied.
 - Rendering resolution presets for AVISO and aircraft icons/tags, without resizing menus or other UI.
 - Independent active profiles for each ASR, reusable display modes, and airport-scoped inset presets.
+- Select All in multi-selection editors and confirmed, scoped Reset actions for selected styles and profile sections.
 - RIMCAS runway monitoring that follows EuroScope's active-airport runway selection.
 - AVISO, SRW 1, Weather and Timer insets; clearer METAR QNH and Day/Night Timer colors.
 - Optional CDM, Ramp Agent and vSID data through EuroScope Plugin Bridge.

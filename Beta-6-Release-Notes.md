@@ -1,6 +1,6 @@
 # Beta 6 Release Notes
 
-These notes describe **2.0.0-beta.6 development source on dev**, not a declaration that a signed/installable release has been published. Confirm the actual package and migration instructions at [GitHub Releases](https://github.com/IWantPizzaa/vSMR/releases).
+These are **historical notes for 2.0.0-beta.6**, not a description of today's dev/main branches. For current behavior, use [2.0.0 Release Notes](Release-2.0.0) and [Installing and Updating](Installing-and-Updating). Confirm package availability at [GitHub Releases](https://github.com/IWantPizzaa/vSMR/releases).
 
 ## Changed behavior
 
@@ -27,7 +27,7 @@ These notes describe **2.0.0-beta.6 development source on dev**, not a declarati
 
 ## Bundled maps and migration
 
-The current source contains 160 converter-supplied GeoJSON files: 159 replacements, one addition (LFRJ), and 33 removals relative to the preceding 192-map set. The supplied files were copied unchanged.
+The beta.6 source contained 160 converter-supplied GeoJSON files: 159 replacements, one addition (LFRJ), and 33 removals relative to the preceding 192-map set. The supplied files were copied unchanged.
 
 Dark/Light is present throughout this set. Real is supplied for LFML, LFMN, LFPG and LFPO. The supplied LFPG map lacks the former East/West arrow-control groups. These map groups are not the operational Paris vSID controls.
 

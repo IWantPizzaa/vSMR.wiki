@@ -14,7 +14,7 @@ The map palette is independent from the Settings Night/Day **UI theme**. The mai
 
 Styles are grouped by layer. Background cannot be hidden; other rows have an eye control for stored style visibility, separate from session-only Runtime Menu group visibility.
 
-Select a row to edit it. Ctrl-click adds/removes selections, Shift-click selects a range, Ctrl+A selects all and Escape keeps the current row. Mixed values mean the selected styles disagree; only deliberately changed properties are propagated.
+Select a row to edit it. Ctrl-click adds/removes selections, Shift-click selects a range, **Select All** or Ctrl+A selects all styles and Escape keeps the current row. Mixed values mean the selected styles disagree; only deliberately changed properties are propagated.
 
 The editor exposes applicable background, line or fill colors and opacity. Background is opaque. Copy/Paste transfers validated geometry-style settings and supports the existing multi-selection workflow. Review the selected palette and rows before pasting.
 
@@ -23,6 +23,14 @@ The editor exposes applicable background, line or fill colors and opacity. Backg
 The text list supports the same visibility and selection workflow. Text and Halo choose which color to edit. Font suggests installed faces; Size accepts 6–32, Halo width 0–6 in 0.5 steps, and Level controls zoom visibility (0 for all ranges; 1–14 for progressively closer ranges).
 
 Copy/Paste transfers validated text-style settings. Untouched mixed properties remain independent.
+
+## Reset selected styles
+
+Both Geometry and Text have **Select All** and **Reset** buttons. Reset asks for confirmation, restores the selected styles from the same airport's bundled defaults and saves through the normal save queue.
+
+Colors reset only in the **currently selected palette**. Non-color properties such as font, size, opacity and visibility level are shared, so resetting them affects every palette. Other palettes' colors are preserved.
+
+Reset does not replace geometry coordinates, feature identities or group membership. Custom styles without a matching bundled style are left alone. If there is no baseline for this airport, or none of the selected styles match, the editor reports that and leaves the map unchanged.
 
 ## Rendering resolution and coverage
 

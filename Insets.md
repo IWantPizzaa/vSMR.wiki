@@ -1,4 +1,4 @@
-Beta 6 provides four native inset windows: **AVISO**, **SRW 1**, **Weather**, and **Timer**. Insets provide secondary information and controls without leaving the EuroScope radar display.
+vSMR provides four native inset windows: **AVISO**, **SRW 1**, **Weather**, and **Timer**. Insets provide secondary information and controls without leaving the EuroScope radar display.
 
 Open, hide, reset, and manage their layouts from [Runtime Menu → Insets](Runtime-Menu#insets-and-presets).
 
@@ -19,6 +19,8 @@ When a preset contains **Linked movement**, AVISO follows the main geographic ce
 The Runtime popup has no Linked movement switch. Load a preset that already contains the required state or select **No preset** to clear it.
 
 Map geometry, text, colors, and zoom visibility are configured on [Control Center - AVISO](Control-Center-AVISO). Group names and membership are configured on [Control Center - Groups](Control-Center-Groups).
+
+Map-label visibility adapts to the drawable inset size using the inset-to-host diagonal ratio, capped at 1. Smaller insets hide close-range labels sooner to reduce clutter. **Font and halo sizes do not shrink automatically.** This applies to AVISO insets on both native vSMR and CoFrance; aircraft tags and main-view labels are unchanged.
 
 <br clear="left">
 

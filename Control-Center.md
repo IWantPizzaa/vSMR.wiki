@@ -30,6 +30,30 @@ Valid edits are applied and saved through a serialized, debounced save queue. Wa
 
 Copy/Paste is available for profile colors, tags, Rules and AVISO geometry/text styles. Multi-selection applies where supported by the editor.
 
+## Select All and scoped Reset
+
+**Select All** is available in the profile-color, tag-definition, AVISO Geometry and AVISO Text lists. It selects the editor's entries; selection alone does not change their values. Ctrl+A provides the same selection while the list is focused. Profiles, modes, rules and the group-management list remain single-selection.
+
+In **Groups → Add/remove…**, Select All has a different scope: it adds all candidates matching the current tab and search to the group immediately.
+
+Section **Reset** buttons restore only the indicated settings after confirmation:
+
+| Location | Reset scope |
+| --- | --- |
+| Display → Colors | Selected profile colors |
+| Display → Icons | Icon style, symbol size, trail enablement and ground/airborne point counts |
+| Display → Tags, definition editor | Selected normal/detailed definitions and their inheritance setting |
+| Display → Tags, options | Tag font, rounded corners, per-line backgrounds and auto-deconfliction |
+| Display → Rules | The active profile's entire color-rule list, not only the selected rule |
+| Alerts | Alert options and timings, keeping runway states and visibility |
+| AVISO → Geometry / Text | Selected styles; colors in the current palette and shared non-color properties |
+
+Confirmed resets use the normal autosave queue. They are not undo actions. Profile defaults are matched by stable identity, then saved name; an unmatched custom profile uses the bundled **Default** profile. Selected colors or tag definitions without a matching default are left unchanged.
+
+AVISO resets require bundled defaults for the **same airport** and matching styles. Custom styles with no bundled counterpart remain unchanged. Geometry coordinates, feature identities, groups and other palettes' colors are preserved. See [AVISO reset details](Control-Center-AVISO#reset-selected-styles).
+
+Use these scoped buttons for a local correction; Settings → **Bundled defaults** is a separate, broader recovery action. Revert reloads saved data rather than restoring bundled values.
+
 ## Operational controls
 
 The Runtime Menu selects airport, mode and profile, toggles map groups/insets, manages inset presets and opens the vSID/CPDLC panels. See [Runtime Menu](Runtime-Menu).

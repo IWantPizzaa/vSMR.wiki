@@ -11,7 +11,7 @@ Below the name, **Find text, line or area…** filters current members. **Clear*
 | **Text** | Lists individual text features |
 | **Lines** / **Areas** | Lists geometry styles, which can represent several features |
 | **Find content…** | Filters the current tab |
-| **Select shown** | Adds every filtered candidate |
+| **Select All** | Adds every candidate matching the current tab and search |
 | **Clear shown** | Removes every filtered candidate |
 | Candidate row | Toggles membership; a partial mark means only some features in that style are members |
 | **Close** or title **×** | Closes the selector |

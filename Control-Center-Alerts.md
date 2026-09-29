@@ -24,3 +24,9 @@ Alert colors are under Display → Colors. Check them against every available ai
 
 Alerts edits the active profile. Merely selecting another row on Profiles does not redirect this editor.
 
+## Reset alert options
+
+**Reset** restores bundled alert options and timings for the active profile after confirmation. It preserves EuroScope-derived runway assignments, manual runway closures and the current visibility/Normal-LVP selection. Alert colors are separate Display settings and are not reset here.
+
+For a custom profile without a matching bundled definition, the bundled Default profile supplies the reset values. Changes are saved automatically; this is not a global configuration reset.
+

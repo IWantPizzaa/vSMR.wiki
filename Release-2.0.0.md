@@ -8,6 +8,9 @@ can be distributed. See [Development and Releases](Development-and-Releases).
 
 - Configurable profiles, display modes, target symbols, conditional colors and
   normal/detailed tags through the Control Center.
+- Select All in color, tag-definition and AVISO style lists, plus filtered group
+  content selection. Confirmed section resets restore defaults without resetting
+  unrelated settings or runway states.
 - 160 AVISO maps, including LFBO/LFLL Real palettes and a shared LFBO / LFLL
   profile; independent LFPG East Arrows and West Arrows groups.
 - Independent active profiles per radar screen and airport-specific inset
@@ -35,6 +38,9 @@ can be distributed. See [Development and Releases](Development-and-Releases).
   labels retain their font size while visibility adapts to the drawing area.
 - Timer and CPDLC sounds have embedded fallbacks; Windows mute/output settings
   remain authoritative.
+- Consistent source-file naming with a shared distribution mapping that keeps
+  established installed filenames compatible. Project documentation is kept in
+  README, changelog and this wiki; bundled provenance/dependency notices use TXT.
 
 Product **2.0.0**, loader **1.3.0**, runtime ABI **1**. Detailed history is in the
 [changelog](https://github.com/IWantPizzaa/vSMR/blob/dev/CHANGELOG.md).
