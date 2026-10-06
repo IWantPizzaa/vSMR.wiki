@@ -46,8 +46,6 @@ Settings → Resolution scales rendered AVISO labels/lines and aircraft icons/ta
 
 The current source includes **160 maps**, not the earlier 192-map set. Only groups actually supplied in a map are available. LFPG includes independent **East Arrows** and **West Arrows** groups (89 and 97 arrow lines respectively); these are unrelated to [Paris vSID controls](Paris-vSID-Configuration).
 
-The latest geometry refresh updates 18 airports: LFKS, LFLG, LFLJ, LFLP, LFLU, LFMA, LFMC, LFMH, LFMU, LFMV, LFMY, LFOQ, LFOT, LFPG, LFPM, LFQQ, LFRK and LFTW. The set still contains 160 airports; compare the actual installed data before assuming a new geometry is present.
-
 LFPG arrow visibility follows EuroScope's ARR/DEP runway selections by default and remains manually overridable until those selections change. Rules can monitor any airport and runway set through [Runway-Driven Group Visibility](Runway-Driven-Group-Visibility).
 
 Keep a backup before editing custom maps. Release installation/migration behavior is governed by the actual package policy and modified-map protection, not merely by which files exist in the source checkout.
