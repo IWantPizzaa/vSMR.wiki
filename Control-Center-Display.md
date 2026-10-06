@@ -4,9 +4,13 @@
 
 The **Display** page changes the active profile's colors, target symbols, trails, tag definitions, and conditional rules. Its tabs are **Colors**, **Icons**, **Tags**, and **Rules**.
 
+The screenshots below were captured directly from the installed EuroScope interface on 2026-10-06. Their profile values are illustrative.
+
 Runtime connection: changing the [active profile](Runtime-Menu#profile) loads a different Display configuration; changing [mode](Runtime-Menu#mode) can enable structured rules and filter visible targets.
 
 ## Colors
+
+![Color list and selected profile color, including Select All and scoped Reset](https://raw.githubusercontent.com/wiki/IWantPizzaa/vSMR/assets/screenshots/current-2026-10-06/control-center-colors.png)
 
 The left list groups colors under **Tags**, **Targets**, **RIMCAS**, and **SRW 1**. Select a heading to collapse it and a row to edit it. Target rows depend on **Icon style**: NOVA exposes one target color, while Icon and Triangle expose departure and arrival colors.
 
@@ -17,6 +21,8 @@ The editor provides a saturation/brightness field, preview, **Hex**, **Hue** (0�
 **Copy** writes `#RRGGBBAA`. **Paste** accepts six-digit RGB or eight-digit RGBA, with or without `#`; RGB becomes fully opaque. Rules can override Target, Tag, or Text colors when **Structured rules** is enabled in the active mode.
 
 ## Icons and trails
+
+![Icon style, symbol-size and position-trail controls with the native preview](https://raw.githubusercontent.com/wiki/IWantPizzaa/vSMR/assets/screenshots/current-2026-10-06/control-center-icons.png)
 
 **Icon style** offers **NOVA**, **Icon**, **Triangle**, and **Diamond**. **Symbol size** ranges from 0.25× to 5.00× in 0.05 steps.
 
@@ -29,6 +35,8 @@ Trail dots/rings and ring strokes scale with the rendered icon at each zoom, inc
 **Reset** restores this profile's bundled icon style, symbol size and trail options. It leaves colors, tag definitions and rendering resolution unchanged.
 
 ## Tags
+
+![Taxi normal and detailed tag definitions, token insertion and pixel font-size options](https://raw.githubusercontent.com/wiki/IWantPizzaa/vSMR/assets/screenshots/current-2026-10-06/control-center-tags.png)
 
 Definitions are grouped under **DEPARTURE**, **ARRIVAL**, and **UNCORRELATED**. Ctrl-click selects several definitions and Shift-click selects a range. **Select All**, or Ctrl+A while the list is focused, selects all definitions; Escape keeps only the current row. **Copy** copies the current normal/detailed structure; **Paste** applies it to every selected definition. The definition editor's **Reset** restores only the selected normal/detailed definitions and their inheritance settings.
 

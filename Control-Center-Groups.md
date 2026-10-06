@@ -2,6 +2,10 @@
 
 The **Groups** page combines AVISO text, line, and area content into named layers. Definitions and order belong to the active airport GeoJSON; the shown/hidden state selected in the [Runtime Menu](Runtime-Menu#groups) belongs only to the current radar session.
 
+![LFPG East Arrows and West Arrows groups with East Arrows membership](https://raw.githubusercontent.com/wiki/IWantPizzaa/vSMR/assets/screenshots/current-2026-10-06/control-center-groups.png)
+
+Actual screenshot captured in EuroScope on 2026-10-06. This editor defines group membership; automatic and manual session visibility are separate.
+
 Select a group to edit it or drag rows to reorder the Runtime Menu list. **New** creates `Group N`. **Duplicate** copies the name, membership, and stored visibility/accent metadata. **Delete** confirms, removes that group ID from its members, and leaves the map features intact. **Name** is required; vSMR manages the internal ID.
 
 Below the name, **Find text, line or area…** filters current members. **Clear** confirms before removing all membership. **Add/remove…** opens the content selector. A member-row **×** removes only that member.

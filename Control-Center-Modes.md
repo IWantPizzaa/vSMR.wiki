@@ -2,6 +2,10 @@
 
 A mode is a presentation and filter definition inside the active profile. The dot marks the active mode. The [Runtime Menu Mode popup](Runtime-Menu#mode) activates the same definitions without opening the editor.
 
+![Active Normal mode with requirements, airborne limits and visible statuses](https://raw.githubusercontent.com/wiki/IWantPizzaa/vSMR/assets/screenshots/current-2026-10-06/control-center-modes.png)
+
+Captured directly in EuroScope on 2026-10-06; the listed modes and values belong to the example profile.
+
 **New**, **Duplicate**, **Delete**, **Name**, and **Set active** behave like their profile counterparts. The final mode cannot be deleted. Activation is refused until current edits are saved or reverted. New modes start with all statuses visible, Accept pilot squawk and Structured rules enabled, the other requirements clear, and 5,500 ft / 250 kt limits. An empty name becomes `Mode`.
 
 ## Requirements

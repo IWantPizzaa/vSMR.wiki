@@ -3,7 +3,7 @@ vSMR provides four native inset windows: **AVISO**, **SRW 1**, **Weather**, and 
 Open, hide, reset, and manage their layouts from [Runtime Menu → Insets](Runtime-Menu#insets-and-presets).
 
 
-Retained inset screenshots are illustrative examples from an earlier build; colors and tag layouts depend on the current profile and theme.
+AVISO/SRW/Weather screenshots below remain illustrative examples from earlier builds; the Timer image was captured directly on 2026-10-06. Colors and tag layouts depend on the current profile and theme.
 
 ## AVISO
 
@@ -72,12 +72,14 @@ Resizing adjusts detail and capacity. Snapping to a side, top, bottom or corner 
 
 ## Timer
 
-<img src="assets/screenshots/Inset-Timer.png"
+<img src="https://raw.githubusercontent.com/wiki/IWantPizzaa/vSMR/assets/screenshots/current-2026-10-06/timer.png"
      alt="Timer inset with one to four minute controls"
-     width="150"
+     width="84"
      align="left">
 
 **Timer** provides four independent countdowns: **1M**, **2M**, **3M**, and **4M**.
+
+Actual idle Timer captured in EuroScope on 2026-10-06, at native pixel size. No countdown was started for this screenshot.
 
 The four countdowns are **shared by every vSMR/CoFrance view in the same EuroScope plug-in session**, not copied per window. Starting/resetting a cell updates all visible timer windows. Closing or switching views does not reset it, and expiration produces one shared alarm rather than one alarm per view. Restarting/unloading the plug-in starts a new timer session.
 

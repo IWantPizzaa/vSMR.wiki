@@ -6,6 +6,10 @@ Documentation checked on **2026-10-06** against `main` at [`cb5557e`](https://gi
 
 vSMR is an airport surface-movement display for 32-bit EuroScope. It combines airport mapping, aircraft targets and tags, runway monitoring, inset tools, and optional controller integrations.
 
+![LFPG AVISO in a disconnected EuroScope session, with the runtime rail and Timer](https://raw.githubusercontent.com/wiki/IWantPizzaa/vSMR/assets/screenshots/current-2026-10-06/aviso-lfpg.png)
+
+Actual screenshot captured in EuroScope on 2026-10-06. This locally configured LFPG view illustrates the interface, not the bundled default palette; map colors and visibility depend on the selected settings.
+
 > Verify airport, map, profile, runway monitoring, and alerts before controlling. Development and validation-only packages are not official releases.
 
 ## Current features
@@ -36,4 +40,4 @@ The former VACDM HTTP integration and automatic PDC/CDM reminder workflow are no
 - [Commands and Troubleshooting](Commands-and-Troubleshooting)
 - [Development and Releases](Development-and-Releases)
 
-Screenshots retained in individual guides are illustrative examples from earlier builds, not a specification of current controls. Text descriptions take precedence when an older screenshot differs.
+Images under `current-2026-10-06` were captured directly from the installed vSMR 2.0.0 interface in EuroScope, not generated or recreated. They show example user configuration rather than mandatory/default values. Other retained screenshots are examples from earlier builds; current text descriptions take precedence when those differ.

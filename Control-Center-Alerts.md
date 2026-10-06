@@ -2,6 +2,10 @@
 
 Alerts configures the active profile's RIMCAS alert types, Normal/LVP timing, visibility and manual runway closure state. See [RIMCAS](RIMCAS) for operational behavior and limitations.
 
+![RIMCAS alert types and timings, with EuroScope-derived runway rows and manual Closed controls](https://raw.githubusercontent.com/wiki/IWantPizzaa/vSMR/assets/screenshots/current-2026-10-06/control-center-alerts.png)
+
+Captured directly in a disconnected EuroScope session on 2026-10-06. Runway ARR/DEP boxes are inactive in this example; verify real runway selection and local timing requirements before controlling.
+
 ## Configure an airport
 
 1. Select the intended airport in the Runtime Menu.

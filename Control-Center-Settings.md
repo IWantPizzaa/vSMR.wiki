@@ -4,6 +4,10 @@ The Settings page manages display options, data sources, updater preferences and
 
 ## Display
 
+![Settings Display section with theme, resolution, METAR airports, north indicator and Native RDF](https://raw.githubusercontent.com/wiki/IWantPizzaa/vSMR/assets/screenshots/current-2026-10-06/control-center-display-settings.png)
+
+Captured directly in EuroScope on 2026-10-06. Only the Display section is shown to exclude personal file paths; checkbox states are examples, not required values.
+
 **UI theme — Night/Day** changes the interface colors independently from the AVISO Dark/Light/Real palette. It affects the Control Center, Runtime Menu and themed inset presentation.
 
 **Resolution** is stored with the active profile:

@@ -1,0 +1,25 @@
+Actual vSMR screenshots
+Capture date: 2026-10-06 (Europe/Paris)
+Host: EuroScope v3.2c(r2), Windows, disconnected session
+Product: installed vSMR 2.0.0
+
+All PNGs were captured directly from the application's windows using PrintWindow.
+Control Center pages were opened through their actual navigation controls.
+No AI-generated visuals, mockups, browser-preview fixtures or fabricated traffic.
+No operational settings, runway assignments or flight-plan data were changed.
+The Control Center was returned to Colors and closed after capturing.
+
+LFPG map styling and profile values are user-configured examples, not bundled
+defaults. The Geometry/Text images must not be used as a specification of the
+supplied LFPG Real palette. The disconnected Alerts image has no active runways.
+
+Framing:
+- aviso-lfpg.png: radar region from the original EuroScope window capture;
+  personal-path logs, top connection/list bar and the separate CDM panel excluded.
+- control-center-display-settings.png: left Display section only; personal file
+  paths and updater state excluded.
+- timer.png: existing idle Timer region at native pixel size; no timer started.
+- Other Control Center PNGs: complete native vSMR window, no composited controls.
+
+Images were inspected before publication. No credentials, controller logins,
+personal file paths or live aircraft callsigns are included.
