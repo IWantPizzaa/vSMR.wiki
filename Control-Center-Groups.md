@@ -22,3 +22,11 @@ There is no Apply or Cancel transaction. Candidate and bulk-selection actions up
 
 Group definitions and geometry/text membership are shared across Dark, Light and Real palettes; switching palette changes colors, not group contents. The available groups depend on the selected GeoJSON. LFPG provides independent East Arrows and West Arrows groups. [Paris vSID selections](Paris-vSID-Configuration) are separate operational controls, not map groups.
 
+## Runway-driven visibility
+
+Bundled LFPG rules show East for 08/09 and West for 26/27, reading actual ARR/DEP selections from EuroScope's active sector. No selected direction or mixed directions hides both. The rules apply to main AVISO and insets, including CoFrance, without selecting runways or changing stored group membership.
+
+You can still show/hide a group in the Runtime Menu while its rule is enabled. That override remains until its source airport's ARR/DEP selection changes, even within the same direction, or the rule itself changes. Unrelated airport changes/profile saves do not cancel it. Reopening/loading the view applies the rule afresh.
+
+Rules are configured in user `config.json`, not in this membership editor. They can monitor another airport, filter arrival/departure, require any/all requested runways, exclude opposing runways or return a group to permanent manual control. See [Runway-Driven Group Visibility](Runway-Driven-Group-Visibility) for the complete schema and examples.
+

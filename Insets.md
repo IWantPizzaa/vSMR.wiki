@@ -22,6 +22,8 @@ Map geometry, text, colors, and zoom visibility are configured on [Control Cente
 
 Map-label visibility adapts to the drawable inset size using the inset-to-host diagonal ratio, capped at 1. Smaller insets hide close-range labels sooner to reduce clutter. **Font and halo sizes do not shrink automatically.** This applies to AVISO insets on both native vSMR and CoFrance; aircraft tags and main-view labels are unchanged.
 
+Left/right clicks on painted tag fields use the same actions as the main AVISO: runway/SID selectors, flight plan, holding point, scratchpad and the other configured functions. A background right-click drag pans the inset, but a tag-field click takes priority; ending a pan over a tag does not open its editor. Opening the HP editor immediately sets an eligible ground aircraft to Taxi; see [Targets and Tags](Targets-and-Tags#use-tag-interactions).
+
 <br clear="left">
 
 ## SRW 1
@@ -52,13 +54,19 @@ Configure target presentation on [Control Center - Display](Control-Center-Displ
 
 The Runtime Menu calls this inset **Weather**; its window title is **Metar**.
 
-It displays the current report with wind direction and speed, QNH, variation, runway headwind/crosswind, and highlighted raw METAR groups.
+Detail is selected **automatically** from the window's drawable size and airport count:
 
-QNH has a dedicated high-contrast strip with larger digits, including a pressure-first compact layout. The wind rose uses a shaded face, cardinal markers and a tapered gradient from the wind-from bearing toward the center. Calm/variable wind and variation arcs remain supported.
+- Full: wind rose plus the weather stack and QNH.
+- Compact: vertical information including wind/knots and QNH, without the wind rose.
+- Minimum strip: only **ICAO, wind and QNH**, for example `LFPG 03009KT Q1027`; gusts and VRB are retained when reported.
 
-Headwind and crosswind depend on the active airport and runway context. Treat missing or stale weather as unavailable.
+These are responsive layouts, not selectable modes: the old Full/Compact/Mini options were removed. Larger layouts include available visibility, cloud, temperature/dew point, wind variation and runway components.
 
-Change the active airport from the [Runtime Menu](Runtime-Menu#airport).
+QNH has a high-contrast pressure area. Where shown, the wind rose uses a shaded face, cardinal markers and a tapered gradient from the wind-from bearing toward the center. Calm/variable wind and variation arcs remain supported. Day/Night follows the interface theme.
+
+In **Control Center → Settings → Display → METAR airports**, choose **All open airports** or **One airport at a time**. The station list includes airports of open native AVISO views and CoFrance AVISO insets, deduplicated across views. The title-bar arrows switch pages in all-airports mode or the selected station in single-airport mode. All airports remain reachable even when they cannot fit on one page; the grouping preference is saved in the ASR.
+
+Resizing adjusts detail and capacity. Snapping to a side, top, bottom or corner translates the weather window without enlarging it, subject to available host bounds. Missing/stale values are unavailable, not valid operational data. Wind components use the displayed station's runway context where available; verify the station before using them.
 
 <br clear="left">
 
@@ -70,6 +78,8 @@ Change the active airport from the [Runtime Menu](Runtime-Menu#airport).
      align="left">
 
 **Timer** provides four independent countdowns: **1M**, **2M**, **3M**, and **4M**.
+
+The four countdowns are **shared by every vSMR/CoFrance view in the same EuroScope plug-in session**, not copied per window. Starting/resetting a cell updates all visible timer windows. Closing or switching views does not reset it, and expiration produces one shared alarm rather than one alarm per view. Restarting/unloading the plug-in starts a new timer session.
 
 The entire Timer follows the Settings Night/Day theme, including running, hover and expired states, without resetting countdowns. Timer and CPDLC audio have embedded fallbacks if their external WAV files are missing or cannot be played; Windows volume/mute and the selected output device still apply.
 
@@ -96,6 +106,14 @@ Unlike the other insets, Timer has a fixed compact size. It can be positioned ag
 Inset presets save complete window arrangements so a working layout can be restored without repositioning each inset manually.
 
 After arranging the insets, select **Save current** from [Runtime Menu → Insets](Runtime-Menu#insets-and-presets). vSMR creates and activates a unique preset name. Rename it, then load it once to verify the layout.
+
+## CoFrance v2 hosting
+
+Load vSMR together with CoFrance, then reopen the CoFrance ASR so the geo-referenced **CoFrance radar display** is attached. The vSMR rail opens expanded on a new host: choose an airport and enable windows under Insets. If needed, `.smr insets` restores/recenters the rail on attached hosts and reports attachment/refresh status; it cannot attach a screen created before vSMR was loaded.
+
+CoFrance retains its main map, targets and tools. vSMR supplies its inset views and runtime rail; it does not paint its main AVISO, main targets/tags, RDF, RIMCAS panels or FPS overlay over CoFrance. AVISO inset tags remain interactive. Main/inset linked movement and presets that recenter CoFrance's main map are not supported. Test with a backup ASR before live use, and save the ASR to retain vSMR inset state.
+
+Wheel zoom and resizing use the inset's hit area; leaving a resize/move handle restores the host cursor. If the rail or controls are missing, reopen the ASR, run `.smr insets` and export `.smr diagnostics`.
 
 ## Aircraft presentation
 

@@ -24,6 +24,8 @@ The editor provides a saturation/brightness field, preview, **Hex**, **Hue** (0â
 
 Diamond trails use quarter-interval samples along the recent track for closer circles, without changing the configured point count or fade. Other icon styles retain their spacing.
 
+Trail dots/rings and ring strokes scale with the rendered icon at each zoom, including minimum/maximum icon sizes, resolution scaling and missing-icon fallback. This avoids trails becoming larger than the aircraft when zooming out or disproportionately small when zooming in. The same renderer is used in main AVISO, AVISO/CoFrance insets and SRW.
+
 **Reset** restores this profile's bundled icon style, symbol size and trail options. It leaves colors, tag definitions and rendering resolution unchanged.
 
 ## Tags

@@ -21,8 +21,11 @@ A plug-in name alone does not guarantee compatible published fields. Use builds 
 | CDM | De-icing, TOBT author, flow/ECFMP restrictions, manual CTOT | CDM Rules |
 | Ramp Agent (1.x) | Stand, remark | `uk_stand`, `remark` |
 | vSID (1.x) | SID, runway, cleared flight level | `vsid_sid`, `vsid_rwy`, `vsid_cfl` and vSID Rules |
-| vSID Paris companion (1.2/1.3) | Manual Paris configuration snapshot | Paris selections; 1.3 enables regional buttons |
-| vSID Paris companion (1.4) | `lfpg_taxi` | Live LFPG taxi-area highlights; older builds use last-completed-command fallback |
+| Current bridge-enabled vSID | `rules` | Live airport rule highlights and explicit airport-scoped configuration assignments |
+| Current bridge-enabled vSID | `areas` | Live LFPG NORTH/SOUTH taxi-area state and capability checks |
+| Current bridge-enabled vSID | `autoconfig` | Auto/manual/error headings and Resume auto config for a manual override |
+| Older vSID Paris companion (1.2/1.3) | Legacy Paris configuration snapshot | Compatible manual selections; 1.3 enables legacy regional buttons |
+| Older vSID Paris companion (1.4) | `lfpg_taxi` | Legacy live LFPG taxi highlights; without live areas, last-completed-command fallback |
 
 CDM times are rendered as UTC HHMM when valid. Unavailable values remain empty; TOBT is not replaced by the flight plan's estimated departure time. The legacy `aobt`, `atot`, `aort` and `event_booking` tokens currently remain empty.
 
@@ -38,7 +41,7 @@ The `ready_startup` token displays RDY, red until CDM publishes ASRT and green a
 
 Use Runtime Menu → vSID / CPDLC for supported status, synchronization, reload and airport configuration actions. Auto mode controls have been removed from this popup without disabling vSID's own automatic SID assignment. The display uses published provider state where available; the LFPG taxi fallback is explicitly identified in its tooltip.
 
-Paris custom rules are always selected manually. See [Paris vSID Configuration](Paris-vSID-Configuration) for supported commands and provider requirements.
+Runway-driven automatic configuration is owned by vSID. Current vSMR reflects the provider's automatic state and can release an airport's manual override with Resume auto config. It never changes EuroScope's airport/runway selections. LFPG/LFPO/LFPB Linked/Unlinked, LFPN/LFPV/LFPT regional rules and LFOB's CDG West/East require their corresponding published rules. See [Paris vSID Configuration](Paris-vSID-Configuration) for current and legacy behavior.
 
 ## Verify the integration
 

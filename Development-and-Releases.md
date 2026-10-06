@@ -22,7 +22,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\vSMR\tests\run_tests.ps1
 
 ## Current validation status
 
-Release-input checks enforce consistent product versions, the reviewed hashes of all 160 maps, stable feature/group identities and an update policy that does not delete a bundled airport. LFPG's East and West arrow groups have been restored and are covered by the current inventory and regressions.
+Release-input checks are intended to enforce consistent product versions, reviewed hashes of all 160 maps, stable feature/group identities and an update policy that does not delete a bundled airport. The latest 18-map refresh must be reconciled with inventories/default baselines and regressions before final packaging; do not assume old fixtures validate new geometry.
+
+At the **2026-10-06** source snapshot (`main d298fe7`, `dev 0cf67b2`), Release/Win32 compilation succeeds and RDF/recent-airport tests pass, but the full native suite is **not green**: two LFPG assertions still expect 1,474 features/1,468 ungrouped features, whereas the current map has 1,476 features. A local run also reported an updater regression (`disabled auto-download does not report an already installed update`); reproduce and resolve it before claiming release validation. These are validation findings, not a reason to disable tests or silently change airport geometry.
 
 Run the complete native, browser and packaging regressions for the exact release commit. A previous development run is not a substitute for validating the final build. Do not disable tests to conceal a failure.
 
@@ -54,7 +56,7 @@ Only README.md and CHANGELOG.md remain as Markdown documents in the application 
 Before publishing 2.0.0:
 
 1. Keep product metadata, package parameters, AVISO inventory/policy and CI settings aligned at 2.0.0. The loader's own version remains 1.3.0 and runtime ABI remains 1.
-2. Finish the resource/dependency provenance review. As of 2026-09-29, the original GPL CPDLC sound is identified, but aircraft silhouettes, the timer alarm, aircraft dimensions, historical/local AVISO additions and the compiled bridge client shim still require evidence.
+2. Finish the resource/dependency provenance review. Checked on 2026-10-06: the original GPL CPDLC sound is identified, but aircraft silhouettes, the timer alarm, aircraft dimensions, historical/local AVISO additions and the compiled bridge client shim still require evidence.
 3. Run the complete required validation and inspect generated packages.
 4. Resolve every outstanding [bundled-asset provenance entry](https://github.com/IWantPizzaa/vSMR/blob/main/vSMR/data/Licenses/ASSET_PROVENANCE.txt).
 5. Build from a clean commit contained in main. Signing is optional; explicitly configured signer pins or `-RequireSignature` still enforce signing. Preserve the matching symbols archive for crash diagnosis.
@@ -74,3 +76,5 @@ See the [complete staging commands](https://github.com/IWantPizzaa/vSMR/blob/mai
 ## Documentation checks
 
 Keep wiki controls, token sources, screenshots and package instructions aligned with the release being described. The [2.0.0 notes](Release-2.0.0) distinguish release preparation from package availability. [Beta 6 notes](Beta-6-Release-Notes) are historical. Older screenshots are examples only; remove or replace any that show removed controls.
+
+The wiki is a separate Git repository (`https://github.com/IWantPizzaa/vSMR.wiki.git`). A documentation push does not modify application main/dev or publish a release/feed. Update the source snapshot in Home when branch availability changes; at this snapshot, the overlay-off RDF item and EGKK-history exclusion are only in dev.

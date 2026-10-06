@@ -34,9 +34,11 @@ The two window commands require a vSMR screen or an attached inset host. They do
 | Command | Effect |
 | --- | --- |
 | `.smr rdf on` | Enable the native RDF overlay and remember the setting. |
-| `.smr rdf off` | Disable the native RDF overlay and remember the setting. |
+| `.smr rdf off` | Hide the native RDF map overlay and remember the setting; on current dev, RDF list detection/reset stay active. |
 
 There is no `.smr rdf status` command. See [Native RDF](Native-RDF) for TrackAudio requirements.
+
+The RDF overlay-off list fix is dev-only at the [documented snapshot](Home); older/main builds still require the overlay enabled for list TX.
 
 ## First response to a problem
 
@@ -63,15 +65,24 @@ There is no `.smr rdf status` command. See [Native RDF](Native-RDF) for TrackAud
 | Profiles or an AVISO map fail to load | Check the active paths on [Control Center — Settings](Control-Center-Settings), then inspect [Profiles](Control-Center-Profiles) or [AVISO](Control-Center-AVISO). Restore only from a known backup. |
 | Aircraft are unexpectedly hidden | Check the active profile, mode statuses, requirements, altitude, and speed limits; see [Targets and Tags](Targets-and-Tags). |
 | RIMCAS or an inset behaves unexpectedly | Verify the active airport and configuration in [RIMCAS](RIMCAS) or [Insets](Insets) before changing data. |
+| LFPG arrows are hidden or change after a manual toggle | Check ARR and DEP runways, opposing-direction exclusions and `runway_group_visibility`. Manual choices remain until the source runway selection/rule changes; see [group visibility](Runway-Driven-Group-Visibility). |
+| AVISO inset tag clicks do nothing | Use a complete build containing the inset tag-action fix; check the painted field and configured action. Right-click background drag is panning, not a tag click. |
+| METAR shows only ICAO, wind and QNH | This is the expected smallest responsive layout. Resize for more detail; no manual Full/Compact/Mini selector remains. |
+| An open airport is not on the METAR page | Check Settings → METAR airports, title-bar arrows and the open AVISO views. Stations are deduplicated and may be on another page. |
+| Timers differ between AVISO and CoFrance | Use the same complete updated runtime for every view in one EuroScope session; countdowns are shared, not per-window. Separate EuroScope processes are separate sessions. |
+| vSID is Online but CONFIG buttons are unavailable | Online does not imply required rules/areas are published. Check the provider snapshot, supported airport and pending command. `NOT LOADED`/`MANUAL ONLY` describe automatic-configuration availability, not network connectivity. |
 | CDM, vSID or Ramp Agent values are empty | Check the bridge, compatible provider schemas and matching flight plan; see [Integrations](Integrations). Legacy AOBT/ATOT/AORT/event-booking tokens are currently empty by design. |
 | An aircraft disappears with Ready/TSAT/TOBT required | Check CDM-published data and mode requirements; missing data can filter the aircraft. |
 | A profile selection differs between ASRs | Active profiles are intentionally independent. Save each ASR; shared profile edits are a separate operation. |
 | A map/palette/group is missing | Check the selected source and current bundle. The source contains 160 maps; Real is airport-specific. LFPG provides separate East Arrows and West Arrows groups. |
-| Looking for PDC reminders, Auto runways or the vSID Auto mode button | Those vSMR controls were removed. Manual Hoppie workflows remain, and vSID's underlying automatic SID assignment is unaffected. |
+| Looking for PDC reminders, Auto runways or the vSID Auto mode button | Those controls were removed. Manual Hoppie remains; vSID owns automatic SID assignment and runway-driven configuration. Current vSMR displays config status and Resume auto config when supported. |
 | CPDLC/PDC or native RDF is unavailable | Follow the connection checks in [Datalink](Datalink) or [Native RDF](Native-RDF). |
+| RDF list TX stays blank | Configure vSMR RDF (width 2) and RDF reset, check TrackAudio/callsign/correlated target/ground-speed eligibility. Overlay-off operation requires the current dev fix; see [RDF list setup](Native-RDF#ground-aircraft-rdf-list-item). |
 | An update is blocked, deferred, or requests a manual loader update | Preserve diagnostics and check the installed package's release instructions. Per-file updates require loader 1.3.0 and the matching runtime/helper. Signing is optional unless explicitly required by that installation; failure to find a published channel manifest is separate from signature validation. |
 
 If antivirus quarantines a component, record the exact detection, verify the official release source, then re-extract and reinstall the complete package. Restoring one DLL can leave the loader, runtime, and data mismatched; do not create a broad exclusion simply to make it load.
+
+If EuroScope rewrites active airports/runways on connection, check **Set Active APT by Owned sector** in EuroScope itself. Neither vSMR map-group rules nor vSID-panel actions should be used to lock those selections. For CoFrance attachment, load vSMR before reopening the ASR; [Insets](Insets#cofrance-v2-hosting) explains the host boundary and rail recovery.
 
 ## Create a diagnostics report
 

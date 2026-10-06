@@ -20,6 +20,8 @@ Resolution presets do not resize this menu.
 
 Select the ICAO text and enter the intended four-letter airport. Right-click the field for up to **five recently opened airports**, kept for this screen's current session.
 
+Current **dev** excludes the EGKK startup fallback from this history, including a stale entry, without preventing EGKK from being selected normally. This exclusion is dev-only at the [documented snapshot](Home).
+
 Changing airport saves the outgoing live inset state and loads the new airport's map, groups, weather, runway/RIMCAS context and airport-keyed inset arrangement. It does not select another profile. The active airport belongs to this screen and is saved with its ASR.
 
 ## Mode
@@ -35,6 +37,8 @@ See [Modes](Control-Center-Modes).
 Groups appear in their configured order. A toggle affects both the main AVISO and this screen's AVISO inset.
 
 This visibility choice is per-radar and session-only; it does not rewrite the GeoJSON or another screen's visibility. Names and membership are configured under [Groups](Control-Center-Groups). Only groups actually present in the selected map are offered.
+
+Configured [runway-driven rules](Runway-Driven-Group-Visibility) apply at map load and when their source airport's ARR/DEP runway selection changes. You can still toggle a group manually: the choice remains until that source selection or the rule changes. LFPG defaults show East Arrows for 08/09 and West Arrows for 26/27; mixed or absent directions hide both.
 
 ## Insets and presets
 
@@ -60,7 +64,9 @@ See [Profiles](Control-Center-Profiles).
 
 One rail button opens two separate panels, each with its own connection state in the title.
 
-The vSID panel provides supported configuration, status, synchronization and reload actions. The Auto mode button and status row have been removed; vSID's underlying automatic SID assignment is unaffected. State comes from the provider; an older provider without the required snapshot can show Unknown. Paris selections are manual and are explained in [Paris vSID Configuration](Paris-vSID-Configuration).
+The vSID panel provides supported configuration, status, synchronization and reload actions. Current providers publish generic `rules`, `areas` and `autoconfig` snapshots: buttons reflect live rules, and the CONFIG heading shows automatic/manual/error state. **Resume auto config** releases an airport's manual override when offered. `CONFIG - NOT LOADED` means automatic configuration is not loaded; `CONFIG - MANUAL ONLY` means the airport is unmanaged by that automation.
+
+The removed **Auto mode** button controlled automatic SID assignment, not runway-driven configuration. SID assignment remains vSID's responsibility. Runway-driven configuration also belongs to vSID; vSMR never changes or locks EuroScope's runway selections. Older providers retain their compatible manual controls. See [Paris vSID Configuration](Paris-vSID-Configuration).
 
 The CPDLC panel provides Login, Password, Poll and Connect/Cancel/Disconnect. Credentials are saved, but the Hoppie connection starts disconnected when the plug-in loads. Login and Password are not editable while connecting/connected. The code is protected with Windows DPAPI; do not include it in screenshots or reports.
 
