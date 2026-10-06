@@ -6,7 +6,7 @@ vSMR reads TrackAudio's local feed for radio-direction cues and an optional Euro
 
 Enter `.smr rdf on` or `.smr rdf off`. The choice is remembered. Off hides the native overlay immediately; the receiver remains available rather than blocking the UI while waiting for a network worker to stop. On can restore an ongoing transmission.
 
-Control Center → Settings → **Native RDF** controls the same overlay setting. On current **dev**, list detection and acknowledgement are independent of this setting, including startup with RDF off. The overlay-off independence fix is not yet in `main` at the [documented snapshot](Home).
+Control Center → Settings → **Native RDF** controls the same overlay setting. In the current source, list detection and acknowledgement are independent of this setting, including startup with RDF off. This behavior is included in both main and dev at the [documented snapshot](Home).
 
 Ground-aircraft indications are suppressed in SRW according to the scene's airborne classification.
 
@@ -28,11 +28,11 @@ Left-click resets only that aircraft's local pending indication; it does not edi
 
 Ground eligibility follows the departure-tag speed threshold: a valid correlated target at no more than 50 kt. This is not a dedicated air/ground sensor. Unknown/controller callsigns, uncorrelated targets, airborne/high-speed aircraft and disconnected flight plans do not retain a pending indication. A TrackAudio reconnect clears live reception state but preserves known ground calls awaiting reset. Restarting/unloading vSMR clears the session.
 
-On **dev**, `.smr rdf off` leaves `TX`, blinking and reset active and does not clear pending calls. On the current **main** snapshot, the list item still requires Native RDF enabled. TrackAudio must remain available in either case.
+`.smr rdf off` leaves `TX`, blinking and reset active and does not clear pending calls. TrackAudio must remain available. Older builds that predate this fix still require Native RDF enabled for the list item.
 
 ## If TX stays empty
 
-Check the vSMR item and reset binding, TrackAudio's local feed, exact callsign matching, a correlated radar target and the speed threshold. For an older/main build, enable Native RDF or install a complete build containing the dev fix. A separate RDFPlugin is neither required for this item nor a substitute for the TrackAudio feed.
+Check the vSMR item and reset binding, TrackAudio's local feed, exact callsign matching, a correlated radar target and the speed threshold. For an older build without overlay-independent lists, enable Native RDF or install a complete build containing the fix. A separate RDFPlugin is neither required for this item nor a substitute for the TrackAudio feed.
 
 ## Avoid duplicate overlays
 

@@ -34,11 +34,11 @@ The two window commands require a vSMR screen or an attached inset host. They do
 | Command | Effect |
 | --- | --- |
 | `.smr rdf on` | Enable the native RDF overlay and remember the setting. |
-| `.smr rdf off` | Hide the native RDF map overlay and remember the setting; on current dev, RDF list detection/reset stay active. |
+| `.smr rdf off` | Hide the native RDF map overlay and remember the setting; RDF list detection/reset stay active. |
 
 There is no `.smr rdf status` command. See [Native RDF](Native-RDF) for TrackAudio requirements.
 
-The RDF overlay-off list fix is dev-only at the [documented snapshot](Home); older/main builds still require the overlay enabled for list TX.
+The RDF overlay-off list fix is included in both main and dev at the [documented snapshot](Home); older builds without this fix still require the overlay enabled for list TX.
 
 ## First response to a problem
 
@@ -77,7 +77,7 @@ The RDF overlay-off list fix is dev-only at the [documented snapshot](Home); old
 | A map/palette/group is missing | Check the selected source and current bundle. The source contains 160 maps; Real is airport-specific. LFPG provides separate East Arrows and West Arrows groups. |
 | Looking for PDC reminders, Auto runways or the vSID Auto mode button | Those controls were removed. Manual Hoppie remains; vSID owns automatic SID assignment and runway-driven configuration. Current vSMR displays config status and Resume auto config when supported. |
 | CPDLC/PDC or native RDF is unavailable | Follow the connection checks in [Datalink](Datalink) or [Native RDF](Native-RDF). |
-| RDF list TX stays blank | Configure vSMR RDF (width 2) and RDF reset, check TrackAudio/callsign/correlated target/ground-speed eligibility. Overlay-off operation requires the current dev fix; see [RDF list setup](Native-RDF#ground-aircraft-rdf-list-item). |
+| RDF list TX stays blank | Configure vSMR RDF (width 2) and RDF reset, check TrackAudio/callsign/correlated target/ground-speed eligibility. Older builds require the overlay enabled; current main/dev support overlay-off operation. See [RDF list setup](Native-RDF#ground-aircraft-rdf-list-item). |
 | An update is blocked, deferred, or requests a manual loader update | Preserve diagnostics and check the installed package's release instructions. Per-file updates require loader 1.3.0 and the matching runtime/helper. Signing is optional unless explicitly required by that installation; failure to find a published channel manifest is separate from signature validation. |
 
 If antivirus quarantines a component, record the exact detection, verify the official release source, then re-extract and reinstall the complete package. Restoring one DLL can leave the loader, runtime, and data mismatched; do not create a broad exclusion simply to make it load.

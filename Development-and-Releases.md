@@ -24,7 +24,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\vSMR\tests\run_tests.ps1
 
 Release-input checks are intended to enforce consistent product versions, reviewed hashes of all 160 maps, stable feature/group identities and an update policy that does not delete a bundled airport. The latest 18-map refresh must be reconciled with inventories/default baselines and regressions before final packaging; do not assume old fixtures validate new geometry.
 
-At the **2026-10-06** source snapshot (`main d298fe7`, `dev 0cf67b2`), Release/Win32 compilation succeeds and RDF/recent-airport tests pass, but the full native suite is **not green**: two LFPG assertions still expect 1,474 features/1,468 ungrouped features, whereas the current map has 1,476 features. A local run also reported an updater regression (`disabled auto-download does not report an already installed update`); reproduce and resolve it before claiming release validation. These are validation findings, not a reason to disable tests or silently change airport geometry.
+At the **2026-10-06** source snapshot (`main cb5557e`, `dev 0cf67b2`), both branches have the same application files. The latest Release/Win32 compilation succeeded and RDF/recent-airport tests passed, but the full native suite was **not green**: two LFPG assertions still expect 1,474 features/1,468 ungrouped features, whereas the current map has 1,476 features. A local run also reported an updater regression (`disabled auto-download does not report an already installed update`); reproduce and resolve it before claiming release validation. These are validation findings, not a reason to disable tests or silently change airport geometry.
 
 Run the complete native, browser and packaging regressions for the exact release commit. A previous development run is not a substitute for validating the final build. Do not disable tests to conceal a failure.
 
@@ -75,6 +75,6 @@ See the [complete staging commands](https://github.com/IWantPizzaa/vSMR/blob/mai
 
 ## Documentation checks
 
-Keep wiki controls, token sources, screenshots and package instructions aligned with the release being described. The [2.0.0 notes](Release-2.0.0) distinguish release preparation from package availability. [Beta 6 notes](Beta-6-Release-Notes) are historical. Older screenshots are examples only; remove or replace any that show removed controls.
+Keep wiki controls, token sources, screenshots and package instructions aligned with the source/package being described. Home records the source snapshot; the [project changelog](https://github.com/IWantPizzaa/vSMR/blob/main/CHANGELOG.md) maintains version history and [GitHub Releases](https://github.com/IWantPizzaa/vSMR/releases) lists published packages. Older screenshots are examples only; remove or replace any that show removed controls.
 
-The wiki is a separate Git repository (`https://github.com/IWantPizzaa/vSMR.wiki.git`). A documentation push does not modify application main/dev or publish a release/feed. Update the source snapshot in Home when branch availability changes; at this snapshot, the overlay-off RDF item and EGKK-history exclusion are only in dev.
+The wiki is a separate Git repository (`https://github.com/IWantPizzaa/vSMR.wiki.git`). A documentation push does not modify application main/dev or publish a release/feed. Update the source snapshot in Home when branch availability changes; the overlay-off RDF item and EGKK-history exclusion are now included in main.

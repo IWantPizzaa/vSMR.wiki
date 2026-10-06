@@ -2,7 +2,7 @@
 
 This manual describes the **2.0.0 release-preparation source**, including its current bundled data. The final package has not been published: outstanding resource/dependency permissions are listed under [Development and Releases](Development-and-Releases). Check the release notes for the package you actually install.
 
-Documentation checked on **2026-10-06** against `main` at [`d298fe7`](https://github.com/IWantPizzaa/vSMR/commit/d298fe76ebcad792d7bb7a20f3856e2be2a00473) and `dev` at [`0cf67b2`](https://github.com/IWantPizzaa/vSMR/commit/0cf67b2de0d7e7b35fb04118a51be8f64ba0ade4). At this snapshot, RDF list operation with the overlay off and exclusion of EGKK from recent airports are **dev-only fixes**; the other features below are also in main. Updating this wiki does not publish a package or an update feed.
+Documentation checked on **2026-10-06** against `main` at [`cb5557e`](https://github.com/IWantPizzaa/vSMR/commit/cb5557efdbd2f19423ddb9f4f7b8448f25fff1f0), which includes all changes in `dev` at `0cf67b2`. Both branches contain the same application files at this snapshot, including RDF list operation with the overlay off and exclusion of EGKK from recent airports. Updating code or this wiki does not publish a package or an update feed.
 
 vSMR is an airport surface-movement display for 32-bit EuroScope. It combines airport mapping, aircraft targets and tags, runway monitoring, inset tools, and optional controller integrations.
 
@@ -21,7 +21,7 @@ vSMR is an airport surface-movement display for 32-bit EuroScope. It combines ai
 - Optional CDM, Ramp Agent and vSID data through EuroScope Plugin Bridge; current vSID rules/areas/automatic-configuration snapshots drive the Runtime Menu.
 - Manual Hoppie CPDLC/PDC workflows, native TrackAudio RDF and an optional latched `TX` list item for ground aircraft.
 
-The former VACDM HTTP integration and automatic PDC/CDM reminder workflow are no longer available. See [2.0.0 Release Notes](Release-2.0.0) for current highlights; [Beta 6 Release Notes](Beta-6-Release-Notes) remain historical.
+The former VACDM HTTP integration and automatic PDC/CDM reminder workflow are no longer available. Detailed change history is maintained in the [project changelog](https://github.com/IWantPizzaa/vSMR/blob/main/CHANGELOG.md); package availability is listed on [GitHub Releases](https://github.com/IWantPizzaa/vSMR/releases).
 
 ## Manual contents
 

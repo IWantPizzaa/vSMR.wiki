@@ -20,7 +20,7 @@ Resolution presets do not resize this menu.
 
 Select the ICAO text and enter the intended four-letter airport. Right-click the field for up to **five recently opened airports**, kept for this screen's current session.
 
-Current **dev** excludes the EGKK startup fallback from this history, including a stale entry, without preventing EGKK from being selected normally. This exclusion is dev-only at the [documented snapshot](Home).
+The EGKK startup fallback is excluded from this history, including a stale entry, without preventing EGKK from being selected normally. This behavior is in both main and dev at the [documented snapshot](Home).
 
 Changing airport saves the outgoing live inset state and loads the new airport's map, groups, weather, runway/RIMCAS context and airport-keyed inset arrangement. It does not select another profile. The active airport belongs to this screen and is saved with its ASR.
 

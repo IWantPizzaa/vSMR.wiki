@@ -22,7 +22,7 @@ It scales AVISO label/line rendering and aircraft icons, trails, tags and their 
 
 **North indicator (rotated AVISO)** shows a compact compass when the actual map projection is not north-up, in main AVISO and insets including CoFrance. It hides when north is up. Drag it to reposition it; positions are saved in the ASR. The main compass remains beneath insets and does not intercept their clicks.
 
-**Native RDF** enables the TrackAudio-driven map overlay, using the same saved setting as `.smr rdf on` / `.smr rdf off`. Current **dev** keeps the [RDF list item](Native-RDF#ground-aircraft-rdf-list-item) active even when this checkbox is off; the current main snapshot still requires it enabled for the item.
+**Native RDF** enables the TrackAudio-driven map overlay, using the same saved setting as `.smr rdf on` / `.smr rdf off`. The [RDF list item](Native-RDF#ground-aircraft-rdf-list-item) remains active even when this checkbox is off, including startup with the overlay disabled. This fix is in both main and dev; older packages may still require the overlay enabled for the item.
 
 ## Update preferences
 
