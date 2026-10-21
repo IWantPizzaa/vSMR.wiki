@@ -1,8 +1,8 @@
 # vSMR 2.0
 
-This manual describes vSMR 2.0.1 and the current `dev` interface. The SRW handoff and radio-frequency fixes and the SRW/PDC label changes described here are development changes until included in a published package. Check the [release notes](https://github.com/IWantPizzaa/vSMR/releases) for the package you actually install.
+This manual describes vSMR 2.0.2. The SRW handoff and radio-frequency fixes, the SRW/PDC labels, and the timer audio update are available in the stable per-file update feed and the `next-airac` Sector-Files pack. Check the [release notes](https://github.com/IWantPizzaa/vSMR/releases) for separately published ZIP packages.
 
-Documentation refreshed on **2026-10-21** for `dev`, starting from published v2.0.1 source. A code or wiki push does not publish a package or update feed. Older screenshots show the labels and controls of the build in which they were captured; the written descriptions below cover the current development interface.
+Documentation refreshed on **2026-10-21** for the [2.0.2 source](https://github.com/IWantPizzaa/vSMR/commit/8607a5b383d5c5fcc3d7e4bc45d0c89f698afcdc). Older screenshots show the labels and controls of the build in which they were captured; the written descriptions below cover the current stable-feed interface.
 
 vSMR is an airport surface-movement display for 32-bit EuroScope. It combines airport mapping, aircraft targets and tags, runway monitoring, inset tools, and optional controller integrations.
 

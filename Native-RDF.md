@@ -3,13 +3,13 @@
 vSMR reads TrackAudio's local feed for radio-direction cues and an optional EuroScope **RDF** list item. TrackAudio must run on the same computer and publish the transmitting callsign and frequency. EuroScope must have that frequency open for reception (`RCV TXT` or `RCV VOICE`). Matching uses the channel frequency, including 8.33 kHz channels. A matching aircraft/flight plan is required; vSMR does not identify speakers from microphone audio alone.
 
 > [!NOTE]
-> Filtering `TX` and RDF rings by each instance's open RX frequencies is currently on `dev`; it is not part of published v2.0.1.
+> Filtering `TX` and RDF rings by each instance's open RX frequencies is included in the 2.0.2 stable feed and `next-airac` pack.
 
 ## Enable or disable
 
 Enter `.smr rdf on` or `.smr rdf off`. The choice is remembered. Off hides the native overlay immediately; the receiver remains available rather than blocking the UI while waiting for a network worker to stop. On can restore an ongoing transmission.
 
-Control Center → Settings → **Native RDF** controls the same overlay setting. List detection and acknowledgement are independent of this setting, including startup with RDF off. This behavior is included in v2.0.1 and current `dev` source.
+Control Center → Settings → **Native RDF** controls the same overlay setting. List detection and acknowledgement are independent of this setting, including startup with RDF off. This behavior remains available in 2.0.2.
 
 Ground-aircraft indications are suppressed in SRW according to the scene's airborne classification.
 

@@ -14,7 +14,7 @@ Runtime connection: changing the [active profile](Runtime-Menu#profile) loads a 
 
 The left list groups colors under **Tags**, **Targets**, **RIMCAS**, and **SRW**. Select a heading to collapse it and a row to edit it. Target rows depend on **Icon style**: NOVA exposes one target color, while Icon and Triangle expose departure and arrival colors.
 
-The **SRW** heading is currently on `dev`; published v2.0.1 may still show **SRW 1**.
+The **SRW** heading is included in the 2.0.2 stable feed and `next-airac` pack. Older 2.0.1 builds may show **SRW 1**.
 
 Ctrl-click selects multiple colors; Shift-click selects a range. **Select All** (or Ctrl+A with the list focused) selects the list's entries. **Reset** restores only the selected colors from bundled profile defaults after confirmation.
 

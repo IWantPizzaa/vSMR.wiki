@@ -3,7 +3,7 @@
 The native Runtime Menu is the compact control rail inside the EuroScope radar display. Use it for immediate choices; use the [Control Center](Control-Center) for reusable configuration.
 
 > [!NOTE]
-> The **SRW** and **PDC** labels below are currently on `dev`. The published v2.0.1 interface may still show **SRW 1** and **CPDLC**.
+> The **SRW** and **PDC** labels below are included in the 2.0.2 stable feed and `next-airac` pack. Older 2.0.1 builds may show **SRW 1** and **CPDLC**.
 
 | Control | Purpose |
 | --- | --- |

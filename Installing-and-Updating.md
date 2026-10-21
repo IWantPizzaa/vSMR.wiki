@@ -2,7 +2,7 @@
 
 This manual covers vSMR 2.0 installation and upgrades. Download links and update eligibility must be checked against the actual published package, not inferred from source version metadata. See [release preparation and validation](Development-and-Releases) and [GitHub Releases](https://github.com/IWantPizzaa/vSMR/releases).
 
-The current wiki also describes [changes being prepared on `dev`](Home). A wiki/code push does not install a new runtime or change the published feed; verify the version and contents of the package you actually install.
+The current wiki describes [the 2.0.2 stable feed and `next-airac` pack](Home). A wiki or source push alone does not install a new runtime; verify the version and contents of the package you actually install.
 
 ## Requirements
 

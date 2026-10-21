@@ -47,7 +47,7 @@ The exact clickable areas depend on the configured layout. The standard function
 | Left-click Ready Startup (RDY) | Invoke CDM's authoritative Ready Startup toggle |
 | Click target symbol | Rotate the tag anchor by 22.5 degrees |
 
-The SRW tag-background Assume/Handoff correction is currently on `dev`, not in published v2.0.1.
+The SRW tag-background Assume/Handoff correction is included in the 2.0.2 stable feed and `next-airac` pack.
 
 The ground-status menu offers **No Status** plus the applicable departure choices (**Startup**, **Push**, **Taxi**, **Line Up**, **Departure**) or arrival choices (**Taxi In**, **Parked**, **Arrival**).
 

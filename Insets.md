@@ -1,7 +1,7 @@
 vSMR provides four native inset windows: **AVISO**, **SRW**, **Weather**, and **Timer**. Insets provide secondary information and controls without leaving the EuroScope radar display.
 
 > [!NOTE]
-> The **SRW** name and corrected tag-background Assume/Handoff action are currently on `dev`. Published v2.0.1 may still show **SRW 1** and may not open the menu from that background.
+> The **SRW** name and corrected tag-background Assume/Handoff action are included in the 2.0.2 stable feed and `next-airac` pack. Older 2.0.1 builds may show **SRW 1** and may not open that menu.
 
 Open, hide, reset, and manage their layouts from [Runtime Menu → Insets](Runtime-Menu#insets-and-presets).
 

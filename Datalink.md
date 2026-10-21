@@ -3,7 +3,7 @@
 vSMR receives Hoppie CPDLC requests and lets controllers send manual messages and PDC clearances. Use the **PDC** panel opened by **Runtime Menu → vSID / PDC**, and the Datalink menu attached to an aircraft. PDC is the interface label; CPDLC remains the underlying datalink protocol.
 
 > [!NOTE]
-> The **PDC** panel label is currently on `dev`; published v2.0.1 may still label that same panel **CPDLC**.
+> The **PDC** panel label is included in the 2.0.2 stable feed and `next-airac` pack; older 2.0.1 builds may still show **CPDLC**.
 
 **The automatic PDC/CDM reminder workflow has been removed.** There is no reminder runner, Delay, Cooldown or Check now action, and no reminder-related requirement to configure a `.cdm` alias.
 

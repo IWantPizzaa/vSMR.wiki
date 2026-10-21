@@ -67,7 +67,7 @@ RDF list operation with the overlay off is included in v2.0.1; older builds with
 | RIMCAS or an inset behaves unexpectedly | Verify the active airport and configuration in [RIMCAS](RIMCAS) or [Insets](Insets) before changing data. |
 | LFPG arrows are hidden or change after a manual toggle | Check ARR and DEP runways, opposing-direction exclusions and `runway_group_visibility`. Manual choices remain until the source runway selection/rule changes; see [group visibility](Runway-Driven-Group-Visibility). |
 | AVISO inset tag clicks do nothing | Use a complete build containing the inset tag-action fix; check the painted field and configured action. Right-click background drag is panning, not a tag click. |
-| SRW Assume/Handoff does not open | Right-click the aircraft tag background rather than an editable field. The corrected SRW interaction is on `dev` until published in a complete package. |
+| SRW Assume/Handoff does not open | Right-click the aircraft tag background rather than an editable field. The corrected interaction is included in the 2.0.2 stable feed and `next-airac` pack. |
 | METAR shows only ICAO, wind and QNH | This is the expected smallest responsive layout. Resize for more detail; no manual Full/Compact/Mini selector remains. |
 | An open airport is not on the METAR page | Check Settings → METAR airports, title-bar arrows and the open AVISO views. Stations are deduplicated and may be on another page. |
 | Timers differ between AVISO and CoFrance | Use the same complete updated runtime for every view in one EuroScope session; countdowns are shared, not per-window. Separate EuroScope processes are separate sessions. |
