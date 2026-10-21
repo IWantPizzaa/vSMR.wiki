@@ -39,7 +39,9 @@ The `ready_startup` token displays RDY, red until CDM publishes ASRT and green a
 
 ## vSID controls
 
-Use Runtime Menu → vSID / CPDLC for supported status, synchronization, reload and airport configuration actions. Auto mode controls have been removed from this popup without disabling vSID's own automatic SID assignment. The display uses published provider state where available; the LFPG taxi fallback is explicitly identified in its tooltip.
+Use Runtime Menu → vSID / PDC for supported status, synchronization, reload and airport configuration actions. Auto mode controls have been removed from this popup without disabling vSID's own automatic SID assignment. The display uses published provider state where available; the LFPG taxi fallback is explicitly identified in its tooltip.
+
+The **PDC** panel label is currently on `dev`; published v2.0.1 may still show **CPDLC**.
 
 Runway-driven automatic configuration is owned by vSID. Current vSMR reflects the provider's automatic state and can release an airport's manual override with Resume auto config. It never changes EuroScope's airport/runway selections. LFPG/LFPO/LFPB Linked/Unlinked, LFPN/LFPV/LFPT regional rules and LFOB's CDG West/East require their corresponding published rules. See [Paris vSID Configuration](Paris-vSID-Configuration) for current and legacy behavior.
 

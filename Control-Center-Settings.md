@@ -6,7 +6,7 @@ The Settings page manages display options, data sources, updater preferences and
 
 ![Settings Display section with theme, resolution, METAR airports, north indicator and Native RDF](https://raw.githubusercontent.com/wiki/IWantPizzaa/vSMR/assets/screenshots/current-2026-10-06/control-center-display-settings.png)
 
-Captured directly in EuroScope on 2026-10-06. Only the Display section is shown to exclude personal file paths; checkbox states are examples, not required values.
+Captured directly in EuroScope on 2026-10-06. Only the Display section is shown to exclude personal file paths; checkbox states are examples, not required values. Any Show FPS control visible in this older screenshot has since been removed.
 
 **UI theme — Night/Day** changes the interface colors independently from the AVISO Dark/Light/Real palette. It affects the Control Center, Runtime Menu and themed inset presentation.
 
@@ -18,9 +18,9 @@ Captured directly in EuroScope on 2026-10-06. Only the Display section is shown 
 | 2K | 133% |
 | 4K | 200% |
 
-It scales AVISO label/line rendering and aircraft icons, trails, tags and their hit areas, including radar insets. It does **not** resize menus, the Control Center, inset borders/buttons, Weather, Timer or FPS text. Geographic coordinates and radar zoom are unchanged.
+It scales AVISO label/line rendering and aircraft icons, trails, tags and their hit areas, including radar insets. It does **not** resize menus, the Control Center, inset borders/buttons, Weather or Timer. Geographic coordinates and radar zoom are unchanged.
 
-**Show FPS** controls the screen's FPS overlay. UI theme and Show FPS are screen/ASR settings; resolution belongs to the shared profile.
+UI theme is a screen/ASR setting; resolution belongs to the shared profile.
 
 **METAR airports** selects **All open airports** or **One airport at a time**. Airports come from open AVISO views, including CoFrance insets. Title-bar arrows change page/station; detail adapts automatically, with no Full/Compact/Mini selector. This grouping choice is saved in the ASR. See [Weather](Insets#weather).
 

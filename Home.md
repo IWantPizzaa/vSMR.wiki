@@ -1,8 +1,8 @@
-# vSMR 2.0.0
+# vSMR 2.0
 
-This manual describes the **2.0.0 release-preparation source**, including its current bundled data. The final package has not been published: outstanding resource/dependency permissions are listed under [Development and Releases](Development-and-Releases). Check the release notes for the package you actually install.
+This manual describes vSMR 2.0.1 and the current `dev` interface. The SRW handoff and radio-frequency fixes and the SRW/PDC label changes described here are development changes until included in a published package. Check the [release notes](https://github.com/IWantPizzaa/vSMR/releases) for the package you actually install.
 
-Documentation checked on **2026-10-06** against `main` at [`cb5557e`](https://github.com/IWantPizzaa/vSMR/commit/cb5557efdbd2f19423ddb9f4f7b8448f25fff1f0), which includes all changes in `dev` at `0cf67b2`. Both branches contain the same application files at this snapshot, including RDF list operation with the overlay off and exclusion of EGKK from recent airports. Updating code or this wiki does not publish a package or an update feed.
+Documentation refreshed on **2026-10-21** for `dev`, starting from published v2.0.1 source. A code or wiki push does not publish a package or update feed. Older screenshots show the labels and controls of the build in which they were captured; the written descriptions below cover the current development interface.
 
 vSMR is an airport surface-movement display for 32-bit EuroScope. It combines airport mapping, aircraft targets and tags, runway monitoring, inset tools, and optional controller integrations.
 
@@ -20,10 +20,10 @@ Actual screenshot captured in EuroScope on 2026-10-06. This locally configured L
 - Independent active profiles for each ASR, reusable display modes, and airport-scoped inset presets.
 - Select All in multi-selection editors and confirmed, scoped Reset actions for selected styles and profile sections.
 - RIMCAS runway monitoring that follows EuroScope's active-airport runway selection.
-- AVISO, SRW 1, Weather and Timer insets on native vSMR and CoFrance v2. AVISO tag actions match the main view, and timer countdowns are shared across views.
+- AVISO, SRW, Weather and Timer insets on native vSMR and CoFrance v2. AVISO tag actions match the main view, SRW tag backgrounds open EuroScope's Assume/Handoff menu, and timer countdowns are shared across views.
 - Automatically sized METAR detail, down to ICAO/wind/QNH, with all-open-airports or single-airport selection and paging without enlarging snapped windows.
 - Optional CDM, Ramp Agent and vSID data through EuroScope Plugin Bridge; current vSID rules/areas/automatic-configuration snapshots drive the Runtime Menu.
-- Manual Hoppie CPDLC/PDC workflows, native TrackAudio RDF and an optional latched `TX` list item for ground aircraft.
+- Manual Hoppie PDC and message workflows over CPDLC, native TrackAudio RDF and an optional latched `TX` list item for ground aircraft heard on open RX frequencies.
 
 The former VACDM HTTP integration and automatic PDC/CDM reminder workflow are no longer available. Detailed change history is maintained in the [project changelog](https://github.com/IWantPizzaa/vSMR/blob/main/CHANGELOG.md); package availability is listed on [GitHub Releases](https://github.com/IWantPizzaa/vSMR/releases).
 
@@ -40,4 +40,4 @@ The former VACDM HTTP integration and automatic PDC/CDM reminder workflow are no
 - [Commands and Troubleshooting](Commands-and-Troubleshooting)
 - [Development and Releases](Development-and-Releases)
 
-Images under `current-2026-10-06` were captured directly from the installed vSMR 2.0.0 interface in EuroScope, not generated or recreated. They show example user configuration rather than mandatory/default values. Other retained screenshots are examples from earlier builds; current text descriptions take precedence when those differ.
+Images under `current-2026-10-06` were captured directly from the installed EuroScope interface, not generated or recreated. They show example user configuration and earlier labels rather than mandatory/default values. Other retained screenshots are examples from earlier builds; current text descriptions take precedence when those differ.

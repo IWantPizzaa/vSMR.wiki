@@ -1,4 +1,7 @@
-vSMR provides four native inset windows: **AVISO**, **SRW 1**, **Weather**, and **Timer**. Insets provide secondary information and controls without leaving the EuroScope radar display.
+vSMR provides four native inset windows: **AVISO**, **SRW**, **Weather**, and **Timer**. Insets provide secondary information and controls without leaving the EuroScope radar display.
+
+> [!NOTE]
+> The **SRW** name and corrected tag-background Assume/Handoff action are currently on `dev`. Published v2.0.1 may still show **SRW 1** and may not open the menu from that background.
 
 Open, hide, reset, and manage their layouts from [Runtime Menu → Insets](Runtime-Menu#insets-and-presets).
 
@@ -26,20 +29,20 @@ Left/right clicks on painted tag fields use the same actions as the main AVISO: 
 
 <br clear="left">
 
-## SRW 1
+## SRW
 
 <img src="assets/screenshots/Inset-SRW.png"
-     alt="SRW 1 inset showing runway geometry"
+     alt="SRW inset showing runway geometry"
      width="320"
      align="left">
 
-**SRW 1** is a focused surface-radar view. It uses the same captured target scene, profile colors, tag definitions, RIMCAS state, and AVISO palette as the main display.
+**SRW** is a focused surface-radar view. It uses the same captured target scene, profile colors, tag definitions, RIMCAS state, and AVISO palette as the main display.
 
 When the window is floating, select **F** in its title bar to choose the altitude filter. Values run from `500` to `9500`, plus `UNL` and the current EuroScope transition altitude.
 
 If traffic is missing, check this filter and the active [mode's altitude and speed limits](Control-Center-Modes#limits-and-visible-statuses).
 
-Right-clicking an SRW tag background opens EuroScope's Assume/Handoff interaction.
+Right-click an aircraft tag's background to open EuroScope's Assume/Handoff menu and take or transfer the aircraft. A tag-field action keeps its configured behavior.
 
 Configure target presentation on [Control Center - Display](Control-Center-Display) and runway alerts on [Control Center - Alerts](Control-Center-Alerts).
 
@@ -83,7 +86,7 @@ Actual idle Timer captured in EuroScope on 2026-10-06, at native pixel size. No 
 
 The four countdowns are **shared by every vSMR/CoFrance view in the same EuroScope plug-in session**, not copied per window. Starting/resetting a cell updates all visible timer windows. Closing or switching views does not reset it, and expiration produces one shared alarm rather than one alarm per view. Restarting/unloading the plug-in starts a new timer session.
 
-The entire Timer follows the Settings Night/Day theme, including running, hover and expired states, without resetting countdowns. Timer and CPDLC audio have embedded fallbacks if their external WAV files are missing or cannot be played; Windows volume/mute and the selected output device still apply.
+The entire Timer follows the Settings Night/Day theme, including running, hover and expired states, without resetting countdowns. Timer and PDC notification audio have embedded fallbacks if their external WAV files are missing or cannot be played; Windows volume/mute and the selected output device still apply.
 
 Unlike the other insets, Timer has a fixed compact size. It can be positioned against an edge or corner but does not use the resizable map-style layout.
 
@@ -113,7 +116,7 @@ After arranging the insets, select **Save current** from [Runtime Menu → Inset
 
 Load vSMR together with CoFrance, then reopen the CoFrance ASR so the geo-referenced **CoFrance radar display** is attached. The vSMR rail opens expanded on a new host: choose an airport and enable windows under Insets. If needed, `.smr insets` restores/recenters the rail on attached hosts and reports attachment/refresh status; it cannot attach a screen created before vSMR was loaded.
 
-CoFrance retains its main map, targets and tools. vSMR supplies its inset views and runtime rail; it does not paint its main AVISO, main targets/tags, RDF, RIMCAS panels or FPS overlay over CoFrance. AVISO inset tags remain interactive. Main/inset linked movement and presets that recenter CoFrance's main map are not supported. Test with a backup ASR before live use, and save the ASR to retain vSMR inset state.
+CoFrance retains its main map, targets and tools. vSMR supplies its inset views and runtime rail; it does not paint its main AVISO, main targets/tags, RDF or RIMCAS panels over CoFrance. AVISO inset tags remain interactive. Main/inset linked movement and presets that recenter CoFrance's main map are not supported. Test with a backup ASR before live use, and save the ASR to retain vSMR inset state.
 
 Wheel zoom and resizing use the inset's hit area; leaving a resize/move handle restores the host cursor. If the rail or controls are missing, reopen the ASR, run `.smr insets` and export `.smr diagnostics`.
 

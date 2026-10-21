@@ -14,7 +14,7 @@ Captured directly in EuroScope on 2026-10-06; the selected profile colors are ex
 | [Groups](Control-Center-Groups) | AVISO content groups |
 | [Modes](Control-Center-Modes) | Requirements, limits and visible target states |
 | [Profiles](Control-Center-Profiles) | Manage definitions and select this screen's active profile |
-| [Settings](Control-Center-Settings) | UI theme, rendering resolution, FPS, sources, updates and recovery |
+| [Settings](Control-Center-Settings) | UI theme, rendering resolution, sources, updates and recovery |
 
 Display has Colors, Icons, Tags and Rules tabs; AVISO has Geometry and Text. Focused tab bars support Left/Right and Home/End. Delayed tooltips explain controls.
 
@@ -60,7 +60,7 @@ Use these scoped buttons for a local correction; Settings → **Bundled defaults
 
 ## Operational controls
 
-The Runtime Menu selects airport, mode and profile, toggles map groups/insets, manages inset presets and opens the vSID/CPDLC panels. See [Runtime Menu](Runtime-Menu).
+The Runtime Menu selects airport, mode and profile, toggles map groups/insets, manages inset presets and opens the vSID/PDC panels. See [Runtime Menu](Runtime-Menu).
 
 Resolution presets change AVISO and aircraft rendering only; the Control Center and menu dimensions stay unchanged.
 

@@ -1,6 +1,6 @@
 # Development and Releases
 
-This page describes the 2.0.0 release-preparation source. End users should install a complete published package, not a raw source checkout. Source version metadata does not mean that the final release is available.
+This page describes how to build and validate vSMR 2.0 source. End users should install a complete published package, not a raw source checkout. Source version metadata does not mean that a new development change is available in the release or update feed.
 
 ## Build
 
@@ -22,9 +22,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\vSMR\tests\run_tests.ps1
 
 ## Current validation status
 
-Release-input checks are intended to enforce consistent product versions, reviewed hashes of all 160 maps, stable feature/group identities and an update policy that does not delete a bundled airport. The latest 18-map refresh must be reconciled with inventories/default baselines and regressions before final packaging; do not assume old fixtures validate new geometry.
-
-At the **2026-10-06** source snapshot (`main cb5557e`, `dev 0cf67b2`), both branches have the same application files. The latest Release/Win32 compilation succeeded and RDF/recent-airport tests passed, but the full native suite was **not green**: two LFPG assertions still expect 1,474 features/1,468 ungrouped features, whereas the current map has 1,476 features. A local run also reported an updater regression (`disabled auto-download does not report an already installed update`); reproduce and resolve it before claiming release validation. These are validation findings, not a reason to disable tests or silently change airport geometry.
+Release-input checks enforce consistent product versions, reviewed hashes of the bundled GeoJSON inventory (160 airport maps and the separate LFPO works variant), stable feature/group identities and an update policy that does not delete a bundled airport. Re-run the inventory/default generation and regressions whenever AVISO data changes; old fixtures do not validate new geometry.
 
 Run the complete native, browser and packaging regressions for the exact release commit. A previous development run is not a substitute for validating the final build. Do not disable tests to conceal a failure.
 
@@ -49,21 +47,19 @@ These are source renames, not instructions to rename installed files. The legacy
 
 Keep includes, project entries, generators and tests aligned when renaming files. The regression suite includes `test_file_naming.ps1` and `test_distribution_assets.ps1`. Source naming conventions are maintained in [README](https://github.com/IWantPizzaa/vSMR/blob/main/README.md#generated-files-and-cleanup).
 
-Only README.md and CHANGELOG.md remain as Markdown documents in the application repository. This separate wiki continues to hold the detailed manual. Bundled notices are [DEPENDENCIES.txt](https://github.com/IWantPizzaa/vSMR/blob/main/vSMR/data/Licenses/DEPENDENCIES.txt) and [ASSET_PROVENANCE.txt](https://github.com/IWantPizzaa/vSMR/blob/main/vSMR/data/Licenses/ASSET_PROVENANCE.txt).
+The application repository contains [README.md](https://github.com/IWantPizzaa/vSMR/blob/main/README.md), [CHANGELOG.md](https://github.com/IWantPizzaa/vSMR/blob/main/CHANGELOG.md), and technical notes under [`docs/`](https://github.com/IWantPizzaa/vSMR/tree/main/docs). This separate wiki holds the detailed user manual. Bundled license and dependency notices are under [`vSMR/data/Licenses/`](https://github.com/IWantPizzaa/vSMR/tree/main/vSMR/data/Licenses).
 
 ## Release preparation
 
-Before publishing 2.0.0:
+Before publishing a new version:
 
-1. Keep product metadata, package parameters, AVISO inventory/policy and CI settings aligned at 2.0.0. The loader's own version remains 1.3.0 and runtime ABI remains 1.
-2. Finish the resource/dependency provenance review. Checked on 2026-10-06: the original GPL CPDLC sound is identified, but aircraft silhouettes, the timer alarm, aircraft dimensions, historical/local AVISO additions and the compiled bridge client shim still require evidence.
-3. Run the complete required validation and inspect generated packages.
-4. Resolve every outstanding [bundled-asset provenance entry](https://github.com/IWantPizzaa/vSMR/blob/main/vSMR/data/Licenses/ASSET_PROVENANCE.txt).
-5. Build from a clean commit contained in main. Signing is optional; explicitly configured signer pins or `-RequireSignature` still enforce signing. Preserve the matching symbols archive for crash diagnosis.
-6. Set the changelog date only when publication is unblocked, create tag `v2.0.0`, and publish a non-prerelease GitHub release with the complete Win32 ZIP and matching ZIP update manifest.
-7. Publish the separately generated per-file stable feed from the same source. A push to main or a GitHub release alone does not publish that feed.
+1. Keep product metadata, package parameters, AVISO inventory/policy and CI settings aligned with the version being released. Loader version and runtime ABI are versioned separately.
+2. Run the complete required validation and inspect the generated Win32 package and its bundled license notices.
+3. Build from a clean commit contained in main. Signing is optional; explicitly configured signer pins or `-RequireSignature` still enforce signing. Preserve the matching symbols archive for crash diagnosis.
+4. Set the changelog date, create the matching tag, and publish the release with the complete Win32 ZIP and its update metadata.
+5. Publish the separately generated per-file stable feed from the same source. A push to main or a GitHub release alone does not publish that feed.
 
-The packager is fail-closed. Explicit non-publishable validation packages are not production releases and must not be used to bypass outstanding provenance or explicitly required signing checks. Until the permissions above are resolved, leave the release as a draft and do not publish a tag or stable feed.
+The packager is fail-closed. Explicit non-publishable validation packages are not production releases and must not be used to bypass required validation or signing checks.
 
 ## Per-file feed generation
 
@@ -77,4 +73,4 @@ See the [complete staging commands](https://github.com/IWantPizzaa/vSMR/blob/mai
 
 Keep wiki controls, token sources, screenshots and package instructions aligned with the source/package being described. Home records the source snapshot; the [project changelog](https://github.com/IWantPizzaa/vSMR/blob/main/CHANGELOG.md) maintains version history and [GitHub Releases](https://github.com/IWantPizzaa/vSMR/releases) lists published packages. Older screenshots are examples only; remove or replace any that show removed controls.
 
-The wiki is a separate Git repository (`https://github.com/IWantPizzaa/vSMR.wiki.git`). A documentation push does not modify application main/dev or publish a release/feed. Update the source snapshot in Home when branch availability changes; the overlay-off RDF item and EGKK-history exclusion are now included in main.
+The wiki is a separate Git repository (`https://github.com/IWantPizzaa/vSMR.wiki.git`). A documentation push does not modify application main/dev or publish a release/feed. Update the [Home](Home) page's development-versus-release status when those changes become available in a published package.

@@ -2,17 +2,20 @@
 
 The native Runtime Menu is the compact control rail inside the EuroScope radar display. Use it for immediate choices; use the [Control Center](Control-Center) for reusable configuration.
 
+> [!NOTE]
+> The **SRW** and **PDC** labels below are currently on `dev`. The published v2.0.1 interface may still show **SRW 1** and **CPDLC**.
+
 | Control | Purpose |
 | --- | --- |
 | Airport ICAO | Set this radar screen's active airport; right-click for recent airports |
 | Mode | Select a display mode in the active profile |
 | Groups | Show/hide the active airport's AVISO groups for this screen's session |
-| Insets | Operate AVISO, SRW 1, Weather, Timer and airport presets |
+| Insets | Operate AVISO, SRW, Weather, Timer and airport presets |
 | Profile | Select this radar screen's active profile |
-| vSID / CPDLC | Open the separate vSID and CPDLC panels together |
+| vSID / PDC | Open the separate vSID and PDC panels together |
 | Open Control Center | Open or raise the configuration window |
 
-Select the same rail button again to close its popup, or another button to switch. **Runtime popups no longer have header close buttons.** Moving the rail or selecting another EuroScope screen object also closes the popup. Rail placement and minimized state are saved in the ASR.
+Select the same rail button again to close its popup, or another button to switch. **Runtime popups no longer have header close buttons.** Moving the rail or selecting another EuroScope screen object also closes the popup. Rail position is shared across ASRs; other screen-specific choices still follow their own ASR.
 
 Resolution presets do not resize this menu.
 
@@ -42,7 +45,7 @@ Configured [runway-driven rules](Runway-Driven-Group-Visibility) apply at map lo
 
 ## Insets and presets
 
-Use the eye controls to show/hide AVISO, SRW 1, Weather and Timer. The rail dots indicate visible insets. Reset restores an inset's placement/view while preserving its visibility.
+Use the eye controls to show/hide AVISO, SRW, Weather and Timer. The rail dots indicate visible insets. Reset is available for AVISO and SRW placement/view and preserves their visibility.
 
 Presets belong to the active airport and are stored in the Profiles source. Save current records an arrangement; load it to verify the result. The selected preset and live inset state belong to the radar screen's ASR. **No preset** clears the active preset/linked-view state and hides the insets.
 
@@ -60,7 +63,7 @@ A profile supplies symbols, trails, tags, colors, rules, modes and alert setting
 
 See [Profiles](Control-Center-Profiles).
 
-## vSID / CPDLC
+## vSID / PDC
 
 One rail button opens two separate panels, each with its own connection state in the title.
 
@@ -68,7 +71,7 @@ The vSID panel provides supported configuration, status, synchronization and rel
 
 The removed **Auto mode** button controlled automatic SID assignment, not runway-driven configuration. SID assignment remains vSID's responsibility. Runway-driven configuration also belongs to vSID; vSMR never changes or locks EuroScope's runway selections. Older providers retain their compatible manual controls. See [Paris vSID Configuration](Paris-vSID-Configuration).
 
-The CPDLC panel provides Login, Password, Poll and Connect/Cancel/Disconnect. Credentials are saved, but the Hoppie connection starts disconnected when the plug-in loads. Login and Password are not editable while connecting/connected. The code is protected with Windows DPAPI; do not include it in screenshots or reports.
+The PDC panel provides Login, Password, Poll and Connect/Cancel/Disconnect for Hoppie CPDLC. Credentials are saved, but the Hoppie connection starts disconnected when the plug-in loads. Login and Password are not editable while connecting/connected. The code is protected with Windows DPAPI; do not include it in screenshots or reports.
 
 **There are no Delay, Cooldown, Run/Stop or Check now reminder controls.** See [Datalink](Datalink) for manual aircraft messages and PDC composition.
 

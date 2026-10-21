@@ -1,8 +1,8 @@
 # Installing and Updating
 
-This manual covers the **2.0.0 release-preparation source**. Download links and update eligibility must be checked against the actual published package, not inferred from source version metadata. See [release preparation and validation](Development-and-Releases) and [GitHub Releases](https://github.com/IWantPizzaa/vSMR/releases).
+This manual covers vSMR 2.0 installation and upgrades. Download links and update eligibility must be checked against the actual published package, not inferred from source version metadata. See [release preparation and validation](Development-and-Releases) and [GitHub Releases](https://github.com/IWantPizzaa/vSMR/releases).
 
-The current wiki describes main, including all dev changes at the [2026-10-06 source snapshot](Home). A wiki/code push does not install a new runtime or change the published feed; verify the version and contents of the package you actually install.
+The current wiki also describes [changes being prepared on `dev`](Home). A wiki/code push does not install a new runtime or change the published feed; verify the version and contents of the package you actually install.
 
 ## Requirements
 

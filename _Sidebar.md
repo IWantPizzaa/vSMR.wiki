@@ -1,4 +1,4 @@
-## vSMR 2.0.0
+## vSMR 2.0
 
 **Start here**
 

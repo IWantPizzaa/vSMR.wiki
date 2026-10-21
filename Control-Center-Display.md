@@ -12,7 +12,9 @@ Runtime connection: changing the [active profile](Runtime-Menu#profile) loads a 
 
 ![Color list and selected profile color, including Select All and scoped Reset](https://raw.githubusercontent.com/wiki/IWantPizzaa/vSMR/assets/screenshots/current-2026-10-06/control-center-colors.png)
 
-The left list groups colors under **Tags**, **Targets**, **RIMCAS**, and **SRW 1**. Select a heading to collapse it and a row to edit it. Target rows depend on **Icon style**: NOVA exposes one target color, while Icon and Triangle expose departure and arrival colors.
+The left list groups colors under **Tags**, **Targets**, **RIMCAS**, and **SRW**. Select a heading to collapse it and a row to edit it. Target rows depend on **Icon style**: NOVA exposes one target color, while Icon and Triangle expose departure and arrival colors.
+
+The **SRW** heading is currently on `dev`; published v2.0.1 may still show **SRW 1**.
 
 Ctrl-click selects multiple colors; Shift-click selects a range. **Select All** (or Ctrl+A with the list focused) selects the list's entries. **Reset** restores only the selected colors from bundled profile defaults after confirmation.
 

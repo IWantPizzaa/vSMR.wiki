@@ -1,6 +1,6 @@
 # Commands and troubleshooting
 
-Enter vSMR commands in EuroScope's command/message bar. Commands are case-insensitive. Routine airport, profile, mode, AVISO, RIMCAS, inset, CPDLC, and PDC tasks belong in the [Runtime Menu](Runtime-Menu) or [Control Center](Control-Center); the command set is intentionally small.
+Enter vSMR commands in EuroScope's command/message bar. Commands are case-insensitive. Routine airport, profile, mode, AVISO, RIMCAS, inset and PDC tasks belong in the [Runtime Menu](Runtime-Menu) or [Control Center](Control-Center); the command set is intentionally small.
 
 ## Supported commands
 
@@ -38,7 +38,7 @@ The two window commands require a vSMR screen or an attached inset host. They do
 
 There is no `.smr rdf status` command. See [Native RDF](Native-RDF) for TrackAudio requirements.
 
-The RDF overlay-off list fix is included in both main and dev at the [documented snapshot](Home); older builds without this fix still require the overlay enabled for list TX.
+RDF list operation with the overlay off is included in v2.0.1; older builds without this fix may require the overlay enabled for list TX.
 
 ## First response to a problem
 
@@ -67,6 +67,7 @@ The RDF overlay-off list fix is included in both main and dev at the [documented
 | RIMCAS or an inset behaves unexpectedly | Verify the active airport and configuration in [RIMCAS](RIMCAS) or [Insets](Insets) before changing data. |
 | LFPG arrows are hidden or change after a manual toggle | Check ARR and DEP runways, opposing-direction exclusions and `runway_group_visibility`. Manual choices remain until the source runway selection/rule changes; see [group visibility](Runway-Driven-Group-Visibility). |
 | AVISO inset tag clicks do nothing | Use a complete build containing the inset tag-action fix; check the painted field and configured action. Right-click background drag is panning, not a tag click. |
+| SRW Assume/Handoff does not open | Right-click the aircraft tag background rather than an editable field. The corrected SRW interaction is on `dev` until published in a complete package. |
 | METAR shows only ICAO, wind and QNH | This is the expected smallest responsive layout. Resize for more detail; no manual Full/Compact/Mini selector remains. |
 | An open airport is not on the METAR page | Check Settings → METAR airports, title-bar arrows and the open AVISO views. Stations are deduplicated and may be on another page. |
 | Timers differ between AVISO and CoFrance | Use the same complete updated runtime for every view in one EuroScope session; countdowns are shared, not per-window. Separate EuroScope processes are separate sessions. |
@@ -76,8 +77,8 @@ The RDF overlay-off list fix is included in both main and dev at the [documented
 | A profile selection differs between ASRs | Active profiles are intentionally independent. Save each ASR; shared profile edits are a separate operation. |
 | A map/palette/group is missing | Check the selected source and current bundle. The source contains 160 maps; Real is airport-specific. LFPG provides separate East Arrows and West Arrows groups. |
 | Looking for PDC reminders, Auto runways or the vSID Auto mode button | Those controls were removed. Manual Hoppie remains; vSID owns automatic SID assignment and runway-driven configuration. Current vSMR displays config status and Resume auto config when supported. |
-| CPDLC/PDC or native RDF is unavailable | Follow the connection checks in [Datalink](Datalink) or [Native RDF](Native-RDF). |
-| RDF list TX stays blank | Configure vSMR RDF (width 2) and RDF reset, check TrackAudio/callsign/correlated target/ground-speed eligibility. Older builds require the overlay enabled; current main/dev support overlay-off operation. See [RDF list setup](Native-RDF#ground-aircraft-rdf-list-item). |
+| PDC or native RDF is unavailable | Follow the connection checks in [Datalink](Datalink) or [Native RDF](Native-RDF). |
+| RDF list TX stays blank | Configure vSMR RDF (width 2) and RDF reset. On `dev`, check that the aircraft transmits on a frequency open for reception (`RCV TXT` or `RCV VOICE`) in this EuroScope instance, then check TrackAudio/callsign/correlated target/ground-speed eligibility. Older builds require the overlay enabled; current main/dev support overlay-off operation. See [RDF list setup](Native-RDF#ground-aircraft-rdf-list-item). |
 | An update is blocked, deferred, or requests a manual loader update | Preserve diagnostics and check the installed package's release instructions. Per-file updates require loader 1.3.0 and the matching runtime/helper. Signing is optional unless explicitly required by that installation; failure to find a published channel manifest is separate from signature validation. |
 
 If antivirus quarantines a component, record the exact detection, verify the official release source, then re-extract and reinstall the complete package. Restoring one DLL can leave the loader, runtime, and data mismatched; do not create a broad exclusion simply to make it load.

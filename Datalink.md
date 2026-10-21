@@ -1,6 +1,9 @@
 # Datalink
 
-vSMR receives Hoppie CPDLC requests and lets controllers send manual messages and PDC clearances. Use the CPDLC panel opened by **Runtime Menu → vSID / CPDLC**, and the Datalink menu attached to an aircraft.
+vSMR receives Hoppie CPDLC requests and lets controllers send manual messages and PDC clearances. Use the **PDC** panel opened by **Runtime Menu → vSID / PDC**, and the Datalink menu attached to an aircraft. PDC is the interface label; CPDLC remains the underlying datalink protocol.
+
+> [!NOTE]
+> The **PDC** panel label is currently on `dev`; published v2.0.1 may still label that same panel **CPDLC**.
 
 **The automatic PDC/CDM reminder workflow has been removed.** There is no reminder runner, Delay, Cooldown or Check now action, and no reminder-related requirement to configure a `.cdm` alias.
 
@@ -12,8 +15,8 @@ You need a Hoppie logon code, controller login callsign, the correct active airp
 
 ## Connect to Hoppie
 
-1. Open Runtime Menu → vSID / CPDLC.
-2. Enter Login and Password (the Hoppie logon code) in the CPDLC panel.
+1. Open Runtime Menu → vSID / PDC.
+2. Enter Login and Password (the Hoppie logon code) in the PDC panel.
 3. Select Connect and check the published connection state.
 
 The connection action becomes Cancel while connecting and Disconnect when connected. Poll requests messages once while connected. Normal connected operation polls automatically.
@@ -37,7 +40,7 @@ If necessary, add vSMR's Datalink clearance list item and Datalink menu function
 
 ## Compose a PDC
 
-Select Confirm, then verify callsign, aircraft type, origin, destination, runway, SID, initial climb, squawk, next frequency, TSAT/CTOT, pilot request and any additional text before sending.
+Select Confirm, then verify callsign, aircraft type, origin, destination, runway, SID, initial climb, squawk, next frequency, TSAT/CTOT, pilot request and any additional text before sending. When TOBT is missing, the message shortcut fills the additional message with `CONFIRM TOBT AT VATS.IM/VDGS`; review the text before sending.
 
 The PDC and message composers use the standard vSMR title bar and compact fields. Editable values have light-grey backgrounds; read-only information is dark grey with muted text. Pilot request and additional message use full-height fields. The title-bar X performs the same action as Cancel and does not send a message.
 

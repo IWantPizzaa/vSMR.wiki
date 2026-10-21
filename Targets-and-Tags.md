@@ -36,6 +36,7 @@ The exact clickable areas depend on the configured layout. The standard function
 | --- | --- |
 | Left-click callsign or ground status | Open **vSMR ground status** |
 | Right-click callsign | Open EuroScope handoff |
+| Right-click an SRW tag background | Open EuroScope's Assume/Handoff menu, including when no field is under the pointer |
 | Middle-click callsign | Open the communication popup |
 | Right-click flight-plan item | Open the flight-plan dialog |
 | Right-click runway or SID | Open its selector |
@@ -45,6 +46,8 @@ The exact clickable areas depend on the configured layout. The standard function
 | Click clearance item | Toggle clearance |
 | Left-click Ready Startup (RDY) | Invoke CDM's authoritative Ready Startup toggle |
 | Click target symbol | Rotate the tag anchor by 22.5 degrees |
+
+The SRW tag-background Assume/Handoff correction is currently on `dev`, not in published v2.0.1.
 
 The ground-status menu offers **No Status** plus the applicable departure choices (**Startup**, **Push**, **Taxi**, **Line Up**, **Departure**) or arrival choices (**Taxi In**, **Parked**, **Arrival**).
 
@@ -62,4 +65,4 @@ Normal/detailed hover tags and interactive fields also work in AVISO/SRW insets.
 
 Past-position dots/rings and their strokes follow the **rendered aircraft icon size**, including zoom limits, resolution scaling and icon fallback, instead of retaining a fixed pixel size. This applies to main AVISO, AVISO/CoFrance insets and SRW; configured sample counts, spacing and fading are unchanged.
 
-The optional EuroScope **RDF** list item displays latched blinking `TX` for ground speakers. It is separate from the custom tag-token syntax; use the [RDF setup and reset instructions](Native-RDF#ground-aircraft-rdf-list-item).
+The optional EuroScope **RDF** list item displays latched blinking `TX` for ground speakers heard on an open RX frequency. It is separate from the custom tag-token syntax; use the [RDF setup and reset instructions](Native-RDF#ground-aircraft-rdf-list-item).
