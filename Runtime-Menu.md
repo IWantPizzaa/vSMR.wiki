@@ -23,9 +23,11 @@ Resolution presets do not resize this menu.
 
 Select the ICAO text and enter the intended four-letter airport. Right-click the field for up to **five recently opened airports**, kept for this screen's current session.
 
-The EGKK startup fallback is excluded from this history, including a stale entry, without preventing EGKK from being selected normally. This behavior is in both main and dev at the [documented snapshot](Home).
+The EGKK startup fallback is excluded from this history, including a stale entry, without preventing EGKK from being selected normally. PDC uses the airport selected here, rather than substituting the connected controller's ICAO; verify the selected airport before sending a clearance.
 
 Changing airport saves the outgoing live inset state and loads the new airport's map, groups, weather, runway/RIMCAS context and airport-keyed inset arrangement. It does not select another profile. The active airport belongs to this screen and is saved with its ASR.
+
+Settings offers **Keep AVISO window placement**: when enabled, an AVISO window stays at the same screen position and size while its map recenters on the newly selected airport. See [Settings](Control-Center-Settings#display).
 
 ## Mode
 

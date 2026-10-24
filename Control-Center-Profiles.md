@@ -14,6 +14,8 @@ Activating a profile changes **this screen**, not all open screens. For example,
 
 Bundled airport profiles are named **LFPG**, **LFMN** and **LFBO / LFLL**. The old Custom prefix was removed from airport names; Default and the numbered Custom profiles remain.
 
+In 2.0.4, LFPG's bundled custom profile includes `ready_startup` in detailed tags for **Startup** and **Default** status. The displayed Ready Startup state still comes from the CDM bridge; see [Datalink](Datalink#cdm-and-ready-startup).
+
 Definitions and the Profiles source remain shared. Saving an edit or reloading the source can update shared definitions without replacing other ASRs' active-profile names. If a selected profile disappears, the screen falls back to Default, or the first available profile when Default is absent.
 
 Display modes and their active-mode choice remain part of a profile. Independent ASR profile selection does not create independent copies of that profile's modes.

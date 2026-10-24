@@ -6,7 +6,7 @@ These screenshots were captured directly in EuroScope on 2026-10-06; the selecte
 
 ## Palettes and shared content
 
-Choose **Dark**, **Light** or **Real** where available. Unavailable choices are disabled; airport changes select a valid fallback. All 160 currently bundled maps provide Dark/Light; LFBO, LFLL, LFML, LFMN, LFPG, LFPO and LFSB also provide Real. LFBO and LFLL have screenshot-inspired palettes and a shared LFBO / LFLL profile.
+Choose **Dark**, **Light** or **Real** where available. Unavailable choices are disabled; airport changes select a valid fallback. The 161 bundled GeoJSON files include the alternative LFPO works map. New views default to Light, except LFMN, LFML and LFPO, which default to Real; saved selections remain in effect. LFBO, LFLL, LFML, LFMN, LFPG, LFPO and LFSB provide Real. LFBO and LFLL have screenshot-inspired palettes and a shared LFBO / LFLL profile.
 
 LFBO Real uses a uniform slate-grey ground fill with fine grass/surface boundaries, lighter buildings and stand-label colors distinguishing north/south/runway-facing pushbacks. LFLL Real includes detailed surface markings and a separate **Runway distance labels** group for nine distance labels. LFSB Real uses dark blue-grey ground, grey-violet runways/buildings, green taxiway labels and muted yellow stands; both runways remain the same neutral color. LFSB paved/runway polygon outlines are disabled to avoid artificial internal seams at the runway intersection and apron; grass boundaries remain visible. These palette changes preserve Dark/Light styling.
 
@@ -44,7 +44,7 @@ Reset does not replace geometry coordinates, feature identities or group members
 
 Settings → Resolution scales rendered AVISO labels/lines and aircraft icons/tags without changing map coordinates, geographic zoom or editor dimensions.
 
-The current source includes **160 maps**, not the earlier 192-map set. Only groups actually supplied in a map are available. LFPG includes independent **East Arrows** and **West Arrows** groups (89 and 97 arrow lines respectively); these are unrelated to [Paris vSID controls](Paris-vSID-Configuration).
+The current source includes **161 GeoJSON files**, including the alternative `LFPO_Work.geojson`. Only groups actually supplied in a map are available. LFPG includes independent **East Arrows** and **West Arrows** groups (89 and 97 arrow lines respectively); these are unrelated to [Paris vSID controls](Paris-vSID-Configuration).
 
 LFPG arrow visibility follows EuroScope's ARR/DEP runway selections by default and remains manually overridable until those selections change. Rules can monitor any airport and runway set through [Runway-Driven Group Visibility](Runway-Driven-Group-Visibility).
 

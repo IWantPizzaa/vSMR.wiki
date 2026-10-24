@@ -37,6 +37,7 @@ The exact clickable areas depend on the configured layout. The standard function
 | Left-click callsign or ground status | Open **vSMR ground status** |
 | Right-click callsign | Open EuroScope handoff |
 | Right-click an SRW tag background | Open EuroScope's Assume/Handoff menu, including when no field is under the pointer |
+| Left- or right-click an uncorrelated tag | Open EuroScope's acquisition/correlation menu |
 | Middle-click callsign | Open the communication popup |
 | Right-click flight-plan item | Open the flight-plan dialog |
 | Right-click runway or SID | Open its selector |

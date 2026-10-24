@@ -33,6 +33,8 @@ Runway geometry comes from the active AVISO document. If a conflict appears in t
 
 These are implementation summaries, not clearance authority. A movement alert requires a correlated flight plan and a valid target position. Incorrect ground status can suppress an expected alert or create an inappropriate one.
 
+In 2.0.4, the runway-incursion check treats **Line Up** and **Departure** status as authorized for this warning, preventing the former false alert in those states. Other movement and conflict checks still apply.
+
 **RWY TYPE** and **RWY CLSD** use EuroScope's live per-end runway activity. Conflict prediction uses the synchronized ARR/DEP monitoring state plus the independent manual Closed flags. Do not confuse manual conflict-monitor closure flags with EuroScope's per-end activity used by these movement alerts.
 
 When several movement conditions are true, vSMR keeps the first match in this order: RWY CLSD, RWY TYPE, RWY INC, STAT RPA, NO PUSH, HIGH SPD, NO TKOF, NO TAXI, EMERG. A higher item can therefore mask a lower one.

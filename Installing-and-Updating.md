@@ -2,7 +2,7 @@
 
 This manual covers vSMR 2.0 installation and upgrades. Download links and update eligibility must be checked against the actual published package, not inferred from source version metadata. See [release preparation and validation](Development-and-Releases) and [GitHub Releases](https://github.com/IWantPizzaa/vSMR/releases).
 
-The current wiki describes [the 2.0.2 stable feed and `next-airac` pack](Home). A wiki or source push alone does not install a new runtime; verify the version and contents of the package you actually install.
+The current wiki describes [the 2.0.4 stable feed and `next-airac` pack](Home). A wiki or source push alone does not install a new runtime; verify the version and contents of the package you actually install.
 
 ## Requirements
 
@@ -36,7 +36,7 @@ Signing is optional unless explicitly required by the installed package's policy
 
 Per-file updates require loader **1.3.0**, the matching runtime, defaults and apply helper together. Older ZIP/`.update.json` loaders need the complete bridge package; replacing only a DLL is not sufficient. Loader replacements can be completed by the helper after EuroScope exits.
 
-The current source bundles 160 maps. Removal from the source bundle alone does not guarantee removal of an old installed map: installed-data migration follows the package's update policy and modified-map protection. Preserve custom maps before upgrading.
+The current source bundles 161 AVISO GeoJSON files, including the separate LFPO works variant. Removal from the source bundle alone does not guarantee removal of an old installed map: installed-data migration follows the package's update policy and modified-map protection. Preserve custom maps before upgrading.
 
 Application-owned `default.json` is replaceable. User-owned `config.json` holds sparse overrides, including custom runway-group visibility rules, and is excluded from the managed update feed. Objects merge recursively; arrays replace default arrays. Keep user edits there rather than changing defaults. Map style/group customizations are stored separately by stable IDs; unknown legacy edits are preserved conservatively. External sources remain user-owned. Keep backups and review the resulting profile/map after an update; preservation does not replace validation.
 

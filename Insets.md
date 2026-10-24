@@ -57,6 +57,8 @@ Configure target presentation on [Control Center - Display](Control-Center-Displ
 
 The Runtime Menu calls this inset **Weather**; its window title is **Metar**.
 
+The 2.0.4 panel also shows the current **ATIS letter** and frequency when EuroScope supplies them for the displayed airport. It does not show the full ATIS text.
+
 Detail is selected **automatically** from the window's drawable size and airport count:
 
 - Full: wind rose plus the weather stack and QNH.

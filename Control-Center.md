@@ -2,6 +2,8 @@
 
 Open the Control Center from the Runtime Menu. `.smr` opens Settings; `.smr editor` opens Display. Drag the title bar to move it and use its close button to hide it.
 
+In 2.0.4, returning to EuroScope from another application no longer requires moving the AVISO window before Runtime Menu buttons respond. When the Control Center or Runtime Menu overlaps the CDM window, clicks on vSMR controls no longer activate CDM buttons behind them.
+
 ![Actual Control Center color editor with Select All, Reset, Copy and Paste](https://raw.githubusercontent.com/wiki/IWantPizzaa/vSMR/assets/screenshots/current-2026-10-06/control-center-colors.png)
 
 Captured directly in EuroScope on 2026-10-06; the selected profile colors are examples, not defaults.

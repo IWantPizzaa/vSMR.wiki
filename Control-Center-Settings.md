@@ -6,7 +6,7 @@ The Settings page manages display options, data sources, updater preferences and
 
 ![Settings Display section with theme, resolution, METAR airports, north indicator and Native RDF](https://raw.githubusercontent.com/wiki/IWantPizzaa/vSMR/assets/screenshots/current-2026-10-06/control-center-display-settings.png)
 
-Captured directly in EuroScope on 2026-10-06. Only the Display section is shown to exclude personal file paths; checkbox states are examples, not required values. Any Show FPS control visible in this older screenshot has since been removed.
+Captured directly in EuroScope on 2026-10-06. Only the Display section is shown to exclude personal file paths; checkbox states are examples, not required values. This older screenshot predates **Keep AVISO window placement**; any Show FPS control visible there has since been removed. In 2.0.4, Display and Data files occupy equal-width cards, with Automatic updates across the full row below them.
 
 **UI theme — Night/Day** changes the interface colors independently from the AVISO Dark/Light/Real palette. It affects the Control Center, Runtime Menu and themed inset presentation.
 
@@ -26,11 +26,13 @@ UI theme is a screen/ASR setting; resolution belongs to the shared profile.
 
 **North indicator (rotated AVISO)** shows a compact compass when the actual map projection is not north-up, in main AVISO and insets including CoFrance. It hides when north is up. Drag it to reposition it; positions are saved in the ASR. The main compass remains beneath insets and does not intercept their clicks.
 
-**Native RDF** enables the TrackAudio-driven map overlay, using the same saved setting as `.smr rdf on` / `.smr rdf off`. The [RDF list item](Native-RDF#ground-aircraft-rdf-list-item) remains active even when this checkbox is off, including startup with the overlay disabled. This fix is in both main and dev; older packages may still require the overlay enabled for the item.
+**Keep AVISO window placement** retains the AVISO window's position and size on screen when changing airports or opening another ASR. The map recenters on the newly selected airport; it does not retain the previous airport's geographic center. This option is saved in EuroScope's vSMR settings.
+
+**Native RDF** enables the TrackAudio-driven map overlay, using the same saved setting as `.smr rdf on` / `.smr rdf off`. The [RDF list item](Native-RDF#ground-aircraft-rdf-list-item) remains active even when this checkbox is off, including startup with the overlay disabled.
 
 ## Update preferences
 
-Preferences belong to the Windows user. Channel selects Stable or Beta eligibility. Download verified updates depends on checking GitHub at startup; automatic runtime activation depends on download being enabled.
+Preferences belong to the Windows user. In 2.0.4 the Automatic updates card spans the Settings width, with text sized like the Display and Data files cards. Channel selects Stable or Beta eligibility. Download verified updates depends on checking GitHub at startup; automatic runtime activation depends on download being enabled. Older settings files are migrated to the supported updater schema when loaded.
 
 **User customizations are always preserved** is a checked, disabled indicator, not an optional protection switch. **Check / repair files** requests an application-file check against the channel manifest on the next startup; it does not reset user configuration or custom maps. Contextual actions can queue Retry next startup, clear a skipped release or open validated release notes.
 

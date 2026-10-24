@@ -2,6 +2,8 @@
 
 This page describes how to build and validate vSMR 2.0 source. End users should install a complete published package, not a raw source checkout. Source version metadata does not mean that a new development change is available in the release or update feed.
 
+The 2.0.4 source is on [`main`](https://github.com/IWantPizzaa/vSMR/commit/be152b44966851985e52ed57a015105f23fee8ee), with its [stable per-file feed](https://github.com/IWantPizzaa/vSMR/blob/update-feed/stable/version.json) and [`next-airac` Sector-Files pack](https://github.com/vaccfr/Sector-Files/tree/next-airac/LFXX/Plugins/vSMR) published on 2026-10-24. Check [GitHub Releases](https://github.com/IWantPizzaa/vSMR/releases) separately for a ZIP release.
+
 ## Build
 
 Use Windows, Visual Studio C++ tools with MFC support, a Windows SDK and the project's required toolset/libraries. The build script defaults to **v145, Release | Win32**. Microsoft Edge is required for browser regressions.
@@ -22,7 +24,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\vSMR\tests\run_tests.ps1
 
 ## Current validation status
 
-Release-input checks enforce consistent product versions, reviewed hashes of the bundled GeoJSON inventory (160 airport maps and the separate LFPO works variant), stable feature/group identities and an update policy that does not delete a bundled airport. Re-run the inventory/default generation and regressions whenever AVISO data changes; old fixtures do not validate new geometry.
+Release-input checks enforce consistent product versions, reviewed hashes of the 161 bundled GeoJSON files (including the separate LFPO works variant), stable feature/group identities and an update policy that does not delete a bundled airport. Re-run the inventory/default generation and regressions whenever AVISO data changes; old fixtures do not validate new geometry.
 
 Run the complete native, browser and packaging regressions for the exact release commit. A previous development run is not a substitute for validating the final build. Do not disable tests to conceal a failure.
 

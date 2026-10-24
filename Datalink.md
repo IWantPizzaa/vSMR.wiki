@@ -11,6 +11,8 @@ vSMR receives Hoppie CPDLC requests and lets controllers send manual messages an
 
 You need a Hoppie logon code, controller login callsign, the correct active airport and current EuroScope flight-plan/controller data. CDM time data is optional and comes from a bridge-enabled CDM plug-in through EuroScope Plugin Bridge, not VACDM HTTP. See [Integrations](Integrations).
 
+For PDC airport context, vSMR uses the ICAO selected in the Runtime Menu. Changing the connected controller's ICAO alone does not change the selected PDC airport. Check the menu ICAO before composing a clearance, especially when working EGKK.
+
 > Your Hoppie code is private. Never include it in a screenshot, log or support report.
 
 ## Connect to Hoppie
@@ -55,6 +57,8 @@ At LFPG, north/south runway affinity is also used between otherwise suitable loc
 ## CDM and Ready Startup
 
 CDM data also drives time tokens, Rules and mode requirements. A `ready_startup` tag shows RDY in red until ASRT is published, then green. Left-clicking it invokes **CDM's own Ready Startup toggle**; CDM remains authoritative for permissions and state. This is not an automatic reminder.
+
+The bundled LFPG custom profile displays `ready_startup` details for aircraft in **Startup** and **Default** status. A missing CDM provider cannot supply an authoritative Ready Startup state.
 
 See [Display token reference](Control-Center-Display#cdm-and-vsid-tokens) and [Integrations](Integrations).
 
